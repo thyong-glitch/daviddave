@@ -201,6 +201,7 @@
   <p class="intro">下面的工具是机器排盘，免费自己玩；要我亲手细算的，点 Message 私信我 — 不标价、不做买卖，随喜一个红包就好，你给得心安，我收得理得。</p>
 
   <div class="tabs">
+    <button type="button" class="tab" data-ttab="taisui">2027 太岁</button>
     <button type="button" class="tab" data-ttab="bazi">八字</button>
     <button type="button" class="tab" data-ttab="ziwei">紫微</button>
     <button type="button" class="tab" data-ttab="huangli">黄历</button>
@@ -208,6 +209,84 @@
     <button type="button" class="tab" data-ttab="num">数字</button>
     <button type="button" class="tab" data-ttab="phone">号码</button>
     <button type="button" class="tab" data-ttab="tarot">塔罗</button>
+  </div>
+  <div class="tpanel" id="tool-taisui">
+  <h2>免费自助试算 · 2027 犯太岁自查</h2>
+  <p class="intro">2027 是丁未羊年。每年总有几个生肖跟太岁「对上」— 值、冲、刑、害，提早知道，心里有个底。选你的生肖，一秒看你 2027 犯不犯太岁，再送你一句流年运势。犯太岁不用怕，知道了一整年都好过。</p>
+  <div class="calc">
+    <label>你的生肖</label>
+    <select id="ts-zodiac">
+      <option value="">— 选一个 —</option>
+      <option value="鼠">鼠</option>
+      <option value="牛">牛</option>
+      <option value="虎">虎</option>
+      <option value="兔">兔</option>
+      <option value="龙">龙</option>
+      <option value="蛇">蛇</option>
+      <option value="马">马</option>
+      <option value="羊">羊</option>
+      <option value="猴">猴</option>
+      <option value="鸡">鸡</option>
+      <option value="狗">狗</option>
+      <option value="猪">猪</option>
+    </select>
+    <label>或者填出生年（公历）</label>
+    <input id="ts-year" type="number" min="1900" max="2030" placeholder="例如 1981">
+    <div class="hint">年初（立春前）出生的可能属上一个生肖，以自己知道的生肖为准</div>
+    <button class="btn" onclick="tsCheck()">查一查</button>
+    <div class="result" id="ts-out"></div>
+  </div>
+  <script>
+  var TS_ZOD=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+  var TS_KIND={
+  '羊':['值太岁','轮到自己的生肖当值，就是本命年：这一年起伏会大一点，心也容易急。','宜守不宜冲：大事缓一缓，先把身体和手头的事顾稳，稳稳过就是赢。'],
+  '牛':['冲太岁','牛跟羊正对冲（丑未冲），今年变动会多，又带一点刑，人事和文书上多留个心。','变动躲不过就顺势安排：提前计划、合同看清再签、少跟人硬碰硬，动中求稳。'],
+  '狗':['刑太岁','狗在丑戌未三刑里面，又带一点破：今年容易跟人有摩擦，小事上有点破耗。','说话做事留三分余地，钱银数目算清楚；关系和气，比赢一时更重要。'],
+  '鼠':['害太岁','子未相害，害是暗里的：容易有误会、小人，或者被人情拖住脚步。','重要的话说清楚、白纸黑字留个底，少管闲事，守住自己的节奏就好。']
+  };
+  var TS_GIST={
+  '鼠':'害太岁的年份宜低调：做事留个凭证，少掺和别人的事，把自己的小日子过稳，就是好运。',
+  '牛':'冲太岁的年份变动多，换工、搬家、调整都可能找上门；别怕动，提前安排好，动得有计划就是转机。',
+  '虎':'跟太岁不冲不合，平平稳稳的一年；靠自己一步步来，把基础打好，年底回头看会有收获。',
+  '兔':'兔跟羊是三合，今年人缘和助力都不错；想推的事可以大胆一点，贵人往往就在身边。',
+  '龙':'平稳年，没有大风大浪；把手头的事做扎实，机会来敲门时，你正好准备好了。',
+  '蛇':'步调稳的一年，适合学新东西、打基础；不求快、求稳，年底自然见成果。',
+  '马':'马跟羊六合，是今年最合太岁的一个：做事顺、人缘旺，有想法就去试，运气站在你这边。',
+  '羊':'本命年起伏大，心容易忽上忽下；今年宜守成、养身体，大事放慢一点，稳住就是赢。',
+  '猴':'不犯不合，平平顺顺；脑筋灵活是你的本钱，用在正事上，小进步会攒成大收获。',
+  '鸡':'安安稳稳的一年，适合把工作和生活理顺；少操心别人的事，顾好自己和家人就很好。',
+  '狗':'刑太岁的年份，跟人打交道多留余地，钱银算清楚；脾气放缓一点，很多事就过去了。',
+  '猪':'猪跟羊三合，今年是顺风年：贵人多、机会多，家里家外都和气，值得主动争取想要的。'
+  };
+  function tsCheck(){
+  var out=document.getElementById('ts-out');
+  var z=document.getElementById('ts-zodiac').value;
+  if(!z){
+    var y=parseInt(document.getElementById('ts-year').value,10);
+    if(y&&y>=1900&&y<=2030){z=TS_ZOD[((y-4)%12+12)%12];}
+  }
+  if(!z){out.innerHTML='<p class="note">先选你的生肖，或者填出生年，我帮你对。</p>';return;}
+  var k=TS_KIND[z];
+  var head,body;
+  if(k){
+    head='属'+z+' · '+k[0];
+    body='<div style="color:#2A2018">'+k[1]+'</div>'
+    +'<div style="color:#2A2018;margin-top:6px">'+k[2]+'</div>';
+  }else{
+    head='属'+z+' · 不犯太岁';
+    body='<div style="color:#2A2018">你今年没犯太岁，跟丁未年相安无事，照自己的步调稳稳走就好。</div>';
+  }
+  var h='<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">'
+  +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">2027 丁未年 · 犯太岁自查</div>'
+  +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+head+'</div>'
+  +body
+  +'<div style="margin-top:12px;font-size:12px;letter-spacing:2px;color:#2A2018">2027 流年运势</div>'
+  +'<div style="color:#2A2018;margin-top:4px">'+TS_GIST[z]+'</div>'
+  +'<div style="margin-top:10px;font-size:12px;color:#2A2018">2027 犯太岁自查 · thyong-glitch.github.io</div></div></div>';
+  h+='<p class="note">犯太岁是传统民俗说法，各家说法略有出入，仅供参考娱乐。想细看你 2027 的流年，点下面 Message 私信我。</p>';
+  out.innerHTML=h;
+  }
+  </script>
   </div>
   <div class="tpanel" id="tool-bazi">
   <h2>免费自助排盘 · 八字</h2>
