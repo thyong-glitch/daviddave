@@ -16,10 +16,10 @@
   .intro{color:var(--muted);margin:18px 0 34px}
   h2{font-size:15px;letter-spacing:.25em;color:var(--accent);margin:34px 0 14px}
   a.song{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
   a.song:active,a.song:hover{border-color:var(--accent)}
-  .song b{font-size:20px;font-weight:600}.song span{color:var(--muted);font-size:14px;display:block}
-  .play{color:var(--accent);font-size:22px;flex:none}
+  .song b{font-size:16px;font-weight:600}.song span{color:var(--muted);font-size:12px;display:block}
+  .play{color:var(--accent);font-size:16px;flex:none}
   .svc{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);
   background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
   .svc b{font-size:20px;font-weight:600}.svc span{color:var(--muted);font-size:14px;display:block}
@@ -65,6 +65,32 @@
   <h1>David Yong</h1>
   <p class="sub">命理看方向 ｜ 澳洲华人厨师，也写自己的歌</p>
   <p class="intro">厨师是手艺，命理是钻研多年的兴趣。先看方向，歌在下面慢慢听。</p>
+  <div class="calc" style="padding:14px 16px">
+    <p style="margin:2px 0" id="daily-quote"></p>
+    <p style="margin:6px 0 2px" id="btc-line">₿ 比特币行情载入中…</p>
+    <p style="margin:2px 0" id="fx-line">💱 汇率载入中…</p>
+    <p class="note" style="margin-top:6px">行情与汇率即时抓取，仅供参考，不构成投资建议。</p>
+  </div>
+  <script>
+  (function(){
+  var Q=['命是参考，路是自己走出来的。','心定了，方向就清楚了。','不怕慢，只怕站。','手艺在身，走到哪里都有饭吃。','家和万事兴。','留得青山在，不怕没柴烧。','事缓则圆，人缓则安。','饭要一口一口吃，路要一步一步走。','天晴要防雨，顺风要留神。','人勤地不懒。','平安是福，健康是本。','夜再长，天总会亮。','知足者富。','笑一笑，十年少。'];
+  var now=new Date();var start=new Date(now.getFullYear(),0,0);var doy=Math.floor((now-start)/864e5);
+  document.getElementById('daily-quote').innerHTML='🌅 <b>今日一句：</b>'+Q[doy%Q.length];
+  function fmt(n){return n.toLocaleString('en-AU',{maximumFractionDigits:0});}
+  fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=aud,usd&include_24hr_change=true').then(function(r){return r.json();}).then(function(d){
+  var b=d.bitcoin;var ch=b.usd_24h_change||0;var arrow=ch>=0?'\u25B2':'\u25BC';
+  document.getElementById('btc-line').innerHTML='₿ <b>比特币</b> A$'+fmt(b.aud)+' · US$'+fmt(b.usd)+' <span style="color:'+(ch>=0?'#2e7d32':'#c62828')+'">'+arrow+' '+Math.abs(ch).toFixed(2)+'%（24h）</span>';
+  }).catch(function(){document.getElementById('btc-line').textContent='₿ 比特币行情暂时取不到，稍后再看。';});
+  fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d').then(function(r){return r.json();}).then(function(d){
+  var c7=d[0].price_change_percentage_7d_in_currency||0;var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
+  document.getElementById('btc-line').innerHTML+=' · 7日走势：<b>'+t+'</b>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）';
+  }).catch(function(){});
+  fetch('https://open.er-api.com/v6/latest/AUD').then(function(r){return r.json();}).then(function(d){
+  var r2=d.rates;
+  document.getElementById('fx-line').innerHTML='💱 <b>1 澳币 =</b> ¥'+r2.CNY.toFixed(2)+' 人民币 · RM '+r2.MYR.toFixed(2)+' 马币 · S$'+r2.SGD.toFixed(2)+' · HK$'+r2.HKD.toFixed(2)+' · NT$'+r2.TWD.toFixed(1);
+  }).catch(function(){document.getElementById('fx-line').textContent='💱 汇率暂时取不到，稍后再看。';});
+  })();
+  </script>
 
   <h2>命理 · 看方向</h2>
   <p class="intro">厨师是我的手艺，命理是我钻研多年的兴趣。不讲玄的，也不作保证——只帮你把方向看清楚一点。命是参考，路还是自己走。</p>
