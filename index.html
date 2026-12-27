@@ -177,6 +177,9 @@
     <div id="tarot-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:1px dashed #c9b896;border-radius:14px;background:#f7f3ea;color:#999">想好你的问题，点下面抽三张牌</div>
     <button id="tarot-go" type="button">抽三张牌</button>
     <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点 Message 私信我。</p>
+    <p class="note" style="margin-top:14px">只想问个是非题？心里想好问题，点这个：</p>
+    <button id="yn-go" type="button">Yes / No 问一句</button>
+    <div id="yn-box"></div>
   </div>
   <script>
   (function(){
@@ -203,6 +206,7 @@
   ['太阳','The Sun','光明顺利，开心就对了','好事多磨，但快到了'],
   ['审判','Judgement','旧事有回音，是时候做个了断','还没准备好面对，先缓缓'],
   ['世界','The World','圆满收官，告一段落','就差最后一步，别放弃']];
+  var YN=['未明','Yes','未明','Yes','Yes','Yes','Yes','Yes','Yes','未明','Yes','未明','No','No','未明','No','No','Yes','No','Yes','Yes','Yes'];
   var btn=document.getElementById('tarot-go'),box=document.getElementById('tarot-box');
   btn.addEventListener('click',function(){
   var idx=[];while(idx.length<3){var r=Math.floor(Math.random()*22);if(idx.indexOf(r)<0)idx.push(r);}
@@ -216,6 +220,13 @@
   +'<div style="margin-top:7px;color:#555;font-size:13px">'+(rev?c[3]:c[2])+'</div></div>';}
   h+='</div><div style="margin-top:10px;font-size:12px;color:#aaa">塔罗三张牌 · thyong-glitch.github.io</div>';
   box.style.borderStyle='solid';box.innerHTML=h;btn.textContent='再抽一次';
+  });
+  var yb=document.getElementById('yn-go'),yx=document.getElementById('yn-box');
+  yb.addEventListener('click',function(){
+  var i=Math.floor(Math.random()*22);var rev=Math.random()<0.4;var base=YN[i];var ans=base;
+  if(rev){ans=base==='Yes'?'No':(base==='No'?'Yes':'未明');}
+  var c=CARDS[i];
+  yx.innerHTML='<div style="margin:12px auto;max-width:340px;padding:16px;text-align:center;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1"><div style="font-size:12px;letter-spacing:2px;color:#999">塔罗的是非题</div><div style="font-size:28px;font-weight:700;margin:6px 0">'+(ans==='Yes'?'YES · 可以':(ans==='No'?'NO · 先不要':'未明 · 再等等'))+'</div><div style="color:#555">抽到「'+c[0]+'」'+(rev?'（逆位）':'（正位）')+'：'+(rev?c[3]:c[2])+'</div></div>';
   });
   })();
   </script>
