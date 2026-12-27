@@ -36,6 +36,12 @@
   .pillar b{font-size:24px;letter-spacing:.1em}
   .note{color:var(--muted);font-size:13px}
   #bz-result p{margin:10px 0}
+  .yao{width:190px;margin:5px 0;display:flex;gap:14px}
+  .yao i{display:block;height:11px;background:var(--accent);border-radius:3px;flex:1}
+  .yao.moving i{background:#e86a4c}
+  .gua-box{background:#171310;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .alm p{margin:8px 0}
+  .alm b{color:var(--accent)}
   .social{display:flex;flex-wrap:wrap;gap:10px}
   .social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.03)}
   footer{color:#8d7c68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
@@ -80,6 +86,19 @@
     <select id="bz-hour"></select>
     <button id="bz-go" type="button">立即排盘</button>
     <div id="bz-result"></div>
+  </div>
+
+  <h2>今日黄历</h2>
+  <div class="calc alm" id="alm-box"><p class="note">正在看今天的日子…</p></div>
+
+  <h2>易经占卦 · 摇一卦</h2>
+  <p class="intro">心里默念一个问题，然后点六次「掷一次」。一事一问，心诚则灵。</p>
+  <div class="calc">
+    <div id="gua-lines"></div>
+    <p id="gua-status" class="note">还没开始 — 点下面的按钮掷第一次。</p>
+    <button id="gua-go" type="button">🪙 掷一次</button>
+    <button id="gua-reset" type="button" style="display:none;background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px">重新占一卦</button>
+    <div id="gua-result"></div>
   </div>
 
   <h2>找到我</h2>
@@ -136,6 +155,97 @@ if(minE.length){html+='<p>命中没见到 <b>'+minE.join('、')+'</b>——'+min
 html+='<p class="note">本工具按通用节气公式试算，节气交界日前后一天可能有出入；内容只供参考和娱乐，不作任何保证。想认真看你的盘，点「Message 我」私信我，慢慢聊。</p>';
 box.innerHTML=html;
 });
+})();
+</script>
+<script>
+var TRI={'111':0,'110':1,'101':2,'100':3,'011':4,'010':5,'001':6,'000':7};
+var HNAMES=[
+ ['乾为天','天泽履','天火同人','天雷无妄','天风姤','天水讼','天山遁','天地否'],
+ ['泽天夬','兑为泽','泽火革','泽雷随','泽风大过','泽水困','泽山咸','泽地萃'],
+ ['火天大有','火泽睽','离为火','火雷噬嗑','火风鼎','火水未济','火山旅','火地晋'],
+ ['雷天大壮','雷泽归妹','雷火丰','震为雷','雷风恒','雷水解','雷山小过','雷地豫'],
+ ['风天小畜','风泽中孚','风火家人','风雷益','巽为风','风水涣','风山渐','风地观'],
+ ['水天需','水泽节','水火既济','水雷屯','水风井','坎为水','水山蹇','水地比'],
+ ['山天大畜','山泽损','山火贲','山雷颐','山风蛊','山水蒙','艮为山','山地剥'],
+ ['地天泰','地泽临','地火明夷','地雷复','地风升','地水师','地山谦','坤为地']];
+var GIST={'乾为天':'刚健进取，自强不息，宜主动。','天泽履':'如履虎尾，小心谨慎也能过关。','天火同人':'与人同心，合作共赢。','天雷无妄':'守正不妄动，顺其自然。','天风姤':'不期而遇，防微杜渐。','天水讼':'有争执之象，退一步为上。','天山遁':'宜退守，避其锋芒。','天地否':'天地不交，暂宜守候，静待转机。','泽天夬':'果决处理，积压的问题要摊开来讲。','兑为泽':'喜悦和气，以诚待人。','泽火革':'变革之时，顺势而变。','泽雷随':'随顺时势，灵活变通。','泽风大过':'压力偏重，量力而行。','泽水困':'暂时受困，守心待时。','泽山咸':'感应相通，真诚最动人。','泽地萃':'聚集人心，资源汇聚。','火天大有':'收获丰盛，更要谦和。','火泽睽':'意见相左，求同存异。','离为火':'光明依附，找对方向最重要。','火雷噬嗑':'有阻碍要果断处理，如咬硬物。','火风鼎':'鼎新革故，稳重成事。','火水未济':'尚未完成，继续努力，就差临门一脚。','火山旅':'在外漂泊，谨慎低调。','火地晋':'晋升进步，光明正大。','雷天大壮':'声势壮大，但不可蛮干。','雷泽归妹':'位置未正，宜守分寸。','雷火丰':'丰盛之时，居安思危。','震为雷':'震动惊醒，临危不乱。','雷风恒':'持之以恒，守常不变。','雷水解':'困难消解，宜快刀斩乱麻。','雷山小过':'小事可为，大事宜守，低调些。','雷地豫':'安乐和豫，做好准备再出发。','风天小畜':'积蓄力量，小有阻滞，等待时机。','风泽中孚':'诚信为本，心诚则灵。','风火家人':'家和万事兴，先齐家。','风雷益':'增益之象，宜施予，也宜进取。','巽为风':'柔顺谦逊，随风潜入，慢慢渗透。','风水涣':'涣散之象，宜凝聚人心。','风山渐':'循序渐进，急不得。','风地观':'观察审视，先看清再行动。','水天需':'等待时机，养精蓄锐。','水泽节':'节制有度，过犹不及。','水火既济':'事情已成，更要防微杜渐。','水雷屯':'万事起头难，坚持就有路。','水风井':'养人养己，修德进业。','坎为水':'重重险阻，以诚心渡过。','水山蹇':'前行有阻，宜停下来找帮手。','水地比':'亲近团结，找对同盟。','山天大畜':'大积蓄，厚积薄发。','山泽损':'有舍有得，损己利人反得益。','山火贲':'内在比外表重要，装饰其次。','山雷颐':'养生养德，慎言节食。','山风蛊':'整顿旧弊，拨乱反正。','山水蒙':'蒙昧初开，宜求学请教。','艮为山':'知止而行，该停就停。','山地剥':'剥落之象，守静待复。','地天泰':'通泰顺畅，天地交泰，万事亨通。','地泽临':'时机正好，以德服人。','地火明夷':'光明受损，韬光养晦。','地雷复':'一阳来复，转机将至，重新开始。','地风升':'步步高升，顺势而上。','地水师':'统领众人，纪律和正气为先。','地山谦':'谦虚受益，低调反而得人望。','坤为地':'厚德载物，柔顺包容，以静制动。'};
+function hexName(lines){var lo=TRI[''+lines[0].y+lines[1].y+lines[2].y];var up=TRI[''+lines[3].y+lines[4].y+lines[5].y];return HNAMES[up][lo];}
+var tosses=[];
+function drawGua(){
+  var box=document.getElementById('gua-lines');var html='';
+  for(var i=5;i>=0;i--){
+    if(i<tosses.length){var t=tosses[i];
+      if(t.y===1)html+='<div class="yao'+(t.m?' moving':'')+'"><i></i></div>';
+      else html+='<div class="yao'+(t.m?' moving':'')+'"><i></i><i></i></div>';
+    } else html+='<div class="yao" style="opacity:.18"><i></i></div>';
+  }
+  box.innerHTML=html;
+}
+document.getElementById('gua-go').addEventListener('click',function(){
+  if(tosses.length>=6)return;
+  var sum=0,faces=[];
+  for(var i=0;i<3;i++){var f=Math.random()<0.5?2:3;sum+=f;faces.push(f===3?'阳':'字');}
+  var t;
+  if(sum===9)t={y:1,m:true,label:'老阳 ○'};else if(sum===7)t={y:1,m:false,label:'少阳'};
+  else if(sum===8)t={y:0,m:false,label:'少阴'};else t={y:0,m:true,label:'老阴 ×'};
+  tosses.push(t);
+  var st=document.getElementById('gua-status');
+  st.textContent='第 '+(tosses.length)+' 爻：'+faces.join(' · ')+' = '+t.label+(tosses.length<6?'，还差 '+(6-tosses.length)+' 次':'');
+  drawGua();
+  if(tosses.length===6){
+    document.getElementById('gua-go').style.display='none';
+    document.getElementById('gua-reset').style.display='block';
+    var name=hexName(tosses);
+    var moving=[];for(var j=0;j<6;j++)if(tosses[j].m)moving.push(j);
+    var html='<div class="gua-box"><p style="margin:4px 0">本卦：<b style="font-size:20px">'+name+'</b></p><p style="margin:4px 0">'+GIST[name]+'</p>';
+    if(moving.length){
+      var changed=tosses.map(function(t2,j){return t2.m?{y:t2.y?0:1,m:false}:t2;});
+      var cn=hexName(changed);
+      html+='<p style="margin:4px 0">动爻：第 '+moving.map(function(x){return x+1;}).join('、')+' 爻动，变卦为 <b>'+cn+'</b>。'+GIST[cn]+'事情正在往这个方向变。</p>';
+    } else {
+      html+='<p style="margin:4px 0">六爻安静，没有动爻 — 事情暂时维持现状，看本卦的意思就好。</p>';
+    }
+    html+='<p class="note">占卦只供参考，路还是自己走。想认真问一件事，点「Message 我」私信我。</p></div>';
+    document.getElementById('gua-result').innerHTML=html;
+    st.textContent='卦成。';
+  }
+});
+document.getElementById('gua-reset').addEventListener('click',function(){
+  tosses=[];drawGua();
+  document.getElementById('gua-result').innerHTML='';
+  document.getElementById('gua-go').style.display='block';
+  document.getElementById('gua-reset').style.display='none';
+  document.getElementById('gua-status').textContent='心里默念问题，点「掷一次」重新开始。';
+});
+drawGua();
+var JIANCHU=['建','除','满','平','定','执','破','危','成','收','开','闭'];
+var JC_INFO={
+ '建':['宜：出行、上任、会友','忌：动土、开仓'],'除':['宜：扫除、治病、除旧迎新','忌：嫁娶、远行'],
+ '满':['宜：祭祀、祈福、开市','忌：动土、栽种'],'平':['宜：修路、会友、平常办事','忌：开沟、掘渠'],
+ '定':['宜：订婚、交易、入学','忌：诉讼、远行'],'执':['宜：祭祀、立约、置办物件','忌：开市、搬家'],
+ '破':['宜：破旧、治病、求医','忌：喜事、嫁娶、开市'],'危':['宜：安床、祭祀、小心行事','忌：登高、冒险、远行'],
+ '成':['宜：嫁娶、开市、入学、上任','忌：诉讼'],'收':['宜：收账、进货、祭祀','忌：开仓、远行'],
+ '开':['宜：开市、嫁娶、出行、上任','忌：动土、安葬'],'闭':['宜：祭祀、安葬、收尾','忌：开市、出行、上任']};
+var ZODIAC=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+(function(){
+  var now=new Date();var y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
+  var wk=['日','一','二','三','四','五','六'][now.getDay()];
+  var Y=yearPillar(y,m,d),M=monthPillar(y,m,d,Y.stem),D=dayPillar(y,m,d);
+  var off=((D.branch-M.branch)%12+12)%12;var jc=JIANCHU[off];
+  var cur=null,next=null;
+  for(var yy=y-1;yy<=y+1;yy++)for(var ti=0;ti<24;ti++){
+    var tm=TERM_MONTH[ti],td=termDay(yy,ti);var cmp=(y-yy)||(m-tm)||(d-td);
+    if(cmp>=0){if(!cur||yy*10000+tm*100+td>cur.k)cur={k:yy*10000+tm*100+td,n:TERMS[ti][0]};}
+    else{if(!next||yy*10000+tm*100+td<next.k)next={k:yy*10000+tm*100+td,n:TERMS[ti][0],s:yy+'年'+tm+'月'+td+'日'};}
+  }
+  var opp=(D.branch+6)%12;
+  var html='<p>'+y+'年'+m+'月'+d+'日 · 星期'+wk+'</p>'
+    +'<p>今日干支：<b>'+STEMS[Y.stem]+BRANCHES[Y.branch]+'年 · '+STEMS[M.stem]+BRANCHES[M.branch]+'月 · '+STEMS[D.stem]+BRANCHES[D.branch]+'日</b></p>'
+    +'<p>当前节气：<b>'+cur.n+'</b>'+(next?'，下一个是'+next.n+'（'+next.s+'）':'')+'</p>'
+    +'<p>建除十二神：<b>'+jc+'日</b> — '+JC_INFO[jc][0]+'；'+JC_INFO[jc][1]+'</p>'
+    +'<p>冲煞：今日<b>冲'+BRANCHES[opp]+'（'+ZODIAC[opp]+'）</b>，属'+ZODIAC[opp]+'的朋友今天做大事多留个心。</p>'
+    +'<p class="note">黄历为传统参考，日子好不好还要配个人八字 — 想配你的盘，点「Message 我」私信我。</p>';
+  document.getElementById('alm-box').innerHTML=html;
 })();
 </script>
 </body>
