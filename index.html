@@ -45,6 +45,18 @@
   .social{display:flex;flex-wrap:wrap;gap:10px}
   .social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.03)}
   footer{color:#8d7c68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+
+  .zw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+  .zw-cell{background:#171310;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-height:106px}
+  .zw-cell .pz{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  .zw-cell .pn{font-weight:700;font-size:13px;margin:1px 0 2px}
+  .zw-cell .pn .bdg{color:var(--accent);font-size:11px}
+  .zw-cell .ms{font-size:14px;line-height:1.45}
+  .zw-cell .mn{color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}
+  .zw-cell .hua{color:var(--accent);font-size:11px;font-weight:700}
+  .zw-cell.soul{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .zw-mid{grid-column:2/4;grid-row:2/4;background:#171310;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .zw-mid b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -87,6 +99,24 @@
     <select id="bz-hour"></select>
     <button id="bz-go" type="button">立即排盘</button>
     <div id="bz-result"></div>
+  </div>
+
+  <h2>免费试算 · 紫微斗数排盘</h2>
+  <p class="intro">紫微斗数看的是十二宫的人生地图。填你的<b>农历</b>出生年月日和时辰，当场立盘。不记得农历生日？点下面的 Message 私信我，我帮你换算。</p>
+  <div class="calc">
+    <label>农历出生年</label>
+    <input type="number" id="zw-year" min="1900" max="2100" placeholder="例如 1981">
+    <label>农历月</label>
+    <select id="zw-month"></select>
+    <label style="display:flex;align-items:center;gap:8px;color:var(--muted)"><input type="checkbox" id="zw-leap" style="width:auto"> 我出生那年，这个月是闰月</label>
+    <label>农历日</label>
+    <select id="zw-day"></select>
+    <label>出生时辰</label>
+    <select id="zw-hour"></select>
+    <label>性别（定大限顺逆）</label>
+    <select id="zw-sex"><option value="1">男</option><option value="0">女</option></select>
+    <button id="zw-go" type="button">立即立盘</button>
+    <div id="zw-result"></div>
   </div>
 
   <h2>今日黄历</h2>
@@ -253,6 +283,192 @@ var ZODIAC=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','�
     +'<p class="note">黄历为传统参考，日子好不好还要配个人八字 — 想配你的盘，点「Message 我」私信我。</p>';
   document.getElementById('alm-box').innerHTML=html;
 })();
+</script>
+<script>
+// Zi Wei Dou Shu core — written from the classical rules (verified against iztro engine output + a hand-worked textbook example).
+var ZW_STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var ZW_BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var ZW_NAYIN_EL = ['金','火','木','土','金','火','水','土','金','木','水','土','火','木','水','金','火','木','土','金','火','水','土','金','木','水','土','火','木','水']; // per 60-cycle pair
+var ZW_JU = {'水':2,'木':3,'金':4,'土':5,'火':6};
+var ZW_PALACES = ['命宫','兄弟宫','夫妻宫','子女宫','财帛宫','疾厄宫','迁移宫','交友宫','官禄宫','田宅宫','福德宫','父母宫'];
+// 四化 by year stem: [禄, 权, 科, 忌]
+var ZW_SIHUA = {
+  '甲':['廉贞','破军','武曲','太阳'], '乙':['天机','天梁','紫微','太阴'],
+  '丙':['天同','天机','文昌','廉贞'], '丁':['太阴','天同','天机','巨门'],
+  '戊':['贪狼','太阴','右弼','天机'], '己':['武曲','贪狼','天梁','文曲'],
+  '庚':['太阳','武曲','太阴','天同'], '辛':['巨门','太阳','文曲','文昌'],
+  '壬':['天梁','紫微','左辅','武曲'], '癸':['破军','巨门','太阴','贪狼']
+};
+var ZW_KUIYUE = { // [天魁, 天钺] branch idx by year stem
+  '甲':[1,7],'戊':[1,7],'庚':[1,7], '乙':[0,8],'己':[0,8],
+  '丙':[11,9],'丁':[11,9], '壬':[3,5],'癸':[3,5], '辛':[6,2]
+};
+var ZW_LUCUN = {'甲':2,'乙':3,'丙':5,'丁':6,'戊':5,'己':6,'庚':8,'辛':9,'壬':11,'癸':0};
+function zwMod(n, m) { return ((n % m) + m) % m; }
+
+function ziweiChart(year, month, day, hourIdx, isMale, isLeap) {
+  // leap month: first half counts as this month, second half as next (mainstream fixLeap rule)
+  var effMonth = month, effYear = year;
+  if (isLeap && day > 15) { effMonth = month + 1; if (effMonth > 12) { effMonth = 1; effYear = year + 1; } }
+  var yIdx = zwMod(effYear - 4, 60);
+  var yearStem = yIdx % 10, yearBranch = yIdx % 12;
+  var soul = zwMod(2 + (effMonth - 1) - hourIdx, 12);
+  var body = zwMod(2 + (effMonth - 1) + hourIdx, 12);
+  // palace stems via 五虎遁: 寅 stem start by year-stem group
+  var grp = [0,5].indexOf(yearStem) >= 0 ? 0 : [1,6].indexOf(yearStem) >= 0 ? 1 : [2,7].indexOf(yearStem) >= 0 ? 2 : [3,8].indexOf(yearStem) >= 0 ? 3 : 4;
+  var yinStem = [2,4,6,8,0][grp];
+  function stemAt(branch) { return zwMod(yinStem + zwMod(branch - 2, 12), 10); }
+  var soulStem = stemAt(soul);
+  // 纳音 of soul pillar
+  var soulIdx60 = -1;
+  for (var i = 0; i < 60; i++) { if (i % 10 === soulStem && i % 12 === soul) { soulIdx60 = i; break; } }
+  var juEl = ZW_NAYIN_EL[Math.floor(soulIdx60 / 2)];
+  var ju = ZW_JU[juEl];
+  // 紫微: borrow-to-divide, borrow even -> forward, odd -> back
+  var borrow = zwMod(ju - (day % ju), ju);
+  var q = (day + borrow) / ju;
+  var base = zwMod(2 + q - 1, 12);
+  var zw = borrow === 0 ? base : (borrow % 2 === 0 ? zwMod(base + borrow, 12) : zwMod(base - borrow, 12));
+  var tf = zwMod(4 - zw, 12);
+  var major = {}; // branchIdx -> [star names]
+  function put(branch, star) { (major[branch] = major[branch] || []).push(star); }
+  put(zw, '紫微'); put(zwMod(zw - 1, 12), '天机'); put(zwMod(zw - 3, 12), '太阳');
+  put(zwMod(zw - 4, 12), '武曲'); put(zwMod(zw - 5, 12), '天同'); put(zwMod(zw - 8, 12), '廉贞');
+  put(tf, '天府'); put(zwMod(tf + 1, 12), '太阴'); put(zwMod(tf + 2, 12), '贪狼');
+  put(zwMod(tf + 3, 12), '巨门'); put(zwMod(tf + 4, 12), '天相'); put(zwMod(tf + 5, 12), '天梁');
+  put(zwMod(tf + 6, 12), '七杀'); put(zwMod(tf + 10, 12), '破军');
+  var minor = {};
+  function putM(branch, star) { (minor[branch] = minor[branch] || []).push(star); }
+  putM(zwMod(4 + effMonth - 1, 12), '左辅');
+  putM(zwMod(10 - (effMonth - 1), 12), '右弼');
+  putM(zwMod(10 - hourIdx, 12), '文昌');
+  putM(zwMod(4 + hourIdx, 12), '文曲');
+  var ky = ZW_KUIYUE[ZW_STEMS[yearStem]];
+  putM(ky[0], '天魁'); putM(ky[1], '天钺');
+  var lu = ZW_LUCUN[ZW_STEMS[yearStem]];
+  putM(lu, '禄存'); putM(zwMod(lu + 1, 12), '擎羊'); putM(zwMod(lu - 1, 12), '陀罗');
+  var maByBranch = {2:8, 6:8, 10:8, 8:2, 0:2, 4:2, 5:11, 9:11, 1:11, 11:5, 3:5, 7:5};
+  putM(maByBranch[yearBranch], '天马');
+  var huoStart, lingStart;
+  if ([2,6,10].indexOf(yearBranch) >= 0) { huoStart = 1; lingStart = 3; }
+  else if ([8,0,4].indexOf(yearBranch) >= 0) { huoStart = 2; lingStart = 10; }
+  else if ([5,9,1].indexOf(yearBranch) >= 0) { huoStart = 3; lingStart = 10; }
+  else { huoStart = 9; lingStart = 10; }
+  putM(zwMod(huoStart + hourIdx, 12), '火星');
+  putM(zwMod(lingStart + hourIdx, 12), '铃星');
+  putM(zwMod(11 + hourIdx, 12), '地劫');
+  putM(zwMod(11 - hourIdx, 12), '地空');
+  // 四化
+  var sh = ZW_SIHUA[ZW_STEMS[yearStem]];
+  var huaNames = ['化禄','化权','化科','化忌'];
+  var hua = {}; // star -> hua label; and record branch
+  var starBranch = {};
+  Object.keys(major).forEach(function(b) { major[b].forEach(function(s) { starBranch[s] = +b; }); });
+  Object.keys(minor).forEach(function(b) { minor[b].forEach(function(s) { if (!(s in starBranch)) starBranch[s] = +b; }); });
+  sh.forEach(function(s, i) { hua[s] = huaNames[i]; });
+  // palaces: names go counterclockwise (decreasing branch) from soul
+  var palaces = [];
+  for (var b = 0; b < 12; b++) {
+    var nameIdx = zwMod(soul - b, 12);
+    palaces.push({
+      branch: b, branchName: ZW_BRANCHES[b], stemName: ZW_STEMS[stemAt(b)],
+      name: ZW_PALACES[nameIdx], isSoul: b === soul, isBody: b === body,
+      major: major[b] || [], minor: minor[b] || []
+    });
+  }
+  // 大限: forward if (yang stem && male) or (yin stem && female)
+  var yangStem = yearStem % 2 === 0;
+  var forward = (yangStem && isMale) || (!yangStem && !isMale);
+  for (var k = 0; k < 12; k++) {
+    var pb = forward ? zwMod(soul + k, 12) : zwMod(soul - k, 12);
+    palaces[pb].decade = [ju + 10 * k, ju + 10 * k + 9];
+  }
+  return {
+    yearStemName: ZW_STEMS[yearStem], yearBranchName: ZW_BRANCHES[yearBranch],
+    soul: soul, body: body, soulGZ: ZW_STEMS[soulStem] + ZW_BRANCHES[soul],
+    ju: ju, juName: juEl + ['','','二','三','四','五','六'][ju] + '局', palaces: palaces,
+    sihua: sh.map(function(s, i) { return { star: s, hua: huaNames[i], branch: starBranch[s], palace: palaces[starBranch[s]].name }; }),
+    hua: hua, forward: forward
+  };
+}
+if (typeof module !== 'undefined') module.exports = { ziweiChart: ziweiChart };
+
+// ---- UI ----
+var ZW_GIST = {
+'紫微':'紫微坐命，帝星为首：稳重、有领导欲，也好面子；身边有得力帮手时，格局最大。',
+'天机':'天机坐命，脑子转得快，善策划、点子多；想得多也变得快，定得下心最重要。',
+'太阳':'太阳坐命，光明磊落，热情肯付出；主贵不主富，人缘就是你的本钱。',
+'武曲':'武曲坐命，果决实干，行动力强；对钱和效率敏感，是个做事的人。',
+'天同':'天同坐命，温和随和，知足重享受；不爱争，福气多在后半程。',
+'廉贞':'廉贞坐命，爱憎分明，精明多才；原则感强，情绪是你要修的功课。',
+'天府':'天府坐命，稳重包容，善守成、会理财；喜欢安定，是有库有藏的底子。',
+'太阴':'太阴坐命，细腻重情，耐性好；宜静中积累，越沉稳越有后劲。',
+'贪狼':'贪狼坐命，多才多艺，交际手腕强；兴趣多、想法也多，专注最难得。',
+'巨门':'巨门坐命，口才与钻研见长，宜以口立业；是非也随口来，谨言是修养。',
+'天相':'天相坐命，忠厚稳重，重信誉、善辅佐；衣食不缺，贵在得人信任。',
+'天梁':'天梁坐命，老成持重，好扶弱济人；逢凶多能化解，长辈缘不浅。',
+'七杀':'七杀坐命，果断独立，冲劲十足；一生变动不少，越闯越有路。',
+'破军':'破军坐命，破旧立新，不喜欢守旧；先破后成，人生多转折、多开创。'
+};
+(function(){
+var MONTH_NAMES=['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','腊月'];
+var DAY_NAMES=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+var HOUR_NAMES=['子时（23–1点）','丑时（1–3点）','寅时（3–5点）','卯时（5–7点）','辰时（7–9点）','巳时（9–11点）','午时（11–13点）','未时（13–15点）','申时（15–17点）','酉时（17–19点）','戌时（19–21点）','亥时（21–23点）'];
+var mSel=document.getElementById('zw-month'), dSel=document.getElementById('zw-day'), hSel=document.getElementById('zw-hour');
+MONTH_NAMES.forEach(function(n,i){var o=document.createElement('option');o.value=i+1;o.textContent=n;mSel.appendChild(o);});
+DAY_NAMES.forEach(function(n,i){var o=document.createElement('option');o.value=i+1;o.textContent=n;dSel.appendChild(o);});
+HOUR_NAMES.forEach(function(n,i){var o=document.createElement('option');o.value=i;o.textContent=n;hSel.appendChild(o);});
+hSel.value='6';
+var POS={5:[1,1],6:[1,2],7:[1,3],8:[1,4],4:[2,1],9:[2,4],3:[3,1],10:[3,4],2:[4,1],1:[4,2],0:[4,3],11:[4,4]};
+function starHTML(name,hua){
+  return name+(hua?' <span class="hua">'+hua+'</span>':'');
+}
+document.getElementById('zw-go').addEventListener('click',function(){
+  var box=document.getElementById('zw-result');
+  var yv=document.getElementById('zw-year').value;
+  if(!yv){box.innerHTML='<p class="note">先填农历出生年。</p>';return;}
+  var year=+yv, month=+mSel.value, day=+dSel.value, hour=+hSel.value;
+  var isMale=document.getElementById('zw-sex').value==='1';
+  var isLeap=document.getElementById('zw-leap').checked;
+  if(year<1900||year>2100){box.innerHTML='<p class="note">年份请填 1900–2100 之间。</p>';return;}
+  var c=ziweiChart(year,month,day,hour,isMale,isLeap);
+  var soulP=c.palaces[c.soul];
+  var html='<p>农历'+year+'年（'+c.yearStemName+c.yearBranchName+'年）'+MONTH_NAMES[month-1]+DAY_NAMES[day-1]+(isLeap?'（闰月）':'')+' · '+HOUR_NAMES[hour].split('（')[0]+' · '+(isMale?'男':'女')+'</p>';
+  html+='<p>命宫在 <b>'+c.palaces[c.soul].branchName+'宫</b>（'+c.soulGZ+'），身宫在 <b>'+c.palaces[c.body].branchName+'宫</b>；五行局：<b>'+c.juName+'</b>，大限 '+c.ju+' 岁起运、'+(c.forward?'顺行':'逆行')+'。</p>';
+  // center summary
+  var mid='<div class="zw-mid"><p style="margin:2px 0"><b>命宫主星：'+(soulP.major.length?soulP.major.join('、'):'空宫')+'</b></p>';
+  if(soulP.major.length){
+    mid+='<p style="margin:4px 0">'+soulP.major.map(function(s){return ZW_GIST[s];}).join(' ')+'</p>';
+  } else {
+    var mig=c.palaces[(c.soul+6)%12];
+    mid+='<p style="margin:4px 0">命宫无主星，传统上借对宫迁移宫来看：性情随环境而变，适应力强，后天努力比先天底色更作数。</p>';
+    if(mig.major.length)mid+='<p style="margin:4px 0">对宫主星：'+mig.major.map(function(s){return ZW_GIST[s];}).join(' ')+'</p>';
+  }
+  mid+='<p style="margin:4px 0">生年四化：'+c.sihua.map(function(s){return s.star+s.hua+'在'+s.palace;}).join('；')+'。</p>';
+  mid+='<p class="note" style="margin:4px 0">格内小字是每步大限的岁数（虚岁）。</p></div>';
+  html+='<div class="zw-grid">';
+  var cells={};
+  c.palaces.forEach(function(p){
+    var pos=POS[p.branch];
+    var s='<div class="zw-cell'+(p.isSoul?' soul':'')+'" style="grid-row:'+pos[0]+';grid-column:'+pos[1]+'">';
+    s+='<div class="pz"><span>'+p.stemName+p.branchName+'</span><span>'+p.decade[0]+'–'+p.decade[1]+'</span></div>';
+    s+='<div class="pn">'+p.name+(p.isSoul?' <span class="bdg">命</span>':'')+(p.isBody?' <span class="bdg">身</span>':'')+'</div>';
+    s+='<div class="ms">'+(p.major.length?p.major.map(function(n){return starHTML(n,c.hua[n]);}).join('<br>'):'—')+'</div>';
+    if(p.minor.length)s+='<div class="mn">'+p.minor.map(function(n){return starHTML(n,c.hua[n]);}).join(' ')+'</div>';
+    s+='</div>';
+    cells[p.branch]=s;
+  });
+  // emit in DOM order: top row first, then row2 (with mid), etc. — grid placement is explicit so order only matters for the mid cell position
+  [5,6,7,8,4,9,3,10,2,1,0,11].forEach(function(b,i){
+    html+=cells[b];
+    if(i===3)html+=mid; // after top row, mid spans rows 2-3 cols 2-3
+  });
+  html+='</div>';
+  html+='<p class="note">本工具按古典安星法公式排盘（命宫、五行局、十四主星与四化均经交叉核对），只供参考和娱乐，不作任何保证；闰月按下半月归下月的主流口径处理。想认真看你的盘，点 <a href="https://m.me/649128731" style="color:var(--accent)">Message 我</a> 私信我，慢慢聊。</p>';
+  box.innerHTML=html;
+});
+})();
+
 </script>
 </body>
 </html>
