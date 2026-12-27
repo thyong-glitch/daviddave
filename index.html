@@ -89,6 +89,7 @@
   <div class="svc"><div><b>择日通胜</b><span>结婚、开张、搬家这些大事，帮你挑个合八字的好日子</span></div><div class="mark">日</div></div>
   <div class="svc"><div><b>易经占卦</b><span>有件事拿不定主意？摇一卦看个方向，一次问一件事</span></div><div class="mark">卦</div></div>
   <div class="svc"><div><b>人生数字密码</b><span>用生日数字算出你的主命数，看天赋与功课</span></div><div class="mark">数</div></div>
+  <div class="svc"><div><b>塔罗牌</b><span>西洋牌，一张牌看你当下的状态与方向</span></div><div class="mark">塔</div></div>
   <p class="intro">想算一算？点下面的 Message 按钮，直接私信我。细算不标价、不做买卖 — 随喜一个红包就好，你给得心安，我收得理得。</p>
 
   <h2>免费试算 · 八字排盘</h2>
@@ -166,6 +167,52 @@
   if(missing.length){out+='<p>你缺的数字：<b>'+missing.join('、')+'</b> — 缺数不是坏事，是这辈子要慢慢补的功课：'+missing.map(function(n){return n+'（'+MISS[n]+'）';}).join('；')+'。</p>';}
   out+='<p class="note">数字密码是西洋民俗简法，仅供参考娱乐；想细看你的盘，点 Message 私信我。</p>';
   box.innerHTML=out;
+  });
+  })();
+  </script>
+
+  <h2>免费试算 · 塔罗抽牌</h2>
+  <p class="intro">心里想着一个问题，点一下抽一张牌。塔罗看的不是定数，是你当下的状态和方向 — 一张牌，一句话。</p>
+  <div class="calc">
+    <div id="tarot-box" style="margin:6px auto 12px;max-width:340px;padding:26px 14px;text-align:center;border:1px dashed #c9b896;border-radius:14px;background:#f7f3ea;color:#999">想好你的问题，点下面抽牌</div>
+    <button id="tarot-go" type="button">抽一张牌</button>
+    <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点 Message 私信我。</p>
+  </div>
+  <script>
+  (function(){
+  var CARDS=[
+  ['愚者','The Fool','新的开始，勇敢踏出第一步','冲动行事，先想三秒再动'],
+  ['魔术师','The Magician','资源都在你手上，动手就能成','本事没用对地方，收收心'],
+  ['女祭司','The High Priestess','相信直觉，答案已经在心里','有件事，你在瞒着自己'],
+  ['皇后','The Empress','丰盛与滋养，慢慢养自有收获','顾别人之前，先顾好自己'],
+  ['皇帝','The Emperor','立规矩、扛责任，局面你说了算','绷太紧了，适当松一松'],
+  ['教皇','The Hierophant','跟对人、走正路，稳稳当当','老规矩不合用了，换个法子'],
+  ['恋人','The Lovers','重要的选择，跟着心走','两边拉扯，先把自己理清'],
+  ['战车','The Chariot','认准一个方向，冲就对了','方向太多，先定一个'],
+  ['力量','Strength','以柔克刚，耐心的人赢','火气上来，先深呼吸'],
+  ['隐者','The Hermit','适合独处，把事情想透','别一个人扛太久，开口求助'],
+  ['命运之轮','Wheel of Fortune','转机来了，顺势而为','时运暂低，守住就是赢'],
+  ['正义','Justice','公平的结果，账算得清清楚楚','有事先把证据和账目理好'],
+  ['倒吊人','The Hanged Man','换个角度看，停一停不是输','卡太久了，是时候动了'],
+  ['死神','Death','一段结束，才有新的开始','拖着不放手，最累的是自己'],
+  ['节制','Temperance','慢慢调和，急不得','节奏乱了，先稳住一件'],
+  ['恶魔','The Devil','看清是什么在绑住你','正在挣脱，继续往前'],
+  ['高塔','The Tower','突变打破旧局，长痛不如短痛','小震不断，早做打算'],
+  ['星星','The Star','希望在前面，慢慢恢复中','别灰心，光还在，只是远一点'],
+  ['月亮','The Moon','事情还没看清，别急着下结论','疑云正在散开，再等等'],
+  ['太阳','The Sun','光明顺利，开心就对了','好事多磨，但快到了'],
+  ['审判','Judgement','旧事有回音，是时候做个了断','还没准备好面对，先缓缓'],
+  ['世界','The World','圆满收官，告一段落','就差最后一步，别放弃']];
+  var btn=document.getElementById('tarot-go'),box=document.getElementById('tarot-box');
+  btn.addEventListener('click',function(){
+  var i=Math.floor(Math.random()*22);var rev=Math.random()<0.4;var c=CARDS[i];
+  box.style.borderStyle='solid';
+  box.innerHTML='<div style="font-size:12px;letter-spacing:2px;color:#999">你抽到的牌 · '+(rev?'逆位':'正位')+'</div>'
+  +'<div style="font-size:28px;font-weight:700;margin:8px 0;color:#333;'+(rev?'transform:rotate(180deg);display:inline-block':'')+'">'+c[0]+'</div>'
+  +'<div style="color:#888;font-size:13px">'+c[1]+(rev?'（逆位）':'（正位）')+'</div>'
+  +'<div style="margin-top:10px;color:#555;font-size:16px">'+(rev?c[3]:c[2])+'</div>'
+  +'<div style="margin-top:10px;font-size:12px;color:#aaa">塔罗抽牌 · thyong-glitch.github.io</div>';
+  btn.textContent='再抽一张';
   });
   })();
   </script>
