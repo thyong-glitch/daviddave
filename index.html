@@ -161,6 +161,7 @@ function jdn(y,m,d){var a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;return d
 function dayPillar(y,m,d){var idx=((jdn(y,m,d)+49)%60+60)%60;return{stem:idx%10,branch:idx%12};}
 function hourPillar(dayStem,hour){var hb=Math.floor(((hour+1)%24)/2);var grp=[0,5].indexOf(dayStem)>=0?0:[1,6].indexOf(dayStem)>=0?1:[2,7].indexOf(dayStem)>=0?2:[3,8].indexOf(dayStem)>=0?3:4;var start=[0,2,4,6,8][grp];return{stem:(start+hb)%10,branch:hb};}
 var DM_LINES={'甲':'甲木如大树，正直向上，认定的路会一直走下去。','乙':'乙木如藤蔓，柔韧变通，人缘和适应力是你的本钱。','丙':'丙火如太阳，热情爽快，藏不住心事，也暖得了人。','丁':'丁火如烛光，细心温和，想得深，也看得细。','戊':'戊土如高山，稳重可靠，答应的事一定做到。','己':'己土如田园，包容务实，总是默默把事情做好。','庚':'庚金如刀剑，果断、讲义气，决定了就快。','辛':'辛金如珠玉，精致敏感，标准高，眼光也准。','壬':'壬水如江河，聪明大气，脑子转得快，路也走得宽。','癸':'癸水如雨露，细腻灵秀，直觉强，心思细。'};
+var PERSONA={'甲':{t:'参天大树',s:'认准方向，就往上长',tags:['有担当','正直','带头冲']},'乙':{t:'藤蔓花草',s:'柔韧能屈能伸，哪里都能活',tags:['适应力强','人缘好','以柔克刚']},'丙':{t:'太阳之光',s:'热情直接，心里藏不住事',tags:['热心肠','感染力强','行动派']},'丁':{t:'烛光星火',s:'温暖细腻，越到夜里越亮',tags:['心思细','体贴','闷声发光']},'戊':{t:'高山厚土',s:'稳重可靠，说话算数',tags:['靠谱','能扛事','慢热型']},'己':{t:'田园之土',s:'包容滋养，最会过日子',tags:['顾家','有耐心','会持家']},'庚':{t:'宝剑锋',s:'千锤百炼，越难越利',tags:['说做就做','讲义气','不服输']},'辛':{t:'珠玉之光',s:'精致讲究，眼光最毒',tags:['精致','审美在线','外柔内刚']},'壬':{t:'江河大海',s:'脑子活，格局大，装得下事',tags:['聪明','灵活','见多识广']},'癸':{t:'春雨甘霖',s:'温润聪明，润物细无声',tags:['细腻','悟性高','低调']}};
 var EL_NOTE={'木':'木主仁，是生长的劲','火':'火主礼，是热情和表达','土':'土主信，是稳重和承载','金':'金主义，是果断和规则','水':'水主智，是流动和变通'};
 (function(){
 var sel=document.getElementById('bz-hour');
@@ -184,6 +185,7 @@ for(var k=0;k<5;k++){var e=['木','火','土','金','水'][k];line.push(e+' '+co
 html+='<p>五行分布：'+line.join(' · ')+'</p>';
 var ds=STEMS[D.stem];
 html+='<p>你的日主是 <b>'+ds+STEM_EL[D.stem]+'</b>。'+DM_LINES[ds]+'</p>';
+var P=PERSONA[ds];if(P){html+='<div style="margin:14px auto;padding:18px 14px;max-width:340px;text-align:center;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1"><div style="font-size:12px;letter-spacing:2px;color:#999">你的日主性格卡 · 截图分享给朋友</div><div style="font-size:26px;font-weight:700;margin:6px 0">'+P.t+'</div><div style="color:#555">'+P.s+'</div><div style="margin-top:8px;color:#8a6d3b">'+P.tags.map(function(t){return '#'+t;}).join(' ')+'</div><div style="margin-top:10px;font-size:12px;color:#aaa">'+ds+STEM_EL[D.stem]+'日主 · thyong-glitch.github.io</div></div>';}
 var maxE='',maxN=-1,minE=[],e2;
 for(e2 in counts){if(counts[e2]>maxN){maxN=counts[e2];maxE=e2;}if(counts[e2]===0)minE.push(e2);}
 html+='<p>命中 <b>'+maxE+'</b> 最旺（'+maxN+' 个）——'+EL_NOTE[maxE]+'，这是你天生的强项，用得好是福气，用过头也会累。</p>';
