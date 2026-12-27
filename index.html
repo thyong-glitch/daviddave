@@ -88,6 +88,7 @@
   <div class="svc"><div><b>面相</b><span>看五官和脸型，读性格、运势和状态，素颜照就能看</span></div><div class="mark">面</div></div>
   <div class="svc"><div><b>择日通胜</b><span>结婚、开张、搬家这些大事，帮你挑个合八字的好日子</span></div><div class="mark">日</div></div>
   <div class="svc"><div><b>易经占卦</b><span>有件事拿不定主意？摇一卦看个方向，一次问一件事</span></div><div class="mark">卦</div></div>
+  <div class="svc"><div><b>人生数字密码</b><span>用生日数字算出你的主命数，看天赋与功课</span></div><div class="mark">数</div></div>
   <p class="intro">想算一算？点下面的 Message 按钮，直接私信我。细算不标价、不做买卖 — 随喜一个红包就好，你给得心安，我收得理得。</p>
 
   <h2>免费试算 · 八字排盘</h2>
@@ -131,6 +132,43 @@
     <button id="gua-reset" type="button" style="display:none;background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px">重新占一卦</button>
     <div id="gua-result"></div>
   </div>
+
+  <h2>免费试算 · 人生数字密码</h2>
+  <p class="intro">西洋流传的「生命灵数」：把公历生日的每个数字加起来，加到一位数，就是你的<b>主命数</b> — 一把钥匙看天赋性格；生日里的数字摆进九宫格，缺的数字就是这辈子要补的功课。填生日当场算。</p>
+  <div class="calc">
+    <label>出生日期（公历）</label>
+    <input type="date" id="num-date" min="1930-01-01" max="2030-12-31">
+    <button id="num-go" type="button">算我的数字密码</button>
+    <div id="num-result"></div>
+  </div>
+  <script>
+  (function(){
+  var GIST={1:'开创者：独立、带头，天生有股往前冲的劲。',2:'协调者：温和、善解人意，最懂配合与倾听。',3:'表达者：创意多、口才好，是人群里的气氛担当。',4:'建设者：稳定务实，安全感就是你给的。',5:'自由者：爱变化、重体验，人生要自己说了算。',6:'照顾者：责任感强、顾家，把身边人放在前面。',7:'探究者：爱思考、求真相，慢工出细活。',8:'成就者：组织力强，对事业和财富有天生手感。',9:'大爱者：理想主义，心里装着很多人很多事。',11:'启发者（大师数）：直觉敏锐，能点醒身边的人。',22:'建造大师（大师数）：能把最大的理想，一砖一瓦落地。'};
+  var MISS={1:'主动开口、为自己争取',2:'耐心与配合',3:'把想法说出来',4:'秩序与坚持',5:'接受变化',6:'先照顾好自己',7:'静下来想清楚',8:'面对钱与权力',9:'放下与宽容'};
+  document.getElementById('num-go').addEventListener('click',function(){
+  var dv=document.getElementById('num-date').value;var box=document.getElementById('num-result');
+  if(!dv){box.innerHTML='<p class="note">先选出生日期。</p>';return;}
+  var digits=dv.replace(/-/g,'').split('').map(Number);
+  var sum=digits.reduce(function(a,b){return a+b;},0);
+  var steps=[sum];var s=sum;
+  while(s>9&&s!==11&&s!==22){s=String(s).split('').reduce(function(a,c){return a+ +c;},0);steps.push(s);}
+  var main=s;
+  var cnt={};digits.forEach(function(d){if(d>0)cnt[d]=(cnt[d]||0)+1;});
+  var grid=[[4,9,2],[3,5,7],[8,1,6]];
+  var gh='<div style="display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center;margin:12px 0">';
+  for(var r=0;r<3;r++)for(var c=0;c<3;c++){var n=grid[r][c];var has=cnt[n]||0;
+  gh+='<div style="height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;border:1px solid '+(has?'#8a6d3b':'#ddd')+';background:'+(has?'#faf3e3':'#f7f7f7')+';color:'+(has?'#333':'#bbb')+'"><b style="font-size:20px">'+n+'</b>'+(has?'<small>出现 '+has+' 次</small>':'<small>缺</small>')+'</div>';}
+  gh+='</div>';
+  var missing=[];for(var k=1;k<=9;k++)if(!cnt[k])missing.push(k);
+  var out='<p style="text-align:center">计算过程：'+digits.join(' + ')+' = '+steps.join(' → ')+'</p>';
+  out+='<div style="margin:14px auto;padding:18px 14px;max-width:340px;text-align:center;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1"><div style="font-size:12px;letter-spacing:2px;color:#999">你的主命数 · 截图分享</div><div style="font-size:40px;font-weight:700;margin:4px 0">'+main+'</div><div style="color:#555">'+GIST[main]+'</div><div style="margin-top:10px;font-size:12px;color:#aaa">人生数字密码 · thyong-glitch.github.io</div></div>';
+  out+='<p style="text-align:center"><b>出生九宫格</b>（亮起的是你生日里有的数字）</p>'+gh;
+  if(missing.length){out+='<p>你缺的数字：<b>'+missing.join('、')+'</b> — 缺数不是坏事，是这辈子要慢慢补的功课：'+missing.map(function(n){return n+'（'+MISS[n]+'）';}).join('；')+'。</p>';}
+  out+='<p class="note">数字密码是西洋民俗简法，仅供参考娱乐；想细看你的盘，点 Message 私信我。</p>';
+  box.innerHTML=out;
+  });
+  })();
+  </script>
 
   <h2>找到我</h2>
   <div class="social">
