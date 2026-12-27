@@ -89,7 +89,7 @@
   <div class="svc"><div><b>择日通胜</b><span>结婚、开张、搬家这些大事，帮你挑个合八字的好日子</span></div><div class="mark">日</div></div>
   <div class="svc"><div><b>易经占卦</b><span>有件事拿不定主意？摇一卦看个方向，一次问一件事</span></div><div class="mark">卦</div></div>
   <div class="svc"><div><b>人生数字密码</b><span>用生日数字算出你的主命数，看天赋与功课</span></div><div class="mark">数</div></div>
-  <div class="svc"><div><b>塔罗牌</b><span>西洋牌，一张牌看你当下的状态与方向</span></div><div class="mark">塔</div></div>
+  <div class="svc"><div><b>塔罗牌</b><span>西洋牌，三张看过去、现在与未来</span></div><div class="mark">塔</div></div>
   <p class="intro">想算一算？点下面的 Message 按钮，直接私信我。细算不标价、不做买卖 — 随喜一个红包就好，你给得心安，我收得理得。</p>
 
   <h2>免费试算 · 八字排盘</h2>
@@ -172,10 +172,10 @@
   </script>
 
   <h2>免费试算 · 塔罗抽牌</h2>
-  <p class="intro">心里想着一个问题，点一下抽一张牌。塔罗看的不是定数，是你当下的状态和方向 — 一张牌，一句话。</p>
+  <p class="intro">心里想着一个问题，点一下抽三张牌 — 过去、现在、未来，一张一个说法。塔罗看的不是定数，是方向。</p>
   <div class="calc">
-    <div id="tarot-box" style="margin:6px auto 12px;max-width:340px;padding:26px 14px;text-align:center;border:1px dashed #c9b896;border-radius:14px;background:#f7f3ea;color:#999">想好你的问题，点下面抽牌</div>
-    <button id="tarot-go" type="button">抽一张牌</button>
+    <div id="tarot-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:1px dashed #c9b896;border-radius:14px;background:#f7f3ea;color:#999">想好你的问题，点下面抽三张牌</div>
+    <button id="tarot-go" type="button">抽三张牌</button>
     <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点 Message 私信我。</p>
   </div>
   <script>
@@ -205,14 +205,17 @@
   ['世界','The World','圆满收官，告一段落','就差最后一步，别放弃']];
   var btn=document.getElementById('tarot-go'),box=document.getElementById('tarot-box');
   btn.addEventListener('click',function(){
-  var i=Math.floor(Math.random()*22);var rev=Math.random()<0.4;var c=CARDS[i];
-  box.style.borderStyle='solid';
-  box.innerHTML='<div style="font-size:12px;letter-spacing:2px;color:#999">你抽到的牌 · '+(rev?'逆位':'正位')+'</div>'
-  +'<div style="font-size:28px;font-weight:700;margin:8px 0;color:#333;'+(rev?'transform:rotate(180deg);display:inline-block':'')+'">'+c[0]+'</div>'
-  +'<div style="color:#888;font-size:13px">'+c[1]+(rev?'（逆位）':'（正位）')+'</div>'
-  +'<div style="margin-top:10px;color:#555;font-size:16px">'+(rev?c[3]:c[2])+'</div>'
-  +'<div style="margin-top:10px;font-size:12px;color:#aaa">塔罗抽牌 · thyong-glitch.github.io</div>';
-  btn.textContent='再抽一张';
+  var idx=[];while(idx.length<3){var r=Math.floor(Math.random()*22);if(idx.indexOf(r)<0)idx.push(r);}
+  var pos=['过去','现在','未来'];
+  var h='<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">';
+  for(var k=0;k<3;k++){var c=CARDS[idx[k]];var rev=Math.random()<0.4;
+  h+='<div style="flex:1;min-width:96px;max-width:160px;padding:12px 8px;border:1px solid #d8cfc0;border-radius:12px;background:#fff">'
+  +'<div style="font-size:12px;letter-spacing:2px;color:#999">'+pos[k]+'</div>'
+  +'<div style="font-size:19px;font-weight:700;margin:5px 0;color:#333;'+(rev?'transform:rotate(180deg);display:inline-block':'')+'">'+c[0]+'</div>'
+  +'<div style="color:#888;font-size:12px">'+c[1]+(rev?'（逆位）':'（正位）')+'</div>'
+  +'<div style="margin-top:7px;color:#555;font-size:13px">'+(rev?c[3]:c[2])+'</div></div>';}
+  h+='</div><div style="margin-top:10px;font-size:12px;color:#aaa">塔罗三张牌 · thyong-glitch.github.io</div>';
+  box.style.borderStyle='solid';box.innerHTML=h;btn.textContent='再抽一次';
   });
   })();
   </script>
