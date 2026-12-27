@@ -24,6 +24,18 @@
   background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
   .svc b{font-size:20px;font-weight:600}.svc span{color:var(--muted);font-size:14px;display:block}
   .svc .mark{color:var(--accent);font-size:22px;flex:none}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+  .calc label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}
+  .calc input,.calc select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
+  background:#171310;color:var(--ink);font-size:16px}
+  .calc button{width:100%;margin-top:18px;padding:13px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--accent);color:#171310;font-size:17px;font-weight:700}
+  .pillars{display:flex;gap:8px;margin:16px 0 4px}
+  .pillar{flex:1;text-align:center;background:#171310;border:1px solid var(--line);border-radius:12px;padding:10px 2px}
+  .pillar small{color:var(--muted);display:block;font-size:12px}
+  .pillar b{font-size:24px;letter-spacing:.1em}
+  .note{color:var(--muted);font-size:13px}
+  #bz-result p{margin:10px 0}
   .social{display:flex;flex-wrap:wrap;gap:10px}
   .social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.03)}
   footer{color:#8d7c68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
@@ -59,6 +71,17 @@
   <div class="svc"><div><b>易经占卦</b><span>梅花易数 · 一事一问</span></div><div class="mark">卦</div></div>
   <p class="intro">想算一算？点下面的 Message 按钮，直接私信我。</p>
 
+  <h2>免费试算 · 八字排盘</h2>
+  <p class="intro">填你的公历（阳历）出生日期和时辰，当场排盘给你看。认真算的，再私信我慢慢聊。</p>
+  <div class="calc">
+    <label>出生日期（公历）</label>
+    <input type="date" id="bz-date" min="1930-01-01" max="2030-12-31">
+    <label>出生时间（几点出世）</label>
+    <select id="bz-hour"></select>
+    <button id="bz-go" type="button">立即排盘</button>
+    <div id="bz-result"></div>
+  </div>
+
   <h2>找到我</h2>
   <div class="social">
     <a href="https://www.youtube.com/@thyong">YouTube @thyong</a>
@@ -67,5 +90,53 @@
 
   <footer>© David Yong · 我的第一个网站，建在 GitHub Pages 上</footer>
 </main>
+<script>
+var STEMS=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var BRANCHES=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var STEM_EL=['木','木','火','火','土','土','金','金','水','水'];
+var BR_EL=['水','土','木','木','土','火','火','土','金','金','土','水'];
+var TERMS=[['小寒',6.11,5.4055],['大寒',20.84,20.12],['立春',4.6295,3.87],['雨水',19.4599,18.73],['惊蛰',6.3826,5.63],['春分',21.4155,20.646],['清明',5.59,4.81],['谷雨',20.888,20.1],['立夏',6.318,5.52],['小满',21.86,21.04],['芒种',6.5,5.678],['夏至',22.20,21.37],['小暑',7.928,7.108],['大暑',23.65,22.83],['立秋',8.35,7.5],['处暑',23.95,23.13],['白露',8.44,7.646],['秋分',23.822,23.042],['寒露',9.098,8.318],['霜降',24.218,23.438],['立冬',8.218,7.438],['小雪',23.08,22.36],['大雪',7.9,7.18],['冬至',22.60,21.94]];
+var TERM_MONTH=[1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12];
+var JIE=[2,4,6,8,10,12,14,16,18,20,22,0];
+function termDay(year,idx){var c=year<2000?TERMS[idx][1]:TERMS[idx][2];var Y=year%100;return Math.floor(Y*0.2422+c)-Math.floor((Y-1)/4);}
+function yearPillar(y,m,d){var yy=y;var ld=termDay(y,2);if(m<2||(m===2&&d<ld))yy=y-1;var idx=((yy-4)%60+60)%60;return{stem:idx%10,branch:idx%12};}
+function monthPillar(y,m,d,yearStem){var best=null;for(var yy=y-1;yy<=y+1;yy++){for(var k=0;k<12;k++){var ti=JIE[k];var tm=TERM_MONTH[ti];var td=termDay(yy,ti);var cmp=(y-yy)||(m-tm)||(d-td);if(cmp>=0){var key=yy*10000+tm*100+td;if(!best||key>best.key)best={key:key,k:k};}}}
+var mi=best.k;var branch=(2+mi)%12;var grp=[0,5].indexOf(yearStem)>=0?0:[1,6].indexOf(yearStem)>=0?1:[2,7].indexOf(yearStem)>=0?2:[3,8].indexOf(yearStem)>=0?3:4;var startStem=[2,4,6,8,0][grp];return{stem:(startStem+mi)%10,branch:branch};}
+function jdn(y,m,d){var a=Math.floor((14-m)/12),y2=y+4800-a,m2=m+12*a-3;return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;}
+function dayPillar(y,m,d){var idx=((jdn(y,m,d)+49)%60+60)%60;return{stem:idx%10,branch:idx%12};}
+function hourPillar(dayStem,hour){var hb=Math.floor(((hour+1)%24)/2);var grp=[0,5].indexOf(dayStem)>=0?0:[1,6].indexOf(dayStem)>=0?1:[2,7].indexOf(dayStem)>=0?2:[3,8].indexOf(dayStem)>=0?3:4;var start=[0,2,4,6,8][grp];return{stem:(start+hb)%10,branch:hb};}
+var DM_LINES={'甲':'甲木如大树，正直向上，认定的路会一直走下去。','乙':'乙木如藤蔓，柔韧变通，人缘和适应力是你的本钱。','丙':'丙火如太阳，热情爽快，藏不住心事，也暖得了人。','丁':'丁火如烛光，细心温和，想得深，也看得细。','戊':'戊土如高山，稳重可靠，答应的事一定做到。','己':'己土如田园，包容务实，总是默默把事情做好。','庚':'庚金如刀剑，果断、讲义气，决定了就快。','辛':'辛金如珠玉，精致敏感，标准高，眼光也准。','壬':'壬水如江河，聪明大气，脑子转得快，路也走得宽。','癸':'癸水如雨露，细腻灵秀，直觉强，心思细。'};
+var EL_NOTE={'木':'木主仁，是生长的劲','火':'火主礼，是热情和表达','土':'土主信，是稳重和承载','金':'金主义，是果断和规则','水':'水主智，是流动和变通'};
+(function(){
+var sel=document.getElementById('bz-hour');
+var names=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'];
+for(var h=0;h<24;h++){var o=document.createElement('option');o.value=h;var hb=Math.floor(((h+1)%24)/2);o.textContent=h+' 点（'+names[hb]+'）';if(h===12)o.selected=true;sel.appendChild(o);}
+document.getElementById('bz-go').addEventListener('click',function(){
+var dv=document.getElementById('bz-date').value;var box=document.getElementById('bz-result');
+if(!dv){box.innerHTML='<p class="note">先选出生日期。</p>';return;}
+var p=dv.split('-');var y=+p[0],m=+p[1],d=+p[2];var hour=+sel.value;
+var dy=y,dm=m,dd=d;
+if(hour===23){var t=new Date(y,m-1,d+1);dy=t.getFullYear();dm=t.getMonth()+1;dd=t.getDate();}
+var Y=yearPillar(y,m,d),M=monthPillar(y,m,d,Y.stem),D=dayPillar(dy,dm,dd),H=hourPillar(D.stem,hour);
+var ps=[Y,M,D,H];var labels=['年柱','月柱','日柱','时柱'];
+var html='<div class="pillars">';
+for(var i=0;i<4;i++){html+='<div class="pillar"><small>'+labels[i]+'</small><b>'+STEMS[ps[i].stem]+BRANCHES[ps[i].branch]+'</b></div>';}
+html+='</div>';
+var counts={'木':0,'火':0,'土':0,'金':0,'水':0};
+for(var j=0;j<4;j++){counts[STEM_EL[ps[j].stem]]++;counts[BR_EL[ps[j].branch]]++;}
+var order=['金','木','水','火','土'];var line=[];
+for(var k=0;k<5;k++){var e=['木','火','土','金','水'][k];line.push(e+' '+counts[e]);}
+html+='<p>五行分布：'+line.join(' · ')+'</p>';
+var ds=STEMS[D.stem];
+html+='<p>你的日主是 <b>'+ds+STEM_EL[D.stem]+'</b>。'+DM_LINES[ds]+'</p>';
+var maxE='',maxN=-1,minE=[],e2;
+for(e2 in counts){if(counts[e2]>maxN){maxN=counts[e2];maxE=e2;}if(counts[e2]===0)minE.push(e2);}
+html+='<p>命中 <b>'+maxE+'</b> 最旺（'+maxN+' 个）——'+EL_NOTE[maxE]+'，这是你天生的强项，用得好是福气，用过头也会累。</p>';
+if(minE.length){html+='<p>命中没见到 <b>'+minE.join('、')+'</b>——'+minE.map(function(e){return EL_NOTE[e];}).join('；')+'，这一面多半要靠后天自己补，不必强求，知道就好。</p>';}
+html+='<p class="note">本工具按通用节气公式试算，节气交界日前后一天可能有出入；内容只供参考和娱乐，不作任何保证。想认真看你的盘，点「Message 我」私信我，慢慢聊。</p>';
+box.innerHTML=html;
+});
+})();
+</script>
 </body>
 </html>
