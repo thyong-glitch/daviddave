@@ -101,6 +101,7 @@
   <div class="svc"><div><b>择日通胜</b><span>结婚、开张、搬家这些大事，帮你挑个合八字的好日子</span></div><div class="mark">日</div></div>
   <div class="svc"><div><b>易经占卦</b><span>有件事拿不定主意？摇一卦看个方向，一次问一件事</span></div><div class="mark">卦</div></div>
   <div class="svc"><div><b>人生数字密码</b><span>用生日数字算出你的主命数，看天赋与功课</span></div><div class="mark">数</div></div>
+  <div class="svc"><div><b>号码测吉凶</b><span>手机号、车牌号测一测，看这个号码旺不旺你</span></div><div class="mark">号</div></div>
   <div class="svc"><div><b>塔罗牌</b><span>西洋牌，三张看过去、现在与未来</span></div><div class="mark">塔</div></div>
   <p class="intro">下面的工具是机器排盘，免费自己玩；要我亲手细算的，点 Message 私信我 — 不标价、不做买卖，随喜一个红包就好，你给得心安，我收得理得。</p>
 
@@ -183,6 +184,65 @@
   })();
   </script>
 
+  <h2>免费自助试算 · 号码测吉凶</h2>
+  <div class="calc">
+    <p class="intro">手机号、车牌号都能测：输号码，看数理旺不旺你。换新号码时，输两个比一比，挑顺的那个。</p>
+    <label>号码（手机 / 车牌里的数字）</label>
+    <input id="num-a" inputmode="numeric" placeholder="例如 0412 345 678">
+    <label>对比号码（可选）</label>
+    <input id="num-b" inputmode="numeric" placeholder="想比较的另一个号码">
+    <button class="btn" onclick="numTest()">测一测</button>
+    <div class="result" id="num-out"></div>
+  </div>
+  <script>
+  var JI81={};[1,3,5,6,8,11,13,15,16,21,23,24,25,29,31,32,33,35,37,39,41,45,47,48,52,57,61,63,65,67,68,81].forEach(function(n){JI81[n]=2;});
+  [4,9,10,12,14,19,20,22,28,34,36,53,54,56,60].forEach(function(n){JI81[n]=0;});
+  function num81(n){var v=JI81[n];return v===undefined?1:v;}
+  var STAR={};function regS(p,s,t){p.forEach(function(x){STAR[x]=[s,t];});}
+  regS(['13','31','68','86','49','94','27','72'],'天医','偏财运');
+  regS(['14','41','67','76','39','93','28','82'],'生气','贵人缘');
+  regS(['19','91','78','87','34','43','26','62'],'延年','事业心');
+  regS(['11','22','33','44','55','66','77','88','99','00'],'伏位','守成稳');
+  regS(['12','21','69','96','48','84','37','73'],'绝命','防破财');
+  regS(['18','81','79','97','36','63','24','42'],'五鬼','防多变');
+  regS(['16','61','47','74','38','83','29','92'],'六煞','防纠缠');
+  regS(['17','71','89','98','46','64','23','32'],'祸害','防口舌');
+  var GOODN={'天医':1,'生气':1,'延年':1,'伏位':1};
+  function analyseNum(raw){
+  var d=(raw||'').replace(/\D/g,'');if(d.length<4)return null;
+  var tail=d.slice(-4);var n=parseInt(tail,10)%80;if(n===0)n=80;
+  var band=num81(n);var good=0,bad=0,tc={};
+  for(var i=0;i<d.length-1;i++){var st=STAR[d.substr(i,2)];if(!st)continue;
+  if(GOODN[st[0]]){good++;}else{bad++;}tc[st[1]]=(tc[st[1]]||0)+1;}
+  var score=band*2+(good-bad);
+  var verdict=score>=6?'旺':(score>=3?'顺':(score>=0?'平':'要留神'));
+  var theme='',best=-1;for(var k in tc){if(tc[k]>best){best=tc[k];theme=k;}}
+  return {tail:tail,n:n,band:band,good:good,bad:bad,verdict:verdict,theme:theme};
+  }
+  var BANDT=['凶数','半吉','吉数'];
+  var LINEN={'旺':'这个号码气场不错，旺你，用着顺手就继续用。','顺':'这个号码整体顺，没什么大毛病，放心用。','平':'这个号码中规中矩，不旺不冲，平平淡淡也是福。','要留神':'这个号码磁场偏冲，用着别扭的话，换号时挑个更旺的。'};
+  function numCard(r,label){
+  var stars=r.band===2?'★★★':(r.band===1?'★★':'★');
+  return '<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1">'
+  +(label?'<div style="font-size:12px;color:#999">'+label+'</div>':'')
+  +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px;color:#999">号码测吉凶 · 截图分享</div>'
+  +'<div style="font-size:30px;font-weight:700;margin:4px 0">'+r.verdict+'</div>'
+  +'<div style="color:#555">尾号 '+r.tail+' → 81 数理 <b>'+r.n+'</b> 号（'+BANDT[r.band]+' '+stars+'）</div>'
+  +'<div style="color:#555;margin-top:4px">数字磁场：吉星 '+r.good+' 组 · 冲星 '+r.bad+' 组'+(r.theme?' · 主气：'+r.theme:'')+'</div>'
+  +'<div style="margin-top:8px">'+LINEN[r.verdict]+'</div>'
+  +'<div style="margin-top:10px;font-size:12px;color:#aaa">号码测吉凶 · thyong-glitch.github.io</div></div></div>';
+  }
+  function numTest(){
+  var out=document.getElementById('num-out');
+  var a=analyseNum(document.getElementById('num-a').value);
+  if(!a){out.innerHTML='<p class="note">号码至少要有 4 位数字，再试试。</p>';return;}
+  var h=numCard(a,'');
+  var b=analyseNum(document.getElementById('num-b').value);
+  if(b)h+=numCard(b,'对比号码');
+  h+='<p class="note">算法：取尾号四位 ÷ 80 取余查 81 数理，再配数字磁场八星。各家版本略有出入，仅供参考娱乐。想细看命盘，点下面 Message 私信我。</p>';
+  out.innerHTML=h;
+  }
+  </script>
   <h2>免费自助试算 · 塔罗抽牌</h2>
   <p class="intro">心里想着一个问题，点一下抽三张牌 — 过去、现在、未来，一张一个说法。塔罗看的不是定数，是方向。</p>
   <div class="calc">
