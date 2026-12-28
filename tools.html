@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小工具 · 手相自测 — David Yong</title>
+<style>
+  :root{color-scheme:dark;--bg:#171310;--card:#241d18;--ink:#f5ead9;--muted:#c9b8a3;--accent:#e8a04c;--line:#3d322a}
+  *{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#3a2a1c,var(--bg));color:var(--ink);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+  main{max-width:880px;margin:0 auto;padding:104px 20px 64px}
+  .kicker{letter-spacing:.35em;font-size:12px;color:var(--accent);text-transform:uppercase}
+  h1{font-size:42px;margin:10px 0 6px;line-height:1.15}
+  .sub{color:var(--muted);font-size:17px;margin:0 0 8px}
+  .intro{color:var(--muted);margin:18px 0 34px}
+  h2{font-size:15px;letter-spacing:.25em;color:var(--accent);margin:34px 0 14px}
+  a.song{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+  a.song:active,a.song:hover{border-color:var(--accent)}
+  .song b{font-size:16px;font-weight:600}.song span{color:var(--muted);font-size:12px;display:block}
+  .play{color:var(--accent);font-size:16px;flex:none}
+  .svc{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
+  .svc b{font-size:20px;font-weight:600}.svc span{color:var(--muted);font-size:14px;display:block}
+  .svc .mark{color:var(--accent);font-size:22px;flex:none}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+  .calc label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}
+  .calc input,.calc select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
+  background:#171310;color:var(--ink);font-size:16px}
+  .calc button{width:100%;margin-top:18px;padding:13px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--accent);color:#171310;font-size:17px;font-weight:700}
+  .pillars{display:flex;gap:8px;margin:16px 0 4px}
+  .pillar{flex:1;text-align:center;background:#171310;border:1px solid var(--line);border-radius:12px;padding:10px 2px}
+  .pillar small{color:var(--muted);display:block;font-size:12px}
+  .pillar b{font-size:24px;letter-spacing:.1em}
+  .note{color:var(--muted);font-size:13px}
+  #bz-result p{margin:10px 0}
+  .yao{width:190px;margin:5px 0;display:flex;gap:14px}
+  .yao i{display:block;height:11px;background:var(--accent);border-radius:3px;flex:1}
+  .yao.moving i{background:#e86a4c}
+  .gua-box{background:#171310;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .alm p{margin:8px 0}
+  .alm b{color:var(--accent)}
+  .social{display:flex;flex-wrap:wrap;gap:10px}
+  .social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.03);flex:1 1 150px;text-align:center}
+  footer{color:#8d7c68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+
+  .zw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+  .zw-cell{background:#171310;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-height:106px}
+  .zw-cell .pz{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+  .zw-cell .pn{font-weight:700;font-size:13px;margin:1px 0 2px}
+  .zw-cell .pn .bdg{color:var(--accent);font-size:11px}
+  .zw-cell .ms{font-size:14px;line-height:1.45}
+  .zw-cell .mn{color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}
+  .zw-cell .hua{color:var(--accent);font-size:11px;font-weight:700}
+  .zw-cell.soul{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .zw-mid{grid-column:2/4;grid-row:2/4;background:#171310;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .zw-mid b{color:var(--accent)}
+
+  html{scroll-behavior:smooth}
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(23,19,16,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.04em}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
+  .nav-links a:hover{color:var(--accent)}
+  .hero{text-align:center;padding:24px 0 4px}
+  .hero h1{font-size:52px}
+  .hero .sub{font-size:18px}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+  .hbtn{display:inline-block;padding:12px 28px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:16px}
+  .hbtn.main{background:var(--accent);color:#171310;font-weight:700}
+  .hero-quote{color:var(--muted);font-size:15px;margin:20px 0 0}
+  .sect{scroll-margin-top:84px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
+  .tab.on{background:var(--accent);color:#171310;font-weight:700;border-color:var(--accent)}
+  .cpanel,.tpanel{display:none}
+  .cpanel.on,.tpanel.on{display:block}
+  .songgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .scard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .scard:hover{border-color:var(--accent)}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#000}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .pbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(20,14,10,.55);border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
+  .stitle{display:block;font-weight:600;font-size:16px;padding:10px 14px 0}
+  .ssub{display:block;color:var(--muted);font-size:12px;padding:2px 14px 12px}
+  .mrow{display:flex;gap:12px;flex-wrap:wrap}
+  .mcard{flex:1 1 190px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .mcard p{margin:4px 0}
+  .mcard .mcard-t{color:var(--accent);font-weight:700}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .qrrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .qrbox{flex:1 1 200px;background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center}
+  .qrbox img{width:100%;height:230px;object-fit:contain;display:block}
+  .qrbox p{color:#2A2018;font-size:13px;margin:auto 0 0;padding-top:10px;text-align:center}
+  @media (max-width:640px){.songgrid{grid-template-columns:1fr}.hero h1{font-size:40px}.nav-links{gap:12px}}
+  .grp-t{color:var(--accent);font-size:13px;letter-spacing:.2em;margin:20px 0 8px}
+
+.palm-group{margin:18px 0}
+.palm-group h4{margin:0 0 4px;font-size:16px}
+.palm-group .hint{margin:0 0 10px;opacity:.75;font-size:13px}
+.palm-opts{display:grid;gap:8px}
+.palm-opt{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:inherit;cursor:pointer;width:100%}
+.palm-opt svg{flex:0 0 64px}
+.palm-opt.sel{border-color:#e8a04c;background:rgba(232,160,76,.12)}
+.palm-opt b{display:block;font-size:15px}
+.palm-opt span{font-size:13px;opacity:.8}
+.palm-result{margin-top:16px;padding:14px;border-radius:12px;background:rgba(232,160,76,.08);border:1px solid rgba(232,160,76,.35);display:none}
+.palm-result p{margin:6px 0;line-height:1.7}
+.toollink{display:block;margin:14px 0;padding:12px 14px;border-radius:12px;border:1px dashed rgba(232,160,76,.5);text-align:center;color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<main id="top" style="max-width:880px;margin:0 auto;padding:20px 16px 48px">
+<p><a href="index.html" style="color:inherit">← 回 David Yong 主页</a></p>
+<h2 style="margin-top:8px">顺便玩玩 · 趣味小工具</h2>
+<section class="tool" id="tool-palm">
+<h3>免费自助试算 · 手相自测</h3>
+<p>不用拍照，不用上传。对着自己的手掌，把三条主线各选一个最像的形态，一分钟看个大概 — 看的是节奏和倾向，不是判决书。</p>
+<div class="palm-group" data-group="life"><h4>生命线</h4><p class="hint">绕着拇指根的那条弧线，看它的弧度。</p><div class="palm-opts"><button type="button" class="palm-opt" data-key="a"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M20 8 C8 16 8 30 22 38" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>弧度大、绕得开</b><span>弧线饱满，环抱拇指根</span></span></button><button type="button" class="palm-opt" data-key="b"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M24 8 C17 15 17 29 25 37" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>弧度小、贴得近</b><span>贴着拇指根，弧线收紧</span></span></button><button type="button" class="palm-opt" data-key="c"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M20 8 C11 15 10 24 16 32 M19 34 C21 36 23 37 25 38" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>中段浅或断续</b><span>中间有一段比较浅、断开或呈链状</span></span></button></div></div><div class="palm-group" data-group="heart"><h4>感情线</h4><p class="hint">手指下方横着的那条，看它伸到哪里。</p><div class="palm-opts"><button type="button" class="palm-opt" data-key="a"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M6 14 L52 10" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>长 — 到食指下方</b><span>一路伸到食指根部附近</span></span></button><button type="button" class="palm-opt" data-key="b"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M6 14 L42 11" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>中 — 到中指下方</b><span>停在中指根部附近</span></span></button><button type="button" class="palm-opt" data-key="c"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M6 14 L32 12" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>短 — 到无名指下方</b><span>只到无名指根部附近</span></span></button></div></div><div class="palm-group" data-group="head"><h4>智慧线</h4><p class="hint">手掌中间横着的那条，看它怎么走。</p><div class="palm-opts"><button type="button" class="palm-opt" data-key="a"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M8 26 L54 24" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>平直往前走</b><span>一条直线，少拐弯</span></span></button><button type="button" class="palm-opt" data-key="b"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M8 24 C24 24 38 28 52 36" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>往下弯</b><span>走着走着往手掌下方弯</span></span></button><button type="button" class="palm-opt" data-key="c"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><rect x="4" y="4" width="56" height="36" rx="10" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M14 22 L54 26" fill="none" stroke="#e8a04c" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>起点就和生命线分开</b><span>开头不黏在一起，各走各的</span></span></button></div></div>
+<button type="button" id="palm-go" class="hbtn main" style="margin-top:6px">看我的手相结果</button>
+<p id="palm-warn" style="display:none;color:#e8a04c">先把三条线都选好，再看结果。</p>
+<div class="palm-result" id="palm-result"></div>
+<p style="font-size:13px;opacity:.75;margin-top:14px">先说清：生命线的长短跟寿命没有关系，看的是精力节奏。手相仅供参考娱乐，想让老师细看，把双手掌心照片（自然光、不要美颜，并注明惯用手）私信发来。</p>
+<p><a class="hbtn" href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">💬 私信老师细看</a></p>
+</section>
+<footer>© David Yong · 我的第一个网站，建在 GitHub Pages 上</footer>
+</main>
+<script>
+var PALM_READINGS = {
+ life: {
+  a: "【生命线】精力底子厚、恢复快，是能扛事的节奏。提醒一句：别仗着底子好硬熬，扛得住不等于不用歇。",
+  b: "【生命线】精力金贵，花在刀刃上。做事专注、续航靠节奏，适合细水长流，不用跟人拼蛮力。",
+  c: "【生命线】人生中段多半有过一段换挡期 — 换过工、搬过家，或身体提醒过你。线浅不是弱，是后半程更懂保养的记号。"
+ },
+ heart: {
+  a: "【感情线】对人对事都投入，认定了就认真到底。心软是你的优点，只是别把委屈都自己吞。",
+  b: "【感情线】稳重派，表达不张扬，但行动比话多。跟你过日子，靠的是做，不是说。",
+  c: "【感情线】干脆利落，不拖泥带水。喜欢留白，真正走进你心里的人不多，但个个是真的。"
+ },
+ head: {
+  a: "【智慧线】逻辑派，想清楚才动手。适合技术、数字、讲规矩的活，越做越稳。",
+  b: "【智慧线】想象力和感受力强，脑子转弯快。适合创意、表达、跟人打交道的事。",
+  c: "【智慧线】独立判断，不爱跟风，认定的路自己走。年轻时就比同龄人有主见。"
+ }
+};
+var palmSel = {life:null, heart:null, head:null};
+document.querySelectorAll('.palm-group').forEach(function(g){
+  var gid = g.getAttribute('data-group');
+  g.querySelectorAll('.palm-opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      g.querySelectorAll('.palm-opt').forEach(function(b){ b.classList.remove('sel'); });
+      btn.classList.add('sel');
+      palmSel[gid] = btn.getAttribute('data-key');
+    });
+  });
+});
+document.getElementById('palm-go').addEventListener('click', function(){
+  var warn = document.getElementById('palm-warn');
+  if(!palmSel.life || !palmSel.heart || !palmSel.head){ warn.style.display='block'; return; }
+  warn.style.display='none';
+  var box = document.getElementById('palm-result');
+  box.innerHTML = '<p>' + PALM_READINGS.life[palmSel.life] + '</p><p>' + PALM_READINGS.heart[palmSel.heart] + '</p><p>' + PALM_READINGS.head[palmSel.head] + '</p><p><b>一句话：</b>三条线看的是你这个人的节奏，不是判决书 — 线会随人变，你走的路才是真的。</p>';
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+</script>
+</body>
+</html>
