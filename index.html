@@ -3,108 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Yong｜澳洲华人厨师，写自己的歌</title>
-<meta name="description" content="David Yong — 澳洲华人厨师，写自己的歌。完整版都在 YouTube。">
+<title>David Yong｜黄历 · 命理测算 · 市场观察</title>
+<meta name="description" content="David Yong｜定居墨尔本 · 整理传统历法、命理工具与日常观察。今日黄历、八字、紫微、易经占卦免费自助试算，附市场与 AI 观察。">
 <style>
-  :root{color-scheme:dark;--bg:#171310;--card:#241d18;--ink:#f5ead9;--muted:#c9b8a3;--accent:#e8a04c;--line:#3d322a}
-  *{box-sizing:border-box} body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#3a2a1c,var(--bg));color:var(--ink);
-  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
-  main{max-width:880px;margin:0 auto;padding:104px 20px 64px}
-  .kicker{letter-spacing:.35em;font-size:12px;color:var(--accent);text-transform:uppercase}
-  h1{font-size:42px;margin:10px 0 6px;line-height:1.15}
-  .sub{color:var(--muted);font-size:17px;margin:0 0 8px}
-  .intro{color:var(--muted);margin:18px 0 34px}
-  h2{font-size:15px;letter-spacing:.25em;color:var(--accent);margin:34px 0 14px}
-  a.song{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
-  a.song:active,a.song:hover{border-color:var(--accent)}
-  .song b{font-size:16px;font-weight:600}.song span{color:var(--muted);font-size:12px;display:block}
-  .play{color:var(--accent);font-size:16px;flex:none}
-  .svc{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:12px 0}
-  .svc b{font-size:20px;font-weight:600}.svc span{color:var(--muted);font-size:14px;display:block}
-  .svc .mark{color:var(--accent);font-size:22px;flex:none}
-  .calc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
-  .calc label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}
-  .calc input,.calc select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);
-  background:#171310;color:var(--ink);font-size:16px}
-  .calc button{width:100%;margin-top:18px;padding:13px;border:none;border-radius:999px;cursor:pointer;
-  background:var(--accent);color:#171310;font-size:17px;font-weight:700}
-  .pillars{display:flex;gap:8px;margin:16px 0 4px}
-  .pillar{flex:1;text-align:center;background:#171310;border:1px solid var(--line);border-radius:12px;padding:10px 2px}
-  .pillar small{color:var(--muted);display:block;font-size:12px}
-  .pillar b{font-size:24px;letter-spacing:.1em}
-  .note{color:var(--muted);font-size:13px}
-  #bz-result p{margin:10px 0}
-  .yao{width:190px;margin:5px 0;display:flex;gap:14px}
-  .yao i{display:block;height:11px;background:var(--accent);border-radius:3px;flex:1}
-  .yao.moving i{background:#e86a4c}
-  .gua-box{background:#171310;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px}
-  .alm p{margin:8px 0}
-  .alm b{color:var(--accent)}
-  .social{display:flex;flex-wrap:wrap;gap:10px}
-  .social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.03);flex:1 1 150px;text-align:center}
-  footer{color:#8d7c68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
-
-  .zw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
-  .zw-cell{background:#171310;border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-height:106px}
-  .zw-cell .pz{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
-  .zw-cell .pn{font-weight:700;font-size:13px;margin:1px 0 2px}
-  .zw-cell .pn .bdg{color:var(--accent);font-size:11px}
-  .zw-cell .ms{font-size:14px;line-height:1.45}
-  .zw-cell .mn{color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}
-  .zw-cell .hua{color:var(--accent);font-size:11px;font-weight:700}
-  .zw-cell.soul{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .zw-mid{grid-column:2/4;grid-row:2/4;background:#171310;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
-  .zw-mid b{color:var(--accent)}
-
-  html{scroll-behavior:smooth}
-  nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(23,19,16,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-  .nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.04em}
-  .nav-links{display:flex;gap:18px;flex-wrap:wrap}
-  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
-  .nav-links a:hover{color:var(--accent)}
-  .hero{text-align:center;padding:24px 0 4px}
-  .hero h1{font-size:52px}
-  .hero .sub{font-size:18px}
-  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
-  .hbtn{display:inline-block;padding:12px 28px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none;font-size:16px}
-  .hbtn.main{background:var(--accent);color:#171310;font-weight:700}
-  .hero-quote{color:var(--muted);font-size:15px;margin:20px 0 0}
-  .sect{scroll-margin-top:84px}
-  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-  .tab{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer;font-family:inherit}
-  .tab.on{background:var(--accent);color:#171310;font-weight:700;border-color:var(--accent)}
-  .cpanel,.tpanel{display:none}
-  .cpanel.on,.tpanel.on{display:block}
-  .songgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .scard{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .scard:hover{border-color:var(--accent)}
-  .thumb{position:relative;display:block;aspect-ratio:16/9;background:#000}
-  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .pbtn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(20,14,10,.55);border:1px solid rgba(255,255,255,.4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px}
-  .stitle{display:block;font-weight:600;font-size:16px;padding:10px 14px 0}
-  .ssub{display:block;color:var(--muted);font-size:12px;padding:2px 14px 12px}
-  .mrow{display:flex;gap:12px;flex-wrap:wrap}
-  .mcard{flex:1 1 190px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-  .mcard p{margin:4px 0}
-  .mcard .mcard-t{color:var(--accent);font-weight:700}
-  .hint{font-size:11px;color:var(--muted);margin-top:4px}
-  .qrrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}
-  .qrbox{flex:1 1 200px;background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center}
-  .qrbox img{width:100%;height:230px;object-fit:contain;display:block}
-  .qrbox p{color:#2A2018;font-size:13px;margin:auto 0 0;padding-top:10px;text-align:center}
-  @media (max-width:640px){.songgrid{grid-template-columns:1fr}.hero h1{font-size:40px}.nav-links{gap:12px}}
-  .grp-t{color:var(--accent);font-size:13px;letter-spacing:.2em;margin:20px 0 8px}
+:root{color-scheme:light;--b:#F7F3EB;--c:#FFFDFA;--ink:#231F1B;--muted:#6E655A;--r:#B53D2B;--g:#9A7B4F;--accent:#9A7B4F;--line:#E5DDD0;--s:"Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--b);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+main{max-width:880px;margin:0 auto;padding:96px 20px 64px}
+.kicker{letter-spacing:.35em;font-size:12px;color:var(--g);text-transform:uppercase}
+h1{font-family:var(--s);font-size:52px;margin:10px 0 6px;line-height:1.15}
+.sub{color:var(--muted);font-size:16px;margin:0}
+h2{font-family:var(--s);font-size:21px;letter-spacing:.1em;margin:40px 0 16px;display:flex;align-items:center;gap:12px}
+.sect>h2::before{content:"";flex:none;width:7px;height:7px;background:var(--g);transform:rotate(45deg)}
+.sect>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--g),transparent);opacity:.55}
+.intro{color:var(--muted);margin:14px 0}
+.note{color:var(--muted);font-size:13px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+.calc,.mcard,.svc{background:var(--c);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(35,31,27,.04)}
+.pillar,.zw-cell,.zw-mid,.gua-box{background:#FBF8F1;border:1px solid var(--line);border-radius:12px}
+html{scroll-behavior:smooth}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,243,235,.92);border-bottom:1px solid var(--line)}
+.nav-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;font-family:var(--s)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
+.nav-links a:hover{color:var(--r)}
+.sect{scroll-margin-top:84px}
+.hero{text-align:center;padding:18px 0 4px}
+.hero-quote{font-family:var(--s);font-size:20px;max-width:580px;margin:24px auto 6px;padding:15px 12px;border-top:1px solid var(--g);border-bottom:1px solid var(--g)}
+.hero-quote b{color:var(--r);font-weight:600}
+.hero-row{display:flex;gap:22px;align-items:center;max-width:660px;margin:22px auto 0;text-align:left;scroll-margin-top:84px}
+.seal{flex:none;width:104px;height:104px;background:var(--r);border-radius:10px;color:#fff;font-family:var(--s);font-size:54px;font-weight:700;line-height:104px;text-align:center;box-shadow:inset 0 0 0 9px var(--r),inset 0 0 0 11px rgba(255,255,255,.9),0 8px 22px rgba(181,61,43,.22)}
+.alm-wrap{flex:1;min-width:0}
+.alm-head{display:flex;align-items:center;gap:9px;margin:0 0 2px}
+.alm-head h2{margin:0;font-size:19px}
+.alm-seal{flex:none;background:var(--r);color:#fff;border-radius:5px;font-family:var(--s);font-size:14px;padding:2px 6px}
+.alm-note{color:var(--muted);font-size:13px;max-width:600px;margin:14px auto 0}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
+.hbtn{display:inline-block;padding:12px 28px;border-radius:999px;border:1px solid var(--g);color:var(--g);text-decoration:none;font-size:16px}
+.hbtn.main{background:var(--r);border-color:var(--r);color:#fff;font-weight:700}
+.calc{padding:20px;margin:12px 0}
+.calc label{display:block;color:var(--muted);font-size:14px;margin:12px 0 6px}
+.calc input,.calc select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:16px}
+.calc button{width:100%;margin-top:18px;padding:13px;border:none;border-radius:999px;background:var(--r);color:#fff;font-size:17px;font-weight:700}
+.alm p{margin:7px 0}
+.alm-gz{font-family:var(--s);font-size:19px;font-weight:700}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 9px;margin:2px 4px 2px 0;font-size:13px;color:var(--muted)}
+.chip.yi{border-color:rgba(181,61,43,.5);color:var(--r)}
+.yj-t{display:inline-block;padding:1px 6px;border-radius:5px;color:#fff;font-size:13px;margin-right:4px}
+.yj-yi{background:var(--r)}
+.yj-ji{background:#8A7F70}
+.pillars{display:flex;gap:8px;margin:16px 0 4px}
+.pillar{flex:1;text-align:center;padding:10px 2px}
+.pillar small{color:var(--muted);display:block;font-size:12px}
+.pillar b{font-size:24px;letter-spacing:.1em}
+#bz-result p{margin:10px 0}
+.yao{width:190px;margin:5px 0;display:flex;gap:14px}
+.yao i{display:block;height:11px;background:var(--g);border-radius:3px;flex:1}
+.yao.moving i{background:var(--r)}
+.gua-box{padding:14px 16px;margin-top:14px}
+.zw-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}
+.zw-cell{border-radius:10px;padding:7px 8px;min-height:106px}
+.zw-cell .pz{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.zw-cell .pn{font-weight:700;font-size:13px;margin:1px 0 2px}
+.zw-cell .pn .bdg{color:var(--g);font-size:11px}
+.zw-cell .ms{font-size:14px;line-height:1.45}
+.zw-cell .mn{color:var(--muted);font-size:11px;line-height:1.45;margin-top:2px}
+.zw-cell .hua{color:var(--r);font-size:11px;font-weight:700}
+.zw-cell.soul{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.zw-mid{grid-column:2/4;grid-row:2/4;border-radius:10px;padding:10px 12px;font-size:13px}
+.zw-mid b{color:var(--r)}
+.mrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.mcard{padding:16px 18px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.mcard p{margin:4px 0}
+.mcard .hint{margin-top:auto;padding-top:4px}
+.mcard-t{color:var(--g);font-weight:700}
+.tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.up{color:#3E7C35;background:rgba(96,150,80,.15)}
+.tag.dn{color:var(--r);background:rgba(181,61,43,.1)}
+#btc-spark{width:100%;height:44px;margin-top:6px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;margin:10px 0}
+.svc b{font-size:19px;font-weight:600;font-family:var(--s)}
+.svc span{color:var(--muted);font-size:14px;display:block}
+.svc .mark{font-family:var(--s);font-size:24px;color:var(--g);flex:none}
+.sharecard{margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid var(--line);border-radius:14px;background:var(--c);color:var(--ink)}
+.ic{width:26px;height:26px;flex:none;color:var(--g);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin:16px 0}
+.tcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 13px;background:var(--c);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:15px;font-family:inherit;text-decoration:none;transition:.25s}
+.tcard:hover{border-color:var(--g);box-shadow:0 4px 16px rgba(154,123,79,.18)}
+.tcard.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 4px 16px rgba(154,123,79,.18)}
+.tpanel{display:none}
+.tpanel.on{display:block}
+.social{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.social a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 18px;background:var(--c);text-align:center}
+.qrrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;justify-content:center}
+.qrbox{flex:0 1 230px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:center}
+.qrbox img{width:100%;height:210px;object-fit:contain;display:block}
+.qrbox p{color:#2A2018;font-size:13px;margin:auto 0 0;padding-top:10px;text-align:center}
+.grp-t{color:var(--g);font-size:13px;letter-spacing:.2em;margin:20px 0 8px}
+a.song{display:flex;justify-content:space-between;align-items:center;gap:16px;text-decoration:none;color:var(--ink);background:var(--c);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.song b{font-size:16px;font-weight:600}
+.play{flex:none;width:0;height:0;border-left:11px solid var(--g);border-top:7px solid transparent;border-bottom:7px solid transparent}
+footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.hero h1{font-size:40px}.nav-links{gap:12px}.hero-row{flex-direction:column}.zw-cell{min-height:96px}}
 </style></head>
 <body>
+<svg width="0" height="0" aria-hidden="true">
+<symbol id="i-bazi" viewBox="0 0 24 24"><path d="M5 3v18M9.7 3v18M14.3 3v18M19 3v18M3 8h18M3 16h18"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9z"/></symbol>
+<symbol id="i-palm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M7.3 9.3c2.2 1.2 6.2 1.2 9-.3M6.8 13c2.6 1.5 7 1.5 10 0M8.8 16.9c2 .9 4.4.9 6.4 0"/></symbol>
+<symbol id="i-gua" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a4.3 4.3 0 010 8.6 4.3 4.3 0 000 8.4M12 7.6h.01M12 16.4h.01"/></symbol>
+<symbol id="i-num" viewBox="0 0 24 24"><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10.5 17.6h3"/></symbol>
+<symbol id="i-tarot" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="17" rx="2"/><path d="M12 8l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z"/></symbol>
+<symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 19.2C8.6 19.2 5.6 17.3 4 14.2c2.1-.3 4 .2 5.5 1.4C9 12.5 10 9.2 12 6.6c2 2.6 3 5.9 2.5 9 1.5-1.2 3.4-1.7 5.5-1.4-1.6 3.1-4.6 5-8 5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.7-2.9 7.9-7 9.9-4.1-2-7-5.2-7-9.9V5.6z"/><path d="M9.3 11.6l2 2 3.6-3.8"/></symbol>
+</svg>
 <nav>
   <div class="nav-in">
     <a class="nav-brand" href="#top">David Yong</a>
     <div class="nav-links">
+      <a href="#huangli">黄历</a>
       <a href="#market">市场·AI</a>
-      <a href="#tools">小工具</a>
+      <a href="#tools">测算</a>
       <a href="#contact">联系</a>
       <a href="#create">作品</a>
     </div>
@@ -114,24 +137,27 @@
   <header class="hero">
     <div class="kicker">MELBOURNE · AUSTRALIA</div>
     <h1>David Yong</h1>
-    <p class="sub">白天在厨房，夜里写歌、制作短片、看市场与 AI</p>
-    <div class="hero-btns">
-      <a class="hbtn main" href="#market">看市场与 AI</a>
-      <a class="hbtn" href="#create">听我的歌</a>
-    </div>
+    <p class="sub">David Yong｜定居墨尔本 · 整理传统历法、命理工具与日常观察</p>
     <p class="hero-quote" id="daily-quote"></p>
-  <div id="tool-huangli" style="max-width:560px;margin:16px auto 0;text-align:left">
-  <h2 style="font-size:17px;text-align:center;margin:0 0 8px">今日黄历</h2>
-  <div class="calc alm" id="alm-box"><p class="note">正在看今天的日子…</p></div>
-
-  </div>
+    <div class="hero-row" id="huangli">
+      <div class="seal" aria-hidden="true">永</div>
+      <div class="alm-wrap">
+        <div class="alm-head"><span class="alm-seal">历</span><h2>今日黄历</h2></div>
+        <div class="calc alm" id="alm-box"><p class="note">正在看今天的日子…</p></div>
+      </div>
+    </div>
+    <p class="alm-note">依传统干支历法排算 · 免费直接出结果、不制造焦虑，仅供文化参考与自我觉察。</p>
+    <div class="hero-btns">
+      <a class="hbtn main" href="#tools">开始测算</a>
+      <a class="hbtn" href="#market">市场观察</a>
+    </div>
   </header>
 
   <section id="market" class="sect">
   <h2>市场 · AI 观察</h2>
   <div class="mrow">
-    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><p class="hint" id="btc-upd"></p></div>
-    <div class="mcard"><p class="mcard-t">澳币汇率</p><p id="fx-line">💱 汇率载入中…</p></div>
+    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><p class="hint" id="btc-upd"></p></div>
+    <div class="mcard"><p class="mcard-t">澳币汇率</p><p id="fx-line">汇率载入中…</p><p class="hint" id="fx-upd"></p></div>
     <div class="mcard"><p class="mcard-t">贵金属</p><p id="metal-line">载入中…</p><p class="hint" id="metal-upd"></p></div>
     <div class="mcard"><p class="mcard-t">原油</p><p id="oil-line">载入中…</p><p class="hint" id="oil-upd"></p></div>
     <div class="mcard"><p class="mcard-t">美股与 AI 观察</p><p id="us-line">载入中…</p><p class="hint">关注 AI 盈利兑现、通胀与美联储 2027 降息节奏</p><p class="hint" id="us-upd"></p></div>
@@ -142,23 +168,24 @@
   (function(){
   var Q=['命是参考，路是自己走出来的。','心定了，方向就清楚了。','不怕慢，只怕站。','手艺在身，走到哪里都有饭吃。','家和万事兴。','留得青山在，不怕没柴烧。','事缓则圆，人缓则安。','饭要一口一口吃，路要一步一步走。','天晴要防雨，顺风要留神。','人勤地不懒。','平安是福，健康是本。','夜再长，天总会亮。','知足者富。','笑一笑，十年少。'];
   var now=new Date();var start=new Date(now.getFullYear(),0,0);var doy=Math.floor((now-start)/864e5);
-  document.getElementById('daily-quote').innerHTML='🌅 <b>今日一句：</b>'+Q[doy%Q.length];
+  document.getElementById('daily-quote').innerHTML='<b>今日一句：</b>'+Q[doy%Q.length];
   function fmt(n){return n.toLocaleString('en-AU',{maximumFractionDigits:0});}
   function fmt2(n){return n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function p2(n){return (n<10?'0':'')+n;}
   function upd(id){var el=document.getElementById(id);if(!el)return;var t=new Date();el.textContent='更新于 '+p2(t.getHours())+':'+p2(t.getMinutes());}
-  function chgHtml(ch){if(typeof ch!=='number'||isNaN(ch))return '';var ar=ch>=0?'\u25B2':'\u25BC';return ' <span style="color:'+(ch>=0?'#7fb069':'#e07a5f')+'">'+ar+' '+Math.abs(ch).toFixed(2)+'%</span>';}
+  function chgHtml(ch){if(typeof ch!=='number'||isNaN(ch))return '';var ar=ch>=0?'\u25B2':'\u25BC';return ' <span class="tag '+(ch>=0?'up':'dn')+'">'+ar+' '+Math.abs(ch).toFixed(2)+'%</span>';}
   function tvQuote(sym){return fetch('https://scanner.tradingview.com/symbol?symbol='+encodeURIComponent(sym)+'&fields=close,change,change_abs').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){if(!d||typeof d.close!=='number')throw new Error('bad shape');return d;});}
   var btcOk=false;
   fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=aud,usd&include_24hr_change=true').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   var b=d.bitcoin;if(!b||typeof b.usd!=='number'||typeof b.aud!=='number')throw new Error('bad shape');
   btcOk=true;var ch=b.usd_24h_change||0;var arrow=ch>=0?'\u25B2':'\u25BC';
-  document.getElementById('btc-line').innerHTML='₿ <b>比特币</b> A$'+fmt(b.aud)+' · US$'+fmt(b.usd)+' <span style="color:'+(ch>=0?'#7fb069':'#e07a5f')+'">'+arrow+' '+Math.abs(ch).toFixed(2)+'%（24h）</span>';
+  document.getElementById('btc-line').innerHTML='₿ <b>比特币</b> A$'+fmt(b.aud)+' · US$'+fmt(b.usd)+' <span class="tag '+(ch>=0?'up':'dn')+'">'+arrow+' '+Math.abs(ch).toFixed(2)+'%（24h）</span>';
   upd('btc-upd');
   }).catch(function(){document.getElementById('btc-line').textContent='₿ 暂时抓不到最新价，稍后再试';});
-  fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
+  fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d&sparkline=true').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   if(!btcOk)return;var c7=d[0].price_change_percentage_7d_in_currency||0;var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
   document.getElementById('btc-line').innerHTML+=' · 7日走势：<b>'+t+'</b>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）';
+  var ps=(d[0].sparkline_in_7d||{}).price||[];if(ps.length>1){var mn=Math.min.apply(null,ps),rg=(Math.max.apply(null,ps)-mn)||1,pts='';for(var i=0;i<ps.length;i++)pts+=(i/(ps.length-1)*260).toFixed(1)+','+(41-((ps[i]-mn)/rg)*38).toFixed(1)+' ';var svg=document.getElementById('btc-spark');if(svg)svg.innerHTML='<polyline points="'+pts+'" fill="none" stroke="#9A7B4F" stroke-width="1.5"/>';}
   }).catch(function(){});
   var audUsd=null,metalQ=null;
   function renderMetals(){
@@ -172,9 +199,9 @@
   }
   fetch('https://open.er-api.com/v6/latest/AUD').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   var r2=d.rates;audUsd=r2.USD;
-  document.getElementById('fx-line').innerHTML='💱 <b>1 澳币 =</b> ¥'+r2.CNY.toFixed(2)+' 人民币 · RM '+r2.MYR.toFixed(2)+' 马币 · S$'+r2.SGD.toFixed(2)+' · HK$'+r2.HKD.toFixed(2)+' · NT$'+r2.TWD.toFixed(1);
-  renderMetals();
-  }).catch(function(){document.getElementById('fx-line').textContent='💱 汇率暂时取不到，稍后再看。';});
+  document.getElementById('fx-line').innerHTML='<b>1 澳币 =</b> ¥'+r2.CNY.toFixed(2)+' 人民币 · RM '+r2.MYR.toFixed(2)+' 马币 · S$'+r2.SGD.toFixed(2)+' · HK$'+r2.HKD.toFixed(2)+' · NT$'+r2.TWD.toFixed(1);
+  upd('fx-upd');renderMetals();
+  }).catch(function(){document.getElementById('fx-line').textContent='汇率暂时取不到，稍后再看。';});
   Promise.all([tvQuote('TVC:GOLD'),tvQuote('TVC:SILVER')]).then(function(qs){
   metalQ={gold:qs[0],silver:qs[1]};renderMetals();upd('metal-upd');
   }).catch(function(){document.getElementById('metal-line').textContent='暂时抓不到，稍后再试';});
@@ -189,6 +216,8 @@
   })();
   </script>
 
+  
+
 
 
   <section class="sect" id="jinju">
@@ -202,9 +231,8 @@
   </section>
 
   <section id="tools" class="sect">
-  <h2>顺便玩玩 · 趣味小工具</h2>
+  <h2>命理与测算工具</h2>
   <p class="intro">厨师是我的手艺，命理是我钻研多年的兴趣。不讲玄的，也不作保证——只帮你把方向看清楚一点。命是参考，路还是自己走。</p>
-  <p style="text-align:center;margin:12px 0"><a href="tools.html" style="display:inline-block;padding:10px 18px;border:1px dashed #e8a04c;border-radius:12px;color:inherit;text-decoration:none">🖐 新工具：手相自测 — 点这里去玩 →</a></p>
   <div class="svc"><div><b>八字命盘</b><span>把出生时间换成「八个字」，看性格、事业和每年的方向</span></div><div class="mark">字</div></div>
   <div class="svc"><div><b>紫微斗数</b><span>用农历生日排出一张十二宫「人生地图」，看一生格局</span></div><div class="mark">微</div></div>
   <div class="svc"><div><b>手相</b><span>看手掌纹路：感情线、智慧线、生命线，拍照就能看</span></div><div class="mark">掌</div></div>
@@ -216,17 +244,18 @@
   <div class="svc"><div><b>塔罗牌</b><span>西洋牌，三张看过去、现在与未来</span></div><div class="mark">塔</div></div>
   <p class="intro">下面的工具是机器排盘，免费自己玩；要我亲手细算的，点 Message 私信我 — 不标价、不做买卖，随喜一个红包就好，你给得心安，我收得理得。</p>
 
-  <div class="tabs">
-    <button type="button" class="tab" data-ttab="taisui">2027 太岁</button>
-    <button type="button" class="tab" data-ttab="bazi">八字</button>
-    <button type="button" class="tab" data-ttab="ziwei">紫微</button>
-    <button type="button" class="tab" data-ttab="yijing">易经</button>
-    <button type="button" class="tab" data-ttab="num">数字</button>
-    <button type="button" class="tab" data-ttab="phone">号码</button>
-    <button type="button" class="tab" data-ttab="tarot">塔罗</button>
-    <button type="button" class="tab" data-ttab="guanyin">观音灵签</button>
-    <button type="button" class="tab" data-ttab="lifecard">人生牌</button>
-    <button type="button" class="tab" data-ttab="zodiac">生肖运程</button>
+  <div class="toolgrid">
+    <button class="tcard" data-ttab="taisui"><svg class="ic"><use href="#i-shield"/></svg>2027 太岁</button>
+    <button class="tcard" data-ttab="bazi"><svg class="ic"><use href="#i-bazi"/></svg>八字</button>
+    <button class="tcard" data-ttab="ziwei"><svg class="ic"><use href="#i-star"/></svg>紫微</button>
+    <button class="tcard" data-ttab="yijing"><svg class="ic"><use href="#i-gua"/></svg>易经</button>
+    <button class="tcard" data-ttab="num"><svg class="ic"><use href="#i-num"/></svg>数字</button>
+    <button class="tcard" data-ttab="phone"><svg class="ic"><use href="#i-phone"/></svg>号码</button>
+    <button class="tcard" data-ttab="tarot"><svg class="ic"><use href="#i-tarot"/></svg>塔罗</button>
+    <button class="tcard" data-ttab="guanyin"><svg class="ic"><use href="#i-lotus"/></svg>观音灵签</button>
+    <button class="tcard" data-ttab="lifecard"><svg class="ic"><use href="#i-sun"/></svg>人生牌</button>
+    <button class="tcard" data-ttab="zodiac"><svg class="ic"><use href="#i-ring"/></svg>生肖运程</button>
+    <a class="tcard" href="tools.html"><svg class="ic"><use href="#i-palm"/></svg>手相自测</a>
   </div>
   <div class="tpanel" id="tool-taisui">
   <h2>免费自助试算 · 2027 犯太岁自查</h2>
@@ -294,7 +323,7 @@
     head='属'+z+' · 不犯太岁';
     body='<div style="color:#2A2018">你今年没犯太岁，跟丁未年相安无事，照自己的步调稳稳走就好。</div>';
   }
-  var h='<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">'
+  var h='<div class="sharecard">'
   +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">2027 丁未年 · 犯太岁自查</div>'
   +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+head+'</div>'
   +body
@@ -346,7 +375,7 @@
   <div class="calc">
     <div id="gua-lines"></div>
     <p id="gua-status" class="note">还没开始 — 点下面的按钮掷第一次。</p>
-    <button id="gua-go" type="button">🪙 掷一次</button>
+    <button id="gua-go" type="button">掷一次</button>
     <button id="gua-reset" type="button" style="display:none;background:none;border:1px solid var(--line);color:var(--ink);margin-top:10px">重新占一卦</button>
     <div id="gua-result"></div>
   </div>
@@ -431,7 +460,7 @@
   var LINEN={'旺':'这个号码气场不错，旺你，用着顺手就继续用。','顺':'这个号码整体顺，没什么大毛病，放心用。','平':'这个号码中规中矩，不旺不冲，平平淡淡也是福。','要留神':'这个号码磁场偏冲，用着别扭的话，换号时挑个更旺的。'};
   function numCard(r,label){
   var stars=r.band===2?'★★★':(r.band===1?'★★':'★');
-  return '<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">'
+  return '<div class="sharecard">'
   +(label?'<div style="font-size:12px;color:#2A2018">'+label+'</div>':'')
   +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">号码测吉凶 · 截图分享</div>'
   +'<div style="font-size:30px;font-weight:700;margin:4px 0">'+r.verdict+'</div>'
@@ -456,7 +485,7 @@
   <h2>免费自助试算 · 塔罗抽牌</h2>
   <p class="intro">心里想着一个问题，点一下抽三张牌 — 过去、现在、未来，一张一个说法。塔罗看的不是定数，是方向。</p>
   <div class="calc">
-    <div id="tarot-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #8a6d3b;border-radius:14px;background:rgba(232,160,76,.06);color:#c9b8a3">想好你的问题，点下面抽三张牌</div>
+    <div id="tarot-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #9A7B4F;border-radius:14px;background:rgba(154,123,79,.07);color:#6E655A">想好你的问题，点下面抽三张牌</div>
     <button id="tarot-go" type="button">抽三张牌</button>
     <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点 Message 私信我。</p>
     <p class="note" style="margin-top:14px">只想问个是非题？心里想好问题，点这个：</p>
@@ -517,7 +546,7 @@
   <h2>免费自助试算 · 观音灵签</h2>
   <p class="intro">观音灵签一共一百签。心里先想好一个具体问题，静一静，再点「摇一签」抽一支 — 签诗看方向，白话是我的解读。一签只问一件事，心诚则灵。</p>
   <div class="calc">
-    <div id="gy-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #8a6d3b;border-radius:14px;background:rgba(232,160,76,.06);color:#c9b8a3">想好你的问题，点下面摇一签</div>
+    <div id="gy-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #9A7B4F;border-radius:14px;background:rgba(154,123,79,.07);color:#6E655A">想好你的问题，点下面摇一签</div>
     <button id="gy-go" type="button">摇一签</button>
     <p class="note">观音灵签是传统民俗，一签一问，仅供参考娱乐；想细解你这一签，点 Message 私信我。</p>
   </div>
@@ -562,7 +591,7 @@
   var steps=[parts.join(' + ')+' = '+total];
   while(total>22){var t=''+total,ps=[],s=0;for(i=0;i<t.length;i++){ps.push(+t[i]);s+=+t[i];}steps.push(ps.join(' + ')+' = '+s);total=s;}
   var num=(total===22)?0:total;
-  var h='<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">'
+  var h='<div class="sharecard">'
   +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px">生日塔罗 · 人生牌</div>'
   +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+num+' · '+LC_NAMES[num]+'</div>'
   +'<div>'+LC_GIST[num]+'</div></div>'
@@ -615,7 +644,7 @@
   else{rel='平和';rate=3.5;gist='不冲不合，平平稳稳的一天：把手头的事做好，就是好运程。';}
   var hash=(y*372+m*31+d)*12+zi,full=Math.floor(rate);
   var stars='★★★★★'.slice(0,full)+(rate%1?'½':'')+'☆☆☆☆☆'.slice(0,5-Math.ceil(rate));
-  var h='<div style="margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">'
+  var h='<div class="sharecard">'
   +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px">今日生肖运程 · '+STEMS[D.stem]+BRANCHES[D.branch]+'日</div>'
   +'<div style="font-size:26px;font-weight:700;margin:6px 0">属'+ZD_ZOD[zi]+' · '+rel+'</div>'
   +'<div style="font-size:20px;color:#b8860b;letter-spacing:2px">'+stars+'<span style="font-size:14px;color:#2A2018"> '+rate+' 星</span></div></div>'
@@ -639,24 +668,17 @@
     document.querySelectorAll('[data-ttab]').forEach(function(b){
       b.addEventListener('click',function(){selectTool(b.getAttribute('data-ttab'));});
     });
-    document.querySelectorAll('[data-ctab]').forEach(function(b){
-      b.addEventListener('click',function(){
-        var name=b.getAttribute('data-ctab');
-        document.querySelectorAll('[data-ctab]').forEach(function(x){x.classList.toggle('on',x===b);});
-        document.querySelectorAll('.cpanel').forEach(function(p){p.classList.toggle('on',p.id==='cpanel-'+name);});
-      });
-    });
   })();
   </script>
 
   <section id="contact" class="sect">
   <h2>找到我</h2>
   <div class="social">
-    <a href="https://www.youtube.com/@thyong" target="_blank" rel="noopener noreferrer">YouTube @thyong</a>
-    <a href="https://www.facebook.com/649128731" target="_blank" rel="noopener noreferrer">Facebook 主页</a>
-    <a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">💬 Message 我（Facebook 私信）</a>
-    <a href="mailto:david007yong77@gmail.com" target="_blank" rel="noopener noreferrer">✉️ david007yong77@gmail.com</a>
-    <a href="https://www.paypal.me/TiungHingYong" target="_blank" rel="noopener noreferrer">🧧 随喜红包 · Donate</a>
+    <a href="https://www.facebook.com/649128731" target="_blank" rel="noopener noreferrer">Facebook</a>
+    <a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">私信</a>
+    <a href="https://www.youtube.com/@thyong" target="_blank" rel="noopener noreferrer">YouTube</a>
+    <a href="mailto:david007yong77@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+    <a href="https://www.paypal.me/TiungHingYong" target="_blank" rel="noopener noreferrer">支持一下</a>
   </div>
   <div class="qrrow">
     <div class="qrbox"><img src="data:image/webp;base64,UklGRsQiAABXRUJQVlA4ILgiAABQlACdASoYAXUBPulqrFEpJaQiqHfagSAdCWlu/DJZGuumoaD/y3/gPx894Hxf9c/v/5Fed/4z9C/kf7p+3f+A9wbNH51/Y+af8p+/f5P++/jz7lf8X+4+Jvxz/qPtp+QX8u/qP+a+4L4z3yXMv8X0CPXr6d+wPoTe//97/Lep/57/if+z/ivgB/l/9h9KO+L/Af9L2CP55/p/VY/1P/r56f0D1GSu+j9I22S2ujAS6IiO0jxVjSGbXRgJdGAktSGoE2lDoH+JQSDkcSi20Hw5cz27elBNEKb16djLhJZbd702Y3BfyGwVeESl8oeHPw+JDWDhZjTWZwYuuKN3L47qDLKZnkSgWy5ZG16iRdjeaG5LQH7QAFupcFVyXCSy28ByyN2rwbbJbSin4woylGlB8/ANL3OGAfofrXTDd37zyeK+0Z4RZthCBF9nnto0OnJqjOUwS4LDsTXOWRsyAzKlVE0f9kS4zy2bDR+qUEAzPnT4j8tBNLHeyndoeCvbqSPLeSBF7eJM+epVfIRLWJy2CG5+4leceYr2QKODLshH++yrt7Wmq5I3MuX9sGtwgKxBBXfoowh5vRIgXuz8mEILF0JbOhUQtW3QGZHeSUImQnharMqa/f5frYop9Awlw4012HOgVD50SNXQYHWq6NOdACLfTp6Z/crUWVgkmUqTnuONuPM371iDs2Fxkv1U4VNdMFAg/EY6lJemRGITJ7oD6b+eiWCy4LKRuTAFoB/SQAjzDfFCYHiLT4onjEJ//TKR0D6Bgf8PuAuf/loxkFmMtR+CEf23O0Sduf+RnNq0UXdt8RmT06zfRW1/GPDhPan6Peg4gE5pOSMSny4AiqisY+wTTP3VBbiEU7M81cV+CiYTvUqfySb2rI70/IiRzdON4V1c5x5H3FwbWQnqN1MGkE0TvAYAx00d254HrzsohsC+JKDev4LAevllt7ryMRtgz2Y2Qnr7o4i0feFUkEoNhe29nrnXfNtImhQF3/cWgZKbVYMzNuBisMU8b/juSz365+j4/P1qX3BELe/qmzWDph1V8qL8LPeboO+fnVJVQdjl+0V1RHgmZvMES1FV8BJAk9oGTUMi6MX6yEh5dM6OrG/G99DoMM0zR1To1+01mVZKOfhUXqHMEuY7IEDvU/Ihza2ZGDrl/OT50YA4BO6AlqKIz59IvCfVkUQ8iNgFcRL2G7nljHlDnRxWn4gEqoUlocqH1EY8S6j96Z4cce8lDNyEx5L0+eIvQ2YdqBLoZcmwrNMWtDxd3IWw5iAY5Zqasn6AcEMlbxTj8pO/pBvfB8a+UtKZcYzuN7XV85v28dhZYQb5nTtHykfinhoxDIyp05B2cym10NOsPGdgl7WDr4FIv2goFyMG3Bfn+qFP6dWAJZs0HCAuDOQ/z+eGxX60AZNG6HoXTiKSAG8tEMztmUOWmskByKm8VjLjUXMOH5AgkstvAUR/GBYSUMdhNcAwoYKNdHMc2wOt+n03SeDG5L2qxmYfOkY73MujAH8rzJUBcaq1hYVyLX/FxGlphzy95luyKwW6LYNtktsLs/FKXFFG8ByyNtktro2+XRgJdGAl0YCXRgJdGAj4AP7+c5CHFX5pBryDjDVitZY6hqI4vl7HrZnI5ggQ8QFCc/1J9+u7l1ZcRMQPA8jMHAVE5CnxYum+EJNB6CdrhfbluquwbPhbVUm9xj72u+wqHJkcoC0mglhL0hChFAuPyoZVOk/u+FnAwQY5YskGJfmnuJC+FMDZINqS9OupaacSthh7o3VbFIEEULy0URL93xVFv9OVArbeQ7F+cwQJT7Jb3pPXCubCVuCGvGdJYjIDy6J9OkfWSleu6nv0RVyQ8sB9QyPYxO28ckBiUP5dSmx2umXy2vcpdjOD9GuoFqVZrheNkUNzpx8h0M7t5FbW7NanwgF0ysGUoPur8pmH+cbryjLY/cnf777xbZbm/iiO78it6X7W1bpGDhifTjvmUYBdz8xBFcDh82TGDBZl8TmnNErSopnHBSNbaAT5t6qJM0PVhZLD0PX+PYdT8QbGEI4fE3LjNrwRbzJc4zMn2p07EeSNL+wHczazOpMsJjUNqfcBo03QIjr5ptmwvGZGjv74B0NbZ8gHSnCAL0ay6pPPVwMC3gdnsZ+2iyj0WWGmA08OW80QFzWN3C+dauvq8cjrUFhdb76UUoCjCVCBnTYQCTypNtXJDywb778DfD4bS4uCQlSKx2RXKrPfHHKorHPIF0c6bW6Q//Xi6+EOTApbcQTc0RWq4/uB+sCCgDHNSj2Ga2xPq3vaXwGuOktuSOQir1RrEFM73kVYZ1zAvm1TtroWbovXvr1xHxT8MQnhNZm+xr5ZZlzQACEH2ztn3fTC3zAdpMvkG3wcYCDj4Uk0RkNAmeUYBpKFCwSHxHkv75QfUH/D7Xa0wNUzgS9eoSG/YCMFDUh4V4b5B5SXyKaAEvvIlk90lXiXbyG4N9P4XhgOUfUKTbQ0kFZqdaUx58lZBC6iS0ddgHLaXwld64B5pt+vrk7c+1jB3gqLfb+S435dn2Sp7fax6j/bAtiPAwvtXWZduubMzfJlC/NjJU2+IHh4jiZj9QOIQThYmxqe64BVpCSmtqV8llRRbnL61XBsubtp5iOLFburMAEelxMY4IIWVdrxilBKn4Gmz6W/XSkTsBmG3JP03WlUZ49wpu646HgGWL403aEcqIISweTuvP8VgFsfU/5iSLZgNkNPIiIfSqthnYsnk9T2qBa+W+H+7GW5LVNg0c2LyxVh4GtcpPST9xvos8XTigm1jV6Q44jfuVxF/brPLYB1jC5X4Qknh2g8Y+csS1OtKvqFLG9qufGI3IQtfW1kmYAHYYvk6ulmr4/9esi1kfLHs/EeKeS0T6ut+DJrUhhGuL5MMtCpFcNFOkDRZ0Yr2GERG88x2Rc/vLhvozak1jBev2LxA1mzWjQ4e0ZPt3py4uWbd1LRqblgOTN+CcbevmRpDt149f/YpVE2jYpJCtdZKuU3/wN6R8hkS/XRBU3Km1tMFHb9ViusGW4gvTRdGSPttvw2rmCAIMkV8ifQMAo8qymPAnWH5Fjm3RolfhQqk6asxgYTpeQbzjRjYaB3zQz2oTUa/dKnZat2Wb2Aeh6bnlerAPPw1NvRlJDxRRzbPHp7Vuypq1yGkZwRxzcASGk9SQw2vqqKXGhZYnK0ZclMPa/KhEXjppiudbGcTI1rXPXzesfc8IHkzd69Gichia1w0UyzcVN8oYFFVhR75nQMH2gIfNfxWV6K/usHzvx0AMG7YHgMV33KF216OzGTRs1TW9H1rlKsLFlTiZkMPJNsjBkGR7R0V9ekpyH60GFjFIQeem4ZH5VV6L7Fq5pEGncOrb7neHcqR1Y7o/OAq7yhVxqQ9MTkfOAbcL5oTwOI4LanwgtQblvX4ofx1JcgNCFWyV5+O7j91Wz7pktItnx8GHyRMKSKNMCu4kUl3Es9ctVGbWHtkArwhuMUv4kWU9tAxJ2u9X72CJe0vH+qRJcK6y35VN8kH6wWT35MnfLxHp1nH5mOV8SZKJfeqYKDE4CIvpY1yuxczFm52TVR+lGXgvqog5IPkgII3stivyFlzgJJC+YIWtGbEkYnJOL0rOUF9aomQ4MGLuZApsmzrPW0RFzd/onzIZaI3tRYrJFeeiDmyRbG1RS+jkzW/m1VwbOHMmcZ0wkek9RK4ZZ64Jw/na25q+3IZACH8OaiPl8zLOKIrPO6euIIv4ZBUf7Tb9xsM5MZlGD/YucveJz20aMgpN4hTUr1FfcqMFw47nkPobsMaVBPSKSqnIUyBBI9cQJj4OlZmLqUbUF6D6uykdjSaPe8rbMhBrjK0gCgP7Z5g2ZFBnsMq/HO15I2fYfv+XPcqL7WgmfdcfAFNaUI1v3kbb1gk4mQRIA7KvyrnicasLxL0A0AvTfu/hBjQuFlmpvL+Z67JTYJj5cPckQ0TzMTIMwbCyFpy84E2hShoem/lpp9lSLR5sOqurlwrPMkd2ZAAHl+4kqsUKuno//O1zYGUN1u3TKN9ZT71g2eU2nTb9iXw9a/olO1CzjQI+16XPE8PMh8iBkliJbnOGPLjoQSmRP/915a/BJpdqPJXyruPmhGtPJ2VYA42YNIED4z4ThZRIhwV7ZT54uehjQqgkafAGbY4fHE7uAj/DEl0W5yY4DfWI8vUWWSnXr4OUNaMG+ZAAk7h7LwQhi8uTRBfoE9PuokOdwWuUw+X6zhlhZfCYVR9HUYIzXSxJ0WqCUzsrl5pLWlUeO94FZkd8d9nU/vrUxIVOGSEtv/nCdn/Ib/V3cbMGZmkaKEayikXqfOFHgb5Ki39EhpgTRnl2L+6jJO4doHm9rok7Tm0qsdgajnddIsiajfzD46OB54+o4LcZ24AVE9BkcIqPBBRMf0DcujyOFV4n557ZJ+oWosgTuYfxY2nAVeLvPbH//szY3217UQv7//z1DPvErXa95/tx/FUSWV/wOPlv0X1GQ91PHNDdA+8Ovdyt6PLjVmNJu6Nrkjf6i7frFR8ziKAwgOP3HOF5tIPCbUSgKoDAW1vvv+vGkoSAJou55wmt7566yKF+KBL+vBCWdeWGV192Ppf0dUOYWTlwOv3axXd2ZENE455slfN6MYTyT+zU2xRVvORhMOke/yWu9ww3rhnECX6eAac49CMrRiGbqln48nM3os5ZYBepW3KvtjnViyqnpR1+9/FpiefJduG7XCQfo5lIRIGUcCWVXD8YfDvHSID5NdLfr4Ns/tBOGdQwaLKplub7b1K8CrP1juEZgqXnKXz+1WL6Zk4MZzE2ZYpCLkXIKqfFSceF3bBNHQHG9gUdP5J7gxg/utJWa+H6ah1EkK9IpMmCMBAtmIxAnKJjtKQlNj3Wmbr+KpYO1Bc+qTFkYGiNE0szVAVq1nIs1F/8r88Oo1x99j4z77rj04Ui9ji+ylCWPYrdjEDCcLb3OtKhXApDwovd77kloG2sm7bpPmQTaE5+B3P/r82OSjQKGR+QLs198QceZXnxOTkY7EOHSxlYAcPPdb+PBZh2OdHVIMMNc6ZxFW8SouNZa8SJK8qDEauIijDMlHsq9+Cz9xBhKVxrTd8Lsn0Zx2nLAoMBirvkJOHIUjHnAbOq68zWWKwUxoptlH+ae9n6lsVVYgIRdeUkJ6705S7JMMoMIVLxPe7jPN7oel9FO91EzJZRP5gD1/4RgA+HzxUbWLK8vMIBrA7j1gL7dd/WzpP2+7gxhrO2ikOc8pgs/IchV8xQRz0xgO5Rao2Q7PYzauISpXok9KBxoZt+hMhIM7BAnYq69vr9Xka+npJlEyXUj9MmaWhoh0rkrHs+HlueSH8AfJ/afHbfGkvAL8TeXniF64fI4e2s61Sqg6RDTQVmUpXdAmHmq+vqRbw9E1YbCjWwiFdJfWXcttMqCTtLlrI4OLJlXgvr/54Q4xT75frizvLsfz3TL/KhJnM0lQZCygN2TfzktPEPfJWM3PcRK8EKu+KQyEzDt1YTe3b8SRpM4qOaCeFjkpj6P8JCyn178V+8xn/mUmtu1QSjsHtez6sYFIBKmZbkPRq9UIrUiYbgeuBHHM25kBMwi95/i1Ok6INFzEMrjJqDHt3SvNYcPfGm9ozw01jaj31oylgU3iWFCbUB9lpZnDz8HR1kTKdpaD4eDtqkgoZNiNwV15QSRAfzV5czS2QO+nKZcFqbtlD+VXtcIzP+nph+yaQeEdUCgMZgPBHOMDpN16R/OAxpW04zgdiEHuL9Fl6sHy09Jpu+nk6XQOk9eNwELRwRVFafnEMNGXGO14sFko0OGUj2ZEKVteLSS6iQmgHxBGVIliDRIhcI5dB3xrifGefPZ/ZRsOcXpt/Gbbo3TsD5jVxHqj1eBVPH7b8wCGibeiFivkDEhpO3S6SmGNGGiOK+9ctEOwrJSnPtbZrYOy2GYUa+7xKH12uvhy7EdtTy94R78mB7f2D9ZYLRv+J9g4pPIKbf+9RiNb1JmCVIO/gbBv3gUlt8fOaOF1/sxOp5DlDFV93li+pGA+G/n+oLjTSdKmQW2B3Ukd7vjAx28dyr1vBaWtl5M5ubG44WYvhlFV8xm7u1D0LEKgb1Yx4mmN79RPV5R/j1xgfc9noPNTFWbgkmkOPQc/OXFQQdNE8vWnX609oijo6epfvfIbp9DFnRtGWwqaVYEaIujDKQPW76lTJNnC+sIX67gnCmwRHuMNQZwNYuGhURozZKygZRS/v7wyuDhZIBOYJ8Owyh//Jki0F1+8I6APTTohhnWxkYGoUGC9Czr5Gv6lk4iGz8a3+0BJucdkBeqXaVp1R8o9CYsawGrOUY4XcWNCytD0UX1emOPhRnnqPJcYfHtsp4HBk5d+NgY725QoZWUqqb3xglb4xzIr3jFcV+OywNbnWZATvW49tp+1agyBhgHbwof3N+ISrgYBRT08k3rTLMkonOsr3DIpVwHWTK8D/gLkFxPKmq7Hisf1EmujPc2mnLW12jWPqYbntxoihiJ/tO4Kwv3Ny+mf0MPOVwX1pKD3NvTJDpJ5kRMa2hyvANKMVqSdy/t6/ZVlRStnOdH9P+iceHtbpaPCVfJOOIwXIA+zS0UhAqz5dqafXjUNjQeMIURaM5+mXiiAL1FLSGCkLE6Wp8wa+Av76IUvAc7+wfqCmsCoQYWhI23IZo7W4Nkb1ZgCeBOZzwMrOMtIBOB4C6rA3tMe8W+SOJUgHvXBGf4vSg040sBNVnxpbRt3c586KUriw14AB8SC4V3T0YcwNyvTuqKx45sY0tYTeWuhbJQLpVdGucLhQUt+USXTbFYHCMvbiICRg3eh6QKIPyvw35HUMPaZFaY9vlJGMwWii8sFWbC2USgjFRjBoOye6ounLhXX0+UYcd/Bx8ZtKWeWgduxr8fvS5xQdpn6OAK544/ZPylOoYJ5NoF/nU/Y/GkGZ36vh7X/oSsq0nQoWuOCuWpa5cXvWN6wVWeo8S4FDTfDC6KB/8T9roOSYK7JtQ1ELxIQuQioafgZXV6BxGPvqMLO/uTox5KLIzm4/pY7lQtsLs9b/QD552an8JrVv8o+wPXtX3HdCw4dySCx6qe49ltL9JBUXsRAVKwxdc3U1+KgBgJl5S7XLYh6n2lDEZvvqORVnQkBXEMw1tW6iEs1jQ2fbt/CVsKMCU/4JQg9uhXumbpxSXVIRnREXJf27WKundLFpk/AKpH8MgRBkuKyXgU4stDbltwYuP4crVICNQaKJfrodX5KUP3uHDfWvO84V/FkK1B8f9eP9UqV8+ZpGChPPdAJDfH7+yk3jrHSYEDi+yQMC282UK3CiegfWQx+9W9oRrscnbxqZjqQAR0++BKFCU3qjlGGPKd9/d33nzO8KUdqFRj+SGyM3MWrToyX3mildiIQpbYKVdA7NM6DYwUtTsZKcXUI7idvtSJdyvhwqBm4CjxX1HekpWwn66sr2dwfJmpGKMm2DgZhfHMUNymOpgqH3V6bqXK2pxg2T6LZf5esJ7881WNSbBxtTyY1TbjGnpr5VA5Aa0t58Hu+BI/Nw999qoVzQYdLoNMlsQt3POY5ab67hVmUh6kbk+g31ERKZ4929IpMLlR0qp7H40J3IhHfnZBOUKY4OQd696jPDw5RF3eVb6FzF+cstevwoIr7k8OFaBpj+zUxF8yJNzwdGouK5RbQdz+8yoxjFhlyONBrOv0aUjMFbhnxUNaakh1NiMCakVkPCz2FR0/rOmYENhkG5YoQcAUaP3JZ9J7nUnFJhtGS5rYSWVsRFqbjVjrp9H2BPoLuvGAu5ThGvzLC7/T620piuXvltjr6YjDz+Jx8zPQUtufMlWpRlTSk2rSJwVQWxhPYMISvqSmrIASUOTQM2MKfmXPblW0z44qy7amnZTO4kMdySRoTkwq6hgxAkL1upGmiC8mKYPHpOozRV65QU8URzo6H1h9dicj7xniGdehSgxPf6QZLiqzWKRq1kcSozreeMtj0bcYeZ4R2RpPW/GL5mr9YbDpkzLa7+M7I9W8NxUqXDfOeS6YNczclujz7BmRsn7/1/+kS4cC7czCQv5I8Xf4B2oFGijqPvMrW6AL6eQa1uuqLcbLUGzg8r5xboaMBOMckcAGbbchkam5M7WyCiePGRbXLWqT975UEih060NfUrQdHAZRp+HIPnbn0uXPMB/IIi2APFey0bvIcbcN8Np8b9Yvoxmp6h92xYiqtNBWAMLxkVqH45RK8m/rZ80STZ0ReczONGtsppTgq+a0MaLIiLZfkVLX7SNpG/9A19aqqQPu0OMvDWxGEY6woBtjYqf977DQlyepyW5wVzdqmes8brr5rdyPgjWbaJQuHxcAi/3muzQfOSOX+V1r/YsAQHE5+M5T+CfbiggEEbUTnLbnACGEJC/jtXb5kXSJQeVMN44H2J1qYJq4YxdHAmQiadhlkNARKCcUJwrq5whahljfACEy6IqYn73BfzIWzjV4UlksJdG1MZUpDQfCNS33oFi4Oxw2zmic95oZjUnjhu0F+8/ZqA6bopljyqBGAyHcQIMy2f8jYT8/ewlpPprzgTRVCInstle39EEvE5y5Ca1YL14Cc4vGR44jbtqK3IBsqggA/q0naaA0whpOIdX2/rKtC+78OCXr1TflFhNbKINJrYQVcgWma/7LXKceV6sANlRKLEDcPfkYopOXbW4YdLsvs0IZcU3H5JuaOEYfc+wkRmzpo/X7sJMkPMhmwaFde46xTKOPFO64Q1IWIMafbTtJQaFocL1sseIFGFcaZv8r4GC0PbxH1lI8eVigehG5ux2m6Jyi7wv8tqE0NmXlRl947SU1oSviK6C9/eF4C1xSTZpSs5Ew0Kw98Tk5IsKFjmWHWtvl5R+UvteuBva8Hwsc5eqJ4PsKbbA6MAmMD7tbGGgcRlXb/95Q8bg74YijWjYfNj09INACEHBz2MbAv31pjETuSYg8V+WaBM6eoWjN0GAwqfLMBTfjgVGJNI2ynTggXDUfU1cv27cSU/OtMtcgpwHvBOVHf8K1BrwaEQcwR9WriPXosEQ46DYCZW4BYRlNjOByvLmQBLAVnLmxa9dotY7jG8bLTw+nj6ma7xcmiJ8UjLx/myH8ahYre9XHLXDECaH+/8+K8Fe/addVAHONHElo45W3rvfZ0TZJLPO+YllRliRtPWitvPmswoiw4pWqNw8RhUK6omNu7ZXqy5kNjhaMCr3kBuSHPZMjcHCUTD2LvpbsGNOs9OW72oKo2aPC1cbQz86yVdGGkEYAE5ySJtne2qJ0cArZm759UgPTXB4y63T46s85QMTT23HZzeomxuyefC7QUvbEx9hGgN2t3zBUKrfHhPFYL11/uPV5YCBWQPSYPgVhjG0OQxR/0qcn4v+VbhO+8qNk5ir6uPj/cdvDRqFU05g8uAvYqHy1qIHFhFRRU+o5eX13S58PmqkWe1zF/H8f2Jw3dNLkoGt8HzLeVQAS1q3J4/uFl5GRDkjbk8zmPjw/+XCI9FYC3euc/ZFuUY0eBWGOE/ahZpyUgCF+rAIfawmNNI7NP6shJnznxa3/xlXIesTWgmHWDG1Qy3tJMcLt5m9C6yCOzN6SJWHUs521y7MYEzwV2UXHW7Sxnv5lp1CQCdA0bLQ6wOuqMx0UOd8MfkS8Y+mY73vxaeTY7hCFcXPG6mca3dbyO2PhSGgQQoodP7841HBOzauq8EBkYEDmSooOMJl9icyuO5cZW6FEbhhBMW7sVeDdAeBsDVIWTr3mJt4ZlSSo+df+NuptHyMRaG7H1rVFK4MKfNsHcwQVi8KOpLFwN8H+DRLcuklLcCvoMtfChtCYQxI3WaNUpj+XRDpB9yEJhPXkqZI0zWA5ZuR0NqEwgHAp4sBe3JBP2gA3fnhG9TLG9DgwfQXCeEu7kqCFQLOZnRWYJZUnxT2LtW3UvzTTzcmipAZNMmjRk00lo9P3vVxmA1RLQp5B98xEeqyBqhzWrlo2lul+no9DBgswwozExsKYTHydRcHH1VwdHY+5x5rnpsHhLfUXf5puMaioESwSezQxWVXMjaUxrxoiWjECRumh9UnsmMMKsg/j+U7GaqCkdtvxEgWem+3a75d5EH4w6HHRmQde6vawt4RLUxQmM7TvUH8tPLE4J8nl/0VvF6oXqMzTQzkdBwAjqxGzxPva5TbNaF7Bh1fEjCjB/X91NRbwReENwf9cEv4lgGJ7pjtpCy5PNfRf29Pba8pOXitmNme1uvkbhG39abVGmjvg+Cd7hFTyL8EZM3946Jf0DtbACa69Ue/m9fTocPT0wxetbGypthghhVyXaaqr1Y7RtHrOeeMV4/Z59PUGajEvZ3BhGDHCbFB0vDUW7RAsp8dJCGNx9ACqTxkhJsSSK48HPKrVJW1jU/fRxWtrjYb8IftTotw0efdxUdS+WQpbvTbg5TlkFAtcT3CwiOhbX0go3z3du+K23TgN0O8eHIENYt4BYUXvnLZy/2vYQHj/sd7915+dgIUvlXraDou84rIHshJMAfcfZRe1FkYCKNsb3ezh+NH5bH6locOAdAruslIM0CgueP9+rlM7nsdTvXKFWmNCHZHa+QbZDfCtJdbEJryW3s8MP2Xw0lcJWjVObvT9d2DmHcP6yNz+15oB/kRCe7bTlCTb2Za4sKpFgOry6JzMEP7B9YG8iLgAPVTR4NCYuaYSDcd89rFMhiHxAi4hE44MVLGRCGfoSRH8tBBjBm0jODR704PSJx5/aiFaIG0Z0gveUQhTYHo4KN5rF0cSassUDQxqSWsPzo0KaV2QxzTfFEGNV8z1DfkHekVT5mx+xSWS2BK274lLr5pjN4gfYryCsauIGQnOppKUu9yb0iN/KggVAvQDX1mNVLOHb9/67vySJM5NtJyFFvtmgKl9RisEnKsxVSzZ7DEcboCKLm4nStwNWmKwl0pcYtl5NUhlHmqBrAUPAbx6ocyAaP71vUPIcx+/vjKAexc3kB2eUEeh8RqhwT8fMCJLtIVEst6SlFLEgwWp4KdsJynx9814PplojPXcr0xhd5CFTDmxN3DptPr5zlGk7EmB98pDz+Yir581yiQap8lVaTL4yQwX7LvAxrsVe7a/vRAOKqEupMpNohJ0bzocjdzb7RDRINDKGUKHImW8eMH9UG7tP8JkhtPOHBoMLNvfqV9nYrBvrtvz9rSEziKXeIis8LODgHG5+EWHNI16BLsrm+HkPIX6fabX33atbtWkfbkGy+Z233GpWnT3WC2RIclq36wWuAycY5Im+Si3ByvkQ4Fvfr3DUcnvbiBYmaqaH9DkF0+CqUz8/pHAG9k69xWQ/04p+ReNP4STHwk+B6nV7AcjOJo39F4nLCALdc1LESlDKq/xL1aBgiIbpOm+cHC1X6+h8JhlxIiBPcTkxgRC2BVSedH4xvsVgYCCXZ2G3NVajok+ivHgwfCszr3og10amck6OxB9WarImrhmvaqU4kKcCxfNgEPlZ7VdVAPXMeG2oG05sw3NKGyWRCnmamO3MoobzJmxjm7uWZdSy6P55j2aZL9VJectIk+8+ZwxJxng4J/mxSOGsEk9EFwCqGLoBUd9EmkhXkIAjy1Tp0zFIWkd3xVo/seXsQKwUDYpAfFmLfkI2g2/vwrRBZx/WJuziUb66gaOLE4S8IQkvoBTbOQGcntfgjyswBAKeNKc8N8htzSxUVpxVwGPDsp9SjucIuOdDELNzwN58YTGzQ+rSRcjRgztlapaopBg01YJEGEVtWde59SnJ6dbGBjm9ppdS9mEJk34IG+KcTYRZwtuk/EpbkdfdOZlEMgcRaBFEQGS9UjWgXoK6AXObgBtcU1JJ0tcq2BLqosF+9Dspgueg4Kvh77+lm/npHg4gMxy5o2K9j+cbuQhrVZIAAAAAAA==" alt="微信二维码"><p>微信扫码加我 · David</p></div>
@@ -667,18 +689,18 @@
   <section id="create" class="sect">
   <h2>作品</h2>
   <p class="grp-t">完整版 · YouTube</p>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/mAR_xtrkMHY"><div><b>《海外侨胞》</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/MtFDvVFjX2U"><div><b>《十年》</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/Rgad0j-VKPo"><div><b>《下个十年》</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/b5s_wF17sf8"><div><b>《她》</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/3t2J-3FZwuY"><div><b>《分界线》</b></div><div class="play">▶</div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/mAR_xtrkMHY"><div><b>《海外侨胞》</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/MtFDvVFjX2U"><div><b>《十年》</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/Rgad0j-VKPo"><div><b>《下个十年》</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/b5s_wF17sf8"><div><b>《她》</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/3t2J-3FZwuY"><div><b>《分界线》</b></div><div class="play"></div></a>
   <p class="grp-t">Shorts 短片</p>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/x6A6h01HN9I"><div><b>《海外侨胞》Short</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/3tuBdV1uhZ8"><div><b>《十年》Short</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/j_rI46GCt1A"><div><b>《下个十年》Short</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/pH3Yn0fAlUw"><div><b>《她》Short</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ltqgaaAVc8M"><div><b>《分界线》Short</b></div><div class="play">▶</div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ZiDNY_nwuig"><div><b>《发条》（现实主义隐喻短片）</b></div><div class="play">▶</div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/x6A6h01HN9I"><div><b>《海外侨胞》Short</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/3tuBdV1uhZ8"><div><b>《十年》Short</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/j_rI46GCt1A"><div><b>《下个十年》Short</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/pH3Yn0fAlUw"><div><b>《她》Short</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ltqgaaAVc8M"><div><b>《分界线》Short</b></div><div class="play"></div></a>
+  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ZiDNY_nwuig"><div><b>《发条》（现实主义隐喻短片）</b></div><div class="play"></div></a>
   </section>
 
     <footer>© David Yong · 我的第一个网站，建在 GitHub Pages 上</footer>
@@ -719,7 +741,7 @@ for(var i=0;i<4;i++){html+='<div class="pillar"><small>'+labels[i]+'</small><b>'
 html+='</div>';
 var counts={'木':0,'火':0,'土':0,'金':0,'水':0};
 for(var j=0;j<4;j++){counts[STEM_EL[ps[j].stem]]++;counts[BR_EL[ps[j].branch]]++;}
-var order=['金','木','水','火','土'];var line=[];
+var line=[];
 for(var k=0;k<5;k++){var e=['木','火','土','金','水'][k];line.push(e+' '+counts[e]);}
 html+='<p>五行分布：'+line.join(' · ')+'</p>';
 var ds=STEMS[D.stem];
@@ -817,10 +839,14 @@ var ZODIAC=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','�
     else{if(!next||yy*10000+tm*100+td<next.k)next={k:yy*10000+tm*100+td,n:TERMS[ti][0],s:yy+'年'+tm+'月'+td+'日'};}
   }
   var opp=(D.branch+6)%12;
-  var html='<p>'+y+'年'+m+'月'+d+'日 · 星期'+wk+'</p>'
-    +'<p>今日干支：<b>'+STEMS[Y.stem]+BRANCHES[Y.branch]+'年 · '+STEMS[M.stem]+BRANCHES[M.branch]+'月 · '+STEMS[D.stem]+BRANCHES[D.branch]+'日</b></p>'
+  var yi=JC_INFO[jc][0].slice(2).split('、'),ji=JC_INFO[jc][1].slice(2).split('、');
+  function chips(arr,cls){return arr.map(function(t){return '<span class="chip '+cls+'">'+t+'</span>';}).join('');}
+  var html='<p class="alm-date">'+y+'年'+m+'月'+d+'日 · 星期'+wk+'</p>'
+    +'<p class="alm-gz">'+STEMS[Y.stem]+BRANCHES[Y.branch]+'年 · '+STEMS[M.stem]+BRANCHES[M.branch]+'月 · '+STEMS[D.stem]+BRANCHES[D.branch]+'日</p>'
     +'<p>当前节气：<b>'+cur.n+'</b>'+(next?'，下一个是'+next.n+'（'+next.s+'）':'')+'</p>'
-    +'<p>建除十二神：<b>'+jc+'日</b> — '+JC_INFO[jc][0]+'；'+JC_INFO[jc][1]+'</p>'
+    +'<p>值日：<b>'+jc+'日</b>（建除十二神）</p>'
+    +'<p><span class="yj-t yj-yi">宜</span>'+chips(yi,'yi')+'</p>'
+    +'<p><span class="yj-t yj-ji">忌</span>'+chips(ji,'ji')+'</p>'
     +'<p>冲煞：今日<b>冲'+BRANCHES[opp]+'（'+ZODIAC[opp]+'）</b>，属'+ZODIAC[opp]+'的朋友今天做大事多留个心。</p>'
     +'<p class="note">黄历为传统参考，日子好不好还要配个人八字 — 想配你的盘，点「Message 我」私信我。</p>';
   document.getElementById('alm-box').innerHTML=html;
