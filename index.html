@@ -458,6 +458,8 @@ main{position:relative;z-index:1}
     <div class="hint">公历（阳历）日期，点选年月日即可</div>
     <label>出生时间（几点出世）</label>
     <select id="bz-hour"></select>
+    <label>性别（定大运顺逆）</label>
+    <select id="bz-sex"><option value="1">男</option><option value="0">女</option></select>
     <button id="bz-go" type="button">立即排盘</button>
     <div id="bz-result"></div>
   </div>
@@ -839,6 +841,10 @@ var DM_LINES={'甲':'甲木如大树，正直向上，认定的路会一直走�
 var PERSONA={'甲':{t:'参天大树',s:'认准方向，就往上长',tags:['有担当','正直','带头冲']},'乙':{t:'藤蔓花草',s:'柔韧能屈能伸，哪里都能活',tags:['适应力强','人缘好','以柔克刚']},'丙':{t:'太阳之光',s:'热情直接，心里藏不住事',tags:['热心肠','感染力强','行动派']},'丁':{t:'烛光星火',s:'温暖细腻，越到夜里越亮',tags:['心思细','体贴','闷声发光']},'戊':{t:'高山厚土',s:'稳重可靠，说话算数',tags:['靠谱','能扛事','慢热型']},'己':{t:'田园之土',s:'包容滋养，最会过日子',tags:['顾家','有耐心','会持家']},'庚':{t:'宝剑锋',s:'千锤百炼，越难越利',tags:['说做就做','讲义气','不服输']},'辛':{t:'珠玉之光',s:'精致讲究，眼光最毒',tags:['精致','审美在线','外柔内刚']},'壬':{t:'江河大海',s:'脑子活，格局大，装得下事',tags:['聪明','灵活','见多识广']},'癸':{t:'春雨甘霖',s:'温润聪明，润物细无声',tags:['细腻','悟性高','低调']}};
 var STATS={'甲':[['冲劲',88],['耐力',90],['人缘',72],['财运',64],['桃花',55],['脑筋',70]],'乙':[['冲劲',55],['耐力',65],['人缘',92],['财运',70],['桃花',85],['脑筋',78]],'丙':[['冲劲',95],['耐力',60],['人缘',88],['财运',72],['桃花',80],['脑筋',66]],'丁':[['冲劲',50],['耐力',70],['人缘',76],['财运',68],['桃花',74],['脑筋',90]],'戊':[['冲劲',62],['耐力',95],['人缘',70],['财运',78],['桃花',50],['脑筋',72]],'己':[['冲劲',45],['耐力',85],['人缘',84],['财运',74],['桃花',66],['脑筋',80]],'庚':[['冲劲',92],['耐力',93],['人缘',60],['财运',76],['桃花',58],['脑筋',74]],'辛':[['冲劲',58],['耐力',66],['人缘',78],['财运',82],['桃花',88],['脑筋',86]],'壬':[['冲劲',80],['耐力',62],['人缘',86],['财运',84],['桃花',76],['脑筋',94]],'癸':[['冲劲',40],['耐力',58],['人缘',74],['财运',66],['桃花',70],['脑筋',95]]};
 var EL_NOTE={'木':'木主仁，是生长的劲','火':'火主礼，是热情和表达','土':'土主信，是稳重和承载','金':'金主义，是果断和规则','水':'水主智，是流动和变通'};
+var HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]];
+var NAYIN=['海中金','炉中火','大林木','路旁土','剑锋金','山头火','涧下水','城头土','白蜡金','杨柳木','泉中水','屋上土','霹雳火','松柏木','长流水','沙中金','山下火','平地木','壁上土','金箔金','覆灯火','天河水','大驿土','钗钏金','桑柘木','大溪水','沙中土','天上火','石榴木','大海水'];
+function gzIdx(stem,branch){for(var n=stem;n<60;n+=10){if(n%12===branch)return n;}return -1;}
+function tenGod(dm,t){var diff=((Math.floor(t/2)-Math.floor(dm/2))%5+5)%5;var same=(dm%2)===(t%2);if(diff===0)return same?'比肩':'劫财';if(diff===1)return same?'食神':'伤官';if(diff===2)return same?'偏财':'正财';if(diff===3)return same?'七杀':'正官';return same?'偏印':'正印';}
 (function(){
 var sel=document.getElementById('bz-hour');
 var names=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'];
@@ -846,7 +852,7 @@ for(var h=0;h<24;h++){var o=document.createElement('option');o.value=h;var hb=Ma
 document.getElementById('bz-go').addEventListener('click',function(){
 var dv=document.getElementById('bz-date').value;var box=document.getElementById('bz-result');
 if(!dv){box.innerHTML='<p class="note">先选出生日期。</p>';return;}
-var p=dv.split('-');var y=+p[0],m=+p[1],d=+p[2];var hour=+sel.value;
+var p=dv.split('-');var y=+p[0],m=+p[1],d=+p[2];var hour=+sel.value;var sexEl=document.getElementById('bz-sex');var sex=sexEl?+sexEl.value:1;
 var dy=y,dm=m,dd=d;
 if(hour===23){var t=new Date(y,m-1,d+1);dy=t.getFullYear();dm=t.getMonth()+1;dd=t.getDate();}
 var Y=yearPillar(y,m,d),M=monthPillar(y,m,d,Y.stem),D=dayPillar(dy,dm,dd),H=hourPillar(D.stem,hour);
@@ -861,6 +867,21 @@ for(var k=0;k<5;k++){var e=['木','火','土','金','水'][k];line.push(e+' '+co
 html+='<p>五行分布：'+line.join(' · ')+'</p>';
 var ds=STEMS[D.stem];
 html+='<p>你的日主是 <b>'+ds+STEM_EL[D.stem]+'</b>。'+DM_LINES[ds]+'</p>';
+var pro='<!--bzpro--><div style="margin:16px 0;padding:14px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">';
+pro+='<p style="margin:0 0 8px"><b>进阶看盘</b> · 十神、藏干、纳音</p>';
+pro+='<table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:4px;border-bottom:1px solid #d8cfc0">柱</th><th style="text-align:left;padding:4px;border-bottom:1px solid #d8cfc0">干支</th><th style="text-align:left;padding:4px;border-bottom:1px solid #d8cfc0">天干十神</th><th style="text-align:left;padding:4px;border-bottom:1px solid #d8cfc0">地支藏干（十神）</th><th style="text-align:left;padding:4px;border-bottom:1px solid #d8cfc0">纳音</th></tr>';
+for(var pi=0;pi<4;pi++){var pp=ps[pi];var tg=(pi===2)?'日主':tenGod(D.stem,pp.stem);var hid=HIDDEN[pp.branch].map(function(hs){return STEMS[hs]+'（'+tenGod(D.stem,hs)+'）';}).join('、');var ny=NAYIN[Math.floor(gzIdx(pp.stem,pp.branch)/2)];pro+='<tr><td style="padding:4px;border-bottom:1px solid #eee3d0">'+labels[pi]+'</td><td style="padding:4px;border-bottom:1px solid #eee3d0"><b>'+STEMS[pp.stem]+BRANCHES[pp.branch]+'</b></td><td style="padding:4px;border-bottom:1px solid #eee3d0">'+tg+'</td><td style="padding:4px;border-bottom:1px solid #eee3d0">'+hid+'</td><td style="padding:4px;border-bottom:1px solid #eee3d0">'+ny+'</td></tr>';}
+pro+='</table>';
+pro+='<p style="margin:8px 0 0;font-size:12px">十神就是其他字跟日主的关系 — 生我的、我生的、克我的、我克的、同类的，看的是性格底子和做事的路数。</p>';
+var yangYear=(Y.stem%2===0);var forward=((sex===1)===yangYear);var bJ=jdn(y,m,d);var prevJ=null,nextJ=null;
+for(var yy2=y-1;yy2<=y+1;yy2++){for(var jt=0;jt<12;jt++){var ti2=JIE[jt];var jj=jdn(yy2,TERM_MONTH[ti2],termDay(yy2,ti2));if(jj<=bJ&&(prevJ===null||jj>prevJ))prevJ=jj;if(jj>bJ&&(nextJ===null||jj<nextJ))nextJ=jj;}}
+var qd=forward?(nextJ-bJ):(bJ-prevJ);var qyY=Math.floor(qd/3);var qyM=(qd%3)*4;var midx=gzIdx(M.stem,M.branch);
+var sd=new Date(y+qyY,m-1,d);sd.setMonth(sd.getMonth()+qyM);var startYear=sd.getFullYear();
+pro+='<p style="margin:12px 0 6px"><b>大运</b> · '+(sex===1?'男':'女')+'命'+(yangYear?'阳':'阴')+'年'+(forward?'顺':'逆')+'排，约 '+qyY+' 岁'+(qyM?' '+qyM+' 个月':'')+'起运（约 '+startYear+' 年交运），十年一步：</p>';
+for(var st=1;st<=8;st++){var li=forward?(midx+st)%60:((midx-st)%60+60)%60;var ls=li%10,lb=li%12;if(st===1||st===5)pro+='<div class="pillars">';pro+='<div class="pillar"><small>'+(qyY+(st-1)*10)+' 岁 · '+(startYear+(st-1)*10)+' 年</small><b>'+STEMS[ls]+BRANCHES[lb]+'</b><small>'+tenGod(D.stem,ls)+'</small></div>';if(st===4||st===8)pro+='</div>';}
+pro+='<p style="margin:8px 0 0;font-size:12px">起运岁数按节气日推算，是约数；想算准到月份、想细看哪一步运，点「Message 我」私信我慢慢聊。</p>';
+pro+='</div><!--/bzpro-->';
+html+=pro;
 var P=PERSONA[ds];if(P){var sth='';if(STATS[ds]){sth='<div style="margin-top:12px;text-align:left">';for(var q=0;q<STATS[ds].length;q++){var sn=STATS[ds][q][0],sv=STATS[ds][q][1];sth+='<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:#2A2018"><span style="width:32px;text-align:right">'+sn+'</span><span style="flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:'+sv+'%;background:#b08d4f"></span></span><span style="width:24px">'+sv+'</span></div>';}sth+='</div>';}
 html+='<div style="margin:14px auto;padding:18px 14px;max-width:340px;text-align:center;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">你的日主性格卡 · 截图分享给朋友</div><div style="font-size:26px;font-weight:700;margin:6px 0">'+P.t+'</div><div style="color:#2A2018">'+P.s+'</div><div style="margin-top:8px;color:#2A2018">'+P.tags.map(function(t){return '#'+t;}).join(' ')+'</div>'+sth+'<div style="margin-top:10px;font-size:12px;color:#2A2018">'+ds+STEM_EL[D.stem]+'日主 · thyong-glitch.github.io</div></div>';}
 var maxE='',maxN=-1,minE=[],e2;
