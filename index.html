@@ -106,6 +106,87 @@ a.song{display:flex;justify-content:space-between;align-items:center;gap:16px;te
 .play{flex:none;width:0;height:0;border-left:11px solid var(--g);border-top:7px solid transparent;border-bottom:7px solid transparent}
 footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:640px){.hero h1{font-size:40px}.nav-links{gap:12px}.hero-row{flex-direction:column}.zw-cell{min-height:96px}}
+
+/* —— 动态宣纸背景（轻量 SVG + Canvas，无外部依赖） —— */
+.bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E")}
+.bg-geo{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg-geo svg{width:min(116vmax,1020px);height:min(116vmax,1020px);opacity:.45;flex:none}
+.bg-spin-a{transform-origin:400px 400px;animation:bgspin 180s linear infinite}
+.bg-spin-b{transform-origin:400px 400px;animation:bgspinr 240s linear infinite}
+.bg-spin-c{transform-origin:400px 400px;animation:bgspin 140s linear infinite}
+@keyframes bgspin{to{transform:rotate(360deg)}}
+@keyframes bgspinr{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+#bg-dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+main{position:relative;z-index:1}
+.tpanel{scroll-margin-top:84px}
+/* —— 市场卡片对称布局（桌面 3+2） —— */
+@media (min-width:700px){#market .mrow{grid-template-columns:repeat(6,1fr)}#market .mrow .mcard:nth-child(-n+3){grid-column:span 2}#market .mrow .mcard:nth-child(n+4){grid-column:span 3}}
+/* —— BTC 7 日走势独立一行（分段 flex，不再折行出孤立符号） —— */
+.btc7d{display:flex;gap:8px;align-items:baseline;margin:2px 0 0}
+.btc7d:empty{display:none}
+.btc7d-l{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em;flex:none}
+/* —— 手相自测「独立页」角标 —— */
+.tcard .ext-badge{font-size:10px;line-height:1.5;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:.05em}
+/* —— 八字 3D 科普小视窗 —— */
+.bz3d-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:rgba(35,31,27,.34);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .34s ease;overflow-y:auto}
+.bz3d-backdrop.bz3d-open{opacity:1;pointer-events:auto}
+.bz3d-stage{width:min(94vw,492px);margin:auto;perspective:1300px;transform:translateY(28px) scale(.88) rotateX(12deg);opacity:0;transition:transform .52s cubic-bezier(.18,1.08,.32,1),opacity .36s ease}
+.bz3d-backdrop.bz3d-open .bz3d-stage{transform:translateY(0) scale(1) rotateX(0);opacity:1}
+.bz3d-tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s ease-out;will-change:transform}
+.bz3d-tilt.bz3d-return{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.bz3d-flip{position:relative;width:100%;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.22,1,.36,1)}
+.bz3d-flip.bz3d-flipped{transform:rotateY(180deg)}
+.bz3d-face{position:relative;width:100%;background:var(--c);border:1px solid #D8CDB8;border-radius:20px;box-shadow:0 28px 70px rgba(35,31,27,.16),0 8px 24px rgba(154,123,79,.12);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.bz3d-face::before{content:"";position:absolute;inset:8px;border-radius:14px;border:1px solid rgba(154,123,79,.18);pointer-events:none;z-index:2}
+.bz3d-front{padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.bz3d-back{position:absolute;inset:0;padding:24px 26px;transform:rotateY(180deg);display:flex;flex-direction:column;gap:14px}
+.bz3d-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),rgba(255,250,236,.55),rgba(154,123,79,.06) 42%,transparent 72%);mix-blend-mode:soft-light}
+.bz3d-stage:hover .bz3d-sheen{opacity:1}
+.bz3d-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bz3d-kicker{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.12em;color:var(--g)}
+.bz3d-kicker i{width:14px;height:1px;background:var(--g);display:block}
+.bz3d-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(247,243,235,.65);color:var(--muted);font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:all .2s ease;padding:0}
+.bz3d-close:hover{border-color:var(--r);color:var(--r);transform:rotate(90deg)}
+.bz3d-orb{position:relative;z-index:5;height:186px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(154,123,79,.1),rgba(247,243,235,.55) 68%,rgba(247,243,235,.85));border:1px solid rgba(154,123,79,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:760px;cursor:grab;touch-action:none;user-select:none}
+.bz3d-orb:active{cursor:grabbing}
+.bz3d-scene{position:relative;width:170px;height:170px;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center;transform:rotateX(var(--orb-rx,0deg)) rotateY(var(--orb-ry,0deg));transition:transform .12s ease-out}
+.bz3d-base{position:absolute;width:150px;height:150px;border-radius:50%;border:1px dashed rgba(154,123,79,.36);transform:rotateX(68deg);box-shadow:0 0 0 14px rgba(154,123,79,.04)}
+.bz3d-ringp-wrap{position:absolute;width:162px;height:162px;transform-style:preserve-3d;transform:rotateX(64deg) rotateY(-8deg)}
+.bz3d-ringp{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(154,123,79,.45);transform-style:preserve-3d;animation:bgspin 22s linear infinite}
+.bz3d-ringe-wrap{position:absolute;width:116px;height:116px;transform-style:preserve-3d;transform:rotateX(56deg) rotateY(22deg)}
+.bz3d-ringe{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(181,61,43,.34);transform-style:preserve-3d;animation:bgspinr 16s linear infinite}
+.bz3d-ringp.bz3d-paused,.bz3d-ringe.bz3d-paused{animation-play-state:paused}
+.bz3d-pnode{position:absolute;left:50%;top:50%;margin:-13px 0 0 -22px;width:44px;height:26px;border-radius:999px;background:var(--c);border:1px solid rgba(154,123,79,.55);color:var(--ink);font-family:var(--s);font-size:11px;font-weight:700;letter-spacing:.06em;display:grid;place-items:center;box-shadow:0 4px 10px rgba(35,31,27,.08);transform-style:preserve-3d}
+.bz3d-pnode:nth-child(1){transform:rotateZ(0deg) translateY(-81px) rotateX(-64deg)}
+.bz3d-pnode:nth-child(2){transform:rotateZ(90deg) translateY(-81px) rotateZ(-90deg) rotateX(-64deg)}
+.bz3d-pnode:nth-child(3){transform:rotateZ(180deg) translateY(-81px) rotateZ(-180deg) rotateX(-64deg)}
+.bz3d-pnode:nth-child(4){transform:rotateZ(270deg) translateY(-81px) rotateZ(-270deg) rotateX(-64deg)}
+.bz3d-enode{position:absolute;left:50%;top:50%;margin:-12px 0 0 -12px;width:24px;height:24px;border-radius:50%;background:#FFFDFA;border:1px solid rgba(154,123,79,.5);font-family:var(--s);font-size:11.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 3px 8px rgba(35,31,27,.08)}
+.bz3d-ew{color:#3B6E4C;border-color:rgba(59,110,76,.48);transform:rotateZ(0deg) translateY(-58px) rotateX(-56deg)}
+.bz3d-ef{color:#B53D2B;border-color:rgba(181,61,43,.48);transform:rotateZ(72deg) translateY(-58px) rotateZ(-72deg) rotateX(-56deg)}
+.bz3d-ee{color:#9A7B4F;border-color:rgba(154,123,79,.55);transform:rotateZ(144deg) translateY(-58px) rotateZ(-144deg) rotateX(-56deg)}
+.bz3d-em{color:#6B655D;border-color:rgba(107,101,93,.48);transform:rotateZ(216deg) translateY(-58px) rotateZ(-216deg) rotateX(-56deg)}
+.bz3d-ea{color:#355D7E;border-color:rgba(53,93,126,.48);transform:rotateZ(288deg) translateY(-58px) rotateZ(-288deg) rotateX(-56deg)}
+.bz3d-seal{position:relative;z-index:4;width:54px;height:54px;border-radius:10px;background:var(--r);color:#FFFDFA;font-family:var(--s);font-size:19px;font-weight:700;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,253,250,.34),0 10px 24px rgba(181,61,43,.3);transform:translateZ(26px)}
+.bz3d-orbcap{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.04em;pointer-events:none}
+.bz3d-orbbtn{position:absolute;right:10px;bottom:8px;z-index:6;border:1px solid var(--line);background:rgba(255,253,250,.9);color:var(--muted);font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.bz3d-orbbtn:hover{border-color:var(--g);color:var(--ink)}
+.bz3d-titlerow{position:relative;z-index:5;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.bz3d-title{font-family:var(--s);font-size:22px;font-weight:700;margin:0;color:var(--ink);letter-spacing:.06em}
+.bz3d-tag{font-size:11.5px;color:var(--g);letter-spacing:.06em;white-space:nowrap}
+.bz3d-copy{position:relative;z-index:5;display:flex;flex-direction:column;gap:11px}
+.bz3d-item{padding:11px 14px;border-radius:12px;background:#FBF8F1;border:1px solid rgba(154,123,79,.16);border-left:3px solid var(--g)}
+.bz3d-item.acc{border-left-color:var(--r)}
+.bz3d-item h3{margin:0 0 4px;font-family:var(--s);font-size:14.5px;font-weight:700;color:var(--ink);letter-spacing:.04em}
+.bz3d-item p{margin:0;font-size:13.5px;line-height:1.65;color:#4A4238}
+.bz3d-actions{position:relative;z-index:5;display:flex;align-items:center;gap:10px;margin-top:2px}
+.bz3d-primary{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--r);background:var(--r);color:#fff;font-size:15px;font-weight:600;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 18px rgba(181,61,43,.2);font-family:inherit;transition:all .22s ease}
+.bz3d-primary:hover{background:#962F20;transform:translateY(-1px)}
+.bz3d-secondary{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid #D8CDB8;background:var(--c);color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit;transition:all .22s ease}
+.bz3d-secondary:hover{border-color:var(--g);color:var(--ink)}
+.bz3d-backline{position:relative;z-index:5;font-size:14px;line-height:1.75;color:#4A4238;margin:6px 0 0}
+@media (max-width:520px){.bz3d-front,.bz3d-back{padding:20px 18px}.bz3d-orb{height:164px}.bz3d-title{font-size:20px}.bz3d-item{padding:10px 12px}.bz3d-item p{font-size:13px}.bz3d-secondary{padding:0 15px}}
+@media (prefers-reduced-motion:reduce){.bg-spin-a,.bg-spin-b,.bg-spin-c,.bz3d-ringp,.bz3d-ringe{animation:none!important}.bz3d-flip,.bz3d-stage,.bz3d-tilt{transition-duration:.01ms!important}}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true">
@@ -121,6 +202,39 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
 <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.7-2.9 7.9-7 9.9-4.1-2-7-5.2-7-9.9V5.6z"/><path d="M9.3 11.6l2 2 3.6-3.8"/></symbol>
 </svg>
+<div class="bg-grain" aria-hidden="true"></div>
+<div class="bg-geo" id="bg-geo" aria-hidden="true">
+<svg viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g class="bg-spin-a">
+<circle cx="400" cy="400" r="356" stroke="rgba(154,123,79,0.22)" stroke-width="1"/>
+<circle cx="400" cy="400" r="340" stroke="rgba(154,123,79,0.16)" stroke-width="0.8" stroke-dasharray="3 9"/>
+<circle cx="400" cy="400" r="292" stroke="rgba(154,123,79,0.2)" stroke-width="0.9"/>
+<g stroke="rgba(154,123,79,0.28)" stroke-width="1">
+<line x1="400" y1="44" x2="400" y2="68"/><line x1="400" y1="732" x2="400" y2="756"/>
+<line x1="44" y1="400" x2="68" y2="400"/><line x1="732" y1="400" x2="756" y2="400"/>
+<line x1="578" y1="92" x2="566" y2="112"/><line x1="222" y1="708" x2="234" y2="688"/>
+<line x1="708" y1="222" x2="688" y2="234"/><line x1="92" y1="578" x2="112" y2="566"/>
+<line x1="708" y1="578" x2="688" y2="566"/><line x1="92" y1="222" x2="112" y2="234"/>
+<line x1="578" y1="708" x2="566" y2="688"/><line x1="222" y1="92" x2="234" y2="112"/>
+</g>
+<line x1="400" y1="108" x2="400" y2="692" stroke="rgba(154,123,79,0.09)" stroke-width="0.8"/>
+<line x1="108" y1="400" x2="692" y2="400" stroke="rgba(154,123,79,0.09)" stroke-width="0.8"/>
+</g>
+<g class="bg-spin-b">
+<circle cx="400" cy="400" r="244" stroke="rgba(154,123,79,0.18)" stroke-width="0.9" stroke-dasharray="1 6"/>
+<ellipse cx="400" cy="400" rx="268" ry="118" transform="rotate(-24 400 400)" stroke="rgba(154,123,79,0.17)" stroke-width="0.9"/>
+<ellipse cx="400" cy="400" rx="268" ry="118" transform="rotate(36 400 400)" stroke="rgba(154,123,79,0.13)" stroke-width="0.8"/>
+<ellipse cx="400" cy="400" rx="224" ry="86" transform="rotate(96 400 400)" stroke="rgba(181,61,43,0.09)" stroke-width="0.8"/>
+</g>
+<g class="bg-spin-c" opacity="0.52">
+<circle cx="400" cy="400" r="88" stroke="rgba(154,123,79,0.28)" stroke-width="1"/>
+<path d="M400 312 A44 44 0 0 1 400 400 A44 44 0 0 0 400 488" stroke="rgba(154,123,79,0.24)" stroke-width="1" fill="none"/>
+<circle cx="400" cy="356" r="8" stroke="rgba(154,123,79,0.26)" stroke-width="1"/>
+<circle cx="400" cy="444" r="8" stroke="rgba(181,61,43,0.18)" stroke-width="1"/>
+</g>
+</svg>
+</div>
+<canvas id="bg-dust" aria-hidden="true"></canvas>
 <nav>
   <div class="nav-in">
     <a class="nav-brand" href="#top">David Yong</a>
@@ -156,7 +270,7 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
   <section id="market" class="sect">
   <h2>市场 · AI 观察</h2>
   <div class="mrow">
-    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><p class="hint" id="btc-upd"></p></div>
+    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><p id="btc-7d" class="btc7d"></p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><p class="hint" id="btc-upd"></p></div>
     <div class="mcard"><p class="mcard-t">澳币汇率</p><p id="fx-line">汇率载入中…</p><p class="hint" id="fx-upd"></p></div>
     <div class="mcard"><p class="mcard-t">贵金属</p><p id="metal-line">载入中…</p><p class="hint" id="metal-upd"></p></div>
     <div class="mcard"><p class="mcard-t">原油</p><p id="oil-line">载入中…</p><p class="hint" id="oil-upd"></p></div>
@@ -184,7 +298,7 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
   }).catch(function(){document.getElementById('btc-line').textContent='₿ 暂时抓不到最新价，稍后再试';});
   fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d&sparkline=true').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   if(!btcOk)return;var c7=d[0].price_change_percentage_7d_in_currency||0;var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
-  document.getElementById('btc-line').innerHTML+=' · 7日走势：<b>'+t+'</b>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）';
+  document.getElementById('btc-7d').innerHTML='<span class="btc7d-l">7日走势</span><b>'+t+'</b><span>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）</span>';
   var ps=(d[0].sparkline_in_7d||{}).price||[];if(ps.length>1){var mn=Math.min.apply(null,ps),rg=(Math.max.apply(null,ps)-mn)||1,pts='';for(var i=0;i<ps.length;i++)pts+=(i/(ps.length-1)*260).toFixed(1)+','+(41-((ps[i]-mn)/rg)*38).toFixed(1)+' ';var svg=document.getElementById('btc-spark');if(svg)svg.innerHTML='<polyline points="'+pts+'" fill="none" stroke="#9A7B4F" stroke-width="1.5"/>';}
   }).catch(function(){});
   var audUsd=null,metalQ=null;
@@ -242,7 +356,7 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
   <div class="svc"><div><b>人生数字密码</b><span>用生日数字算出你的主命数，看天赋与功课</span></div><div class="mark">数</div></div>
   <div class="svc"><div><b>号码测吉凶</b><span>手机号、车牌号测一测，看这个号码旺不旺你</span></div><div class="mark">号</div></div>
   <div class="svc"><div><b>塔罗牌</b><span>西洋牌，三张看过去、现在与未来</span></div><div class="mark">塔</div></div>
-  <p class="intro">下面的工具是机器排盘，免费自己玩；要我亲手细算的，点 Message 私信我 — 不标价、不做买卖，随喜一个红包就好，你给得心安，我收得理得。</p>
+  <p class="intro">下面的工具是机器排盘，免费自己玩；要我亲手细算的，点「私信」找我 — 不标价、不做买卖，随喜一个红包就好，你给得心安，我收得理得。</p>
 
   <div class="toolgrid">
     <button class="tcard" data-ttab="taisui"><svg class="ic"><use href="#i-shield"/></svg>2027 太岁</button>
@@ -255,7 +369,7 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
     <button class="tcard" data-ttab="guanyin"><svg class="ic"><use href="#i-lotus"/></svg>观音灵签</button>
     <button class="tcard" data-ttab="lifecard"><svg class="ic"><use href="#i-sun"/></svg>人生牌</button>
     <button class="tcard" data-ttab="zodiac"><svg class="ic"><use href="#i-ring"/></svg>生肖运程</button>
-    <a class="tcard" href="tools.html"><svg class="ic"><use href="#i-palm"/></svg>手相自测</a>
+    <a class="tcard" href="tools.html"><svg class="ic"><use href="#i-palm"/></svg>手相自测<span class="ext-badge">独立页 ↗</span></a>
   </div>
   <div class="tpanel" id="tool-taisui">
   <h2>免费自助试算 · 2027 犯太岁自查</h2>
@@ -1038,6 +1152,108 @@ document.getElementById('zw-go').addEventListener('click',function(){
 });
 })();
 
+</script>
+<div class="bz3d-backdrop" id="bz3d-modal" role="dialog" aria-modal="true" aria-labelledby="bz3d-title" aria-hidden="true">
+<div class="bz3d-stage" id="bz3d-stage">
+<div class="bz3d-tilt" id="bz3d-tilt">
+<div class="bz3d-flip" id="bz3d-flip">
+<section class="bz3d-face bz3d-front" aria-label="八字科普介绍">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>先认识一下 · 八字</span></div>
+<button type="button" class="bz3d-close" id="bz3d-close-f" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-orb" id="bz3d-orb" title="拖动可微调角度">
+<div class="bz3d-scene" id="bz3d-scene">
+<div class="bz3d-base" aria-hidden="true"></div>
+<div class="bz3d-ringp-wrap" aria-hidden="true"><div class="bz3d-ringp" id="bz3d-ring-p">
+<span class="bz3d-pnode">年柱</span><span class="bz3d-pnode">月柱</span><span class="bz3d-pnode">日柱</span><span class="bz3d-pnode">时柱</span>
+</div></div>
+<div class="bz3d-ringe-wrap" aria-hidden="true"><div class="bz3d-ringe" id="bz3d-ring-e">
+<span class="bz3d-enode bz3d-ew">木</span><span class="bz3d-enode bz3d-ef">火</span><span class="bz3d-enode bz3d-ee">土</span><span class="bz3d-enode bz3d-em">金</span><span class="bz3d-enode bz3d-ea">水</span>
+</div></div>
+<div class="bz3d-seal">八字</div>
+</div>
+<span class="bz3d-orbcap">拖动可微转 · 四柱与五行</span>
+<button type="button" class="bz3d-orbbtn" id="bz3d-orb-toggle" aria-pressed="false">暂停旋转</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title" id="bz3d-title">八字命盘</h2><span class="bz3d-tag">免费自助排盘</span></div>
+<div class="bz3d-copy">
+<article class="bz3d-item acc"><h3>这是什么</h3><p>把出生的年、月、日、时换成四组干支，一共八个字，像一张出生那一刻的「时间地图」。</p></article>
+<article class="bz3d-item"><h3>能看什么</h3><p>看性格底子、做事节奏和流年起伏，帮你把方向看清一点；是参考，不是定论。</p></article>
+<article class="bz3d-item"><h3>准备什么</h3><p>公历出生日期和出生时辰（几点出世）。时辰记不清会差一柱，可以先私信问我。</p></article>
+</div>
+<div class="bz3d-actions">
+<button type="button" class="bz3d-primary" id="bz3d-to-form">开始排盘</button>
+<button type="button" class="bz3d-secondary" id="bz3d-dismiss">先收起</button>
+</div>
+</section>
+<section class="bz3d-face bz3d-back" aria-label="前往排盘">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>排盘已就位</span></div>
+<button type="button" class="bz3d-close" id="bz3d-close-b" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title">开始排盘</h2><span class="bz3d-tag">免费 · 当场出结果</span></div>
+<p class="bz3d-backline">排盘工具就在下面：填好公历出生日期和出生时辰，当场排出你的四柱八字和日主性格卡。免费自己玩，看不懂的地方，再私信我慢慢聊。</p>
+<div class="bz3d-actions" style="margin-top:auto">
+<button type="button" class="bz3d-primary" id="bz3d-go-calc">打开排盘</button>
+<button type="button" class="bz3d-secondary" id="bz3d-to-front">返回科普</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
+<script>
+(function(){
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* —— 动态宣纸背景：淡金浮尘 + 罗盘轻视差 —— */
+var cv=document.getElementById('bg-dust'),geo=document.getElementById('bg-geo');
+if(cv&&cv.getContext){
+var ctx=cv.getContext('2d'),W=0,H=0,motes=[],tx=0,ty=0,cx=0,cy=0,raf=null;
+function resize(){var d=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;cv.width=Math.floor(W*d);cv.height=Math.floor(H*d);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(d,0,0,d,0,0);var n=Math.max(18,Math.min(44,Math.floor(W*H/30000)));motes=[];for(var i=0;i<n;i++){motes.push({x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.7,vx:(Math.random()-.5)*.13,vy:-.05-Math.random()*.16,ph:Math.random()*6.283,sp:.008+Math.random()*.013,a:.12+Math.random()*.24,w:Math.random()>.22});}}
+function draw(){ctx.clearRect(0,0,W,H);cx+=(tx-cx)*.045;cy+=(ty-cy)*.045;if(!RM&&geo){geo.style.transform='translate3d('+(cx*-14).toFixed(2)+'px,'+(cy*-10).toFixed(2)+'px,0)';}
+for(var i=0;i<motes.length;i++){var m=motes[i];if(!RM){m.x+=m.vx+cx*.05;m.y+=m.vy;m.ph+=m.sp;if(m.y<-10){m.y=H+10;m.x=Math.random()*W;}if(m.x<-10)m.x=W+10;if(m.x>W+10)m.x=-10;}
+var al=m.a*(.65+.35*Math.sin(m.ph));ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,6.2832);ctx.fillStyle=m.w?'rgba(154,123,79,'+al.toFixed(3)+')':'rgba(181,61,43,'+(al*.55).toFixed(3)+')';ctx.fill();}
+raf=requestAnimationFrame(draw);}
+window.addEventListener('resize',resize);
+window.addEventListener('pointermove',function(e){tx=(e.clientX/Math.max(1,W))*2-1;ty=(e.clientY/Math.max(1,H))*2-1;},{passive:true});
+document.addEventListener('visibilitychange',function(){if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=null;}else if(!raf){raf=requestAnimationFrame(draw);}});
+resize();draw();
+}
+/* —— 八字 3D 科普小视窗 —— */
+var modal=document.getElementById('bz3d-modal'),stage=document.getElementById('bz3d-stage'),tilt=document.getElementById('bz3d-tilt'),flip=document.getElementById('bz3d-flip');
+if(modal&&tilt&&flip){
+var isOpen=false;
+function resetTilt(){tilt.classList.add('bz3d-return');tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg');}
+function openModal(){isOpen=true;flip.classList.remove('bz3d-flipped');resetTilt();modal.classList.add('bz3d-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var c=document.getElementById('bz3d-close-f');if(c)setTimeout(function(){c.focus({preventScroll:true});},180);}
+function closeModal(){if(!isOpen)return;isOpen=false;modal.classList.remove('bz3d-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';resetTilt();setTimeout(function(){flip.classList.remove('bz3d-flipped');},320);}
+var grid=document.querySelector('.toolgrid');
+if(grid){grid.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-ttab="bazi"]'):null;if(!b)return;var p=document.getElementById('tool-bazi');if(p&&p.classList.contains('on'))return;e.preventDefault();e.stopPropagation();openModal();},true);}
+function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+on('bz3d-close-f',closeModal);on('bz3d-close-b',closeModal);on('bz3d-dismiss',closeModal);
+on('bz3d-to-form',function(){flip.classList.add('bz3d-flipped');resetTilt();});
+on('bz3d-to-front',function(){flip.classList.remove('bz3d-flipped');resetTilt();});
+on('bz3d-go-calc',function(){closeModal();if(typeof selectTool==='function')selectTool('bazi');var p=document.getElementById('tool-bazi');if(p)setTimeout(function(){p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});var d=document.getElementById('bz-date');if(d)d.focus({preventScroll:true});},80);});
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)closeModal();});
+/* 卡片倾斜 + 光泽 */
+function applyTilt(px,py){if(RM||!isOpen)return;var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;var fx=Math.max(0,Math.min(1,(px-r.left)/r.width)),fy=Math.max(0,Math.min(1,(py-r.top)/r.height));tilt.classList.remove('bz3d-return');tilt.style.setProperty('--rx',((.5-fy)*15).toFixed(2)+'deg');tilt.style.setProperty('--ry',((fx-.5)*15).toFixed(2)+'deg');var sh=tilt.querySelectorAll('.bz3d-sheen');for(var i=0;i<sh.length;i++){sh[i].style.setProperty('--mx',(fx*100).toFixed(1)+'%');sh[i].style.setProperty('--my',(fy*100).toFixed(1)+'%');}}
+stage.addEventListener('pointermove',function(e){if(e.target.closest&&e.target.closest('#bz3d-orb'))return;if(e.pointerType==='mouse'||e.buttons>0)applyTilt(e.clientX,e.clientY);});
+stage.addEventListener('pointerleave',resetTilt);
+/* 3D 圆环：拖动微转 + 暂停 */
+var orb=document.getElementById('bz3d-orb'),scene=document.getElementById('bz3d-scene'),otog=document.getElementById('bz3d-orb-toggle'),rp=document.getElementById('bz3d-ring-p'),re=document.getElementById('bz3d-ring-e');
+if(orb&&scene){
+var paused=false,drag=false,sx=0,sy=0,orx=0,ory=0;
+if(otog){otog.addEventListener('click',function(e){e.stopPropagation();paused=!paused;if(rp)rp.classList.toggle('bz3d-paused',paused);if(re)re.classList.toggle('bz3d-paused',paused);otog.setAttribute('aria-pressed',String(paused));otog.textContent=paused?'继续旋转':'暂停旋转';});}
+orb.addEventListener('pointerdown',function(e){if(e.target===otog)return;drag=true;sx=e.clientX;sy=e.clientY;if(orb.setPointerCapture)orb.setPointerCapture(e.pointerId);});
+orb.addEventListener('pointermove',function(e){if(!drag||RM)return;var dx=e.clientX-sx,dy=e.clientY-sy;sx=e.clientX;sy=e.clientY;ory=Math.max(-36,Math.min(36,ory+dx*.45));orx=Math.max(-24,Math.min(24,orx-dy*.35));scene.style.setProperty('--orb-rx',orx.toFixed(1)+'deg');scene.style.setProperty('--orb-ry',ory.toFixed(1)+'deg');});
+function endDrag(){if(!drag)return;drag=false;orx*=.35;ory*=.35;scene.style.setProperty('--orb-rx',orx.toFixed(1)+'deg');scene.style.setProperty('--orb-ry',ory.toFixed(1)+'deg');}
+orb.addEventListener('pointerup',endDrag);orb.addEventListener('pointercancel',endDrag);
+}
+}
+})();
 </script>
 </body>
 </html>
