@@ -204,6 +204,7 @@ main{position:relative;z-index:1}
 <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/></symbol>
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3C6.9 16.4 3.6 13.1 3.6 9.7 3.6 7.1 5.6 5.1 8.1 5.1c1.6 0 3 .8 3.9 2.2.9-1.4 2.3-2.2 3.9-2.2 2.5 0 4.5 2 4.5 4.6 0 3.4-3.3 6.7-8.4 10.6z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.7-2.9 7.9-7 9.9-4.1-2-7-5.2-7-9.9V5.6z"/><path d="M9.3 11.6l2 2 3.6-3.8"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3.5v13.5M8.5 20.5h7M12 5.8H5.8M12 5.8h6.2M5.8 5.8L3.8 10.2M5.8 5.8l2 4.4M3.8 10.2c.6 1.2 1.3 1.8 2 1.8s1.4-.6 2-1.8M18.2 5.8l-2 4.4M18.2 5.8l2 4.4M16.2 10.2c.6 1.2 1.3 1.8 2 1.8s1.4-.6 2-1.8"/></symbol>
 </svg>
 <div class="bg-grain" aria-hidden="true"></div>
 <div class="bg-geo" id="bg-geo" aria-hidden="true">
@@ -365,6 +366,7 @@ main{position:relative;z-index:1}
     <button class="tcard" data-ttab="taisui"><svg class="ic"><use href="#i-shield"/></svg>2027 太岁</button>
     <button class="tcard" data-ttab="bazi"><svg class="ic"><use href="#i-bazi"/></svg>八字</button>
     <button class="tcard" data-ttab="hehun"><svg class="ic"><use href="#i-heart"/></svg>八字合婚</button>
+    <button class="tcard" data-ttab="chenggu"><svg class="ic"><use href="#i-scale"/></svg>称骨</button>
     <button class="tcard" data-ttab="ziwei"><svg class="ic"><use href="#i-star"/></svg>紫微</button>
     <button class="tcard" data-ttab="yijing"><svg class="ic"><use href="#i-gua"/></svg>易经</button>
     <button class="tcard" data-ttab="num"><svg class="ic"><use href="#i-num"/></svg>数字</button>
@@ -497,6 +499,119 @@ main{position:relative;z-index:1}
     <div id="hh-out"></div>
   </div>
   </div>
+  <div class="tpanel" id="tool-chenggu">
+  <h2>免费自助试算 · 称骨</h2>
+  <p class="intro">相传是唐代袁天罡留下的老法子：把出生的年、月、日、时各查一个「骨重」，四项相加是几两几钱，再对一首流传下来的称骨歌。填公历生日和出生时间，当场称给你看。歌是老话，听个方向就好，日子还是自己过。</p>
+  <div class="calc">
+    <label>出生日期（公历）</label>
+    <input type="date" id="cg-date" min="1930-01-01" max="2030-12-31">
+    <div class="hint">公历（阳历）日期，我帮你换成农历查表</div>
+    <label>出生时间（几点出世）</label>
+    <select id="cg-hour"></select>
+    <button class="btn" onclick="cgCalc()">称一称</button>
+    <div class="result" id="cg-out"></div>
+    <p class="note">口径：年份以农历春节为界，闰月按本月查表，晚上 11 点后出生按次日查。骨重表有三处自古有两说 — 癸亥年（本站取七钱，另说六钱）、己丑年（取七钱，另说八钱）、二十日（取一两五钱，另说一两）；碰到这三项，结果里会把另一档也标给你。</p>
+  </div>
+  <script>
+  var CG_LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06aa0,0x1a6c4,0x0aae0,0x092e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,0x0d520];
+  function cgLeapMonth(y){return CG_LUNAR_INFO[y-1900]&0xf;}
+  function cgLeapDays(y){return cgLeapMonth(y)?((CG_LUNAR_INFO[y-1900]&0x10000)?30:29):0;}
+  function cgMonthDays(y,m){return (CG_LUNAR_INFO[y-1900]&(0x10000>>m))?30:29;}
+  function cgYearDays(y){var s=348;for(var i=1;i<=12;i++){if(cgMonthDays(y,i)===30)s++;}return s+cgLeapDays(y);}
+  function cgLunar(y,m,d){
+    var offset=Math.round((Date.UTC(y,m-1,d)-Date.UTC(1900,0,31))/86400000);
+    var ly=1900,yd;
+    while(offset>=(yd=cgYearDays(ly))){offset-=yd;ly++;}
+    var leap=cgLeapMonth(ly),lm=1,isLeap=false;
+    while(true){
+      var md=cgMonthDays(ly,lm);
+      if(offset<md)break;
+      offset-=md;
+      if(lm===leap){
+        var ld=cgLeapDays(ly);
+        if(offset<ld){isLeap=true;break;}
+        offset-=ld;
+      }
+      lm++;
+    }
+    return {year:ly,month:lm,day:offset+1,leap:isLeap};
+  }
+  var CG_YEAR_W=[12,9,6,7,12,5,9,8,7,8,15,9,16,8,8,19,12,6,8,7,5,15,6,16,15,7,9,12,10,7,15,6,5,14,14,9,7,7,9,12,8,7,13,5,14,5,9,17,5,7,12,8,8,6,19,6,8,16,10,7];
+  var CG_MONTH_W=[6,7,18,9,5,16,9,15,18,8,9,5];
+  var CG_DAY_W=[5,10,8,15,16,15,8,16,8,16,9,17,8,17,10,8,9,18,5,15,10,9,8,9,15,18,7,8,16,6];
+  var CG_HOUR_W=[16,6,7,10,9,16,10,8,8,9,6,6];
+  var CG_MONTHNAMES=['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+  var CG_DAYNAMES=['初一','初二','初三','初四','初五','初六','初七','初八','初九','初十','十一','十二','十三','十四','十五','十六','十七','十八','十九','二十','廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'];
+  var CG_HOURNAMES=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'];
+  var CG_VERSES={21:'短命非业谓大空，平生灾难事重重；凶祸频临陷逆境，终世困苦事不成。',22:'身寒骨冷苦伶仃，此命推来行乞人；劳劳碌碌无度日，终年打拱过平生。',23:'此命推来骨肉轻，求谋做事事难成；妻儿兄弟实难靠，外出他乡做散人。',24:'此命推来福禄无，门庭困苦总难荣；六亲骨肉皆无靠，流浪他乡作老翁。',25:'此命推来祖业微，门庭营度似稀奇；六亲骨肉如冰炭，一世勤劳自把持。',26:'平生衣禄苦中求，独自营谋事不休；离祖出门宜早计，晚来衣禄自无休。',27:'一生作事少商量，难靠祖宗作主张；独马单枪空做去，早年晚岁总无长。',28:'一生行事似飘蓬，祖宗产业在梦中；若不过房改名姓，也当移徙二三通。',29:'初年运限未曾亨，纵有功名在后成；须过四旬才可立，移居改姓始为良。',30:'劳劳碌碌苦中求，东奔西走何日休；若使终身勤与俭，老来稍可免忧愁。',31:'忙忙碌碌苦中求，何日云开见日头；难得祖基家可立，中年衣食渐无忧。',32:'初年运蹇事难谋，渐有财源如水流；到得中年衣食旺，那时名利一齐收。',33:'早年作事事难成，百计徒劳枉费心；半世自如流水去，后来运到得黄金。',34:'此命福气果如何，僧道门中衣禄多；离祖出家方为妙，朝晚拜佛念弥陀。',35:'生平福量不周全，祖业根基觉少传；营事生涯宜守旧，时来衣食胜从前。',36:'不须劳碌过平生，独自成家福不轻；早有福星常照命，任君行去百般成。',37:'此命般般事不成，弟兄少力自孤行；虽然祖业须微有，来得明时去不明。',38:'一身骨肉最清高，早入黉门姓氏标；待到年将三十六，蓝衫脱去换红袍。',39:'此命终身运不通，劳劳作事尽皆空；苦心竭力成家计，到得那时在梦中。',40:'平生衣禄是绵长，件件心中自主张；前面风霜多受过，后来必定享安康。',41:'此命推来事不同，为人能干异凡庸；中年还有逍遥福，不比前时运未通。',42:'得宽怀处且宽怀，何用双眉皱不开；若使中年命运济，那时名利一齐来。',43:'为人心性最聪明，作事轩昂近贵人；衣禄一生天数定，不须劳碌是丰亨。',44:'万事由天莫苦求，须知福禄赖人修；当年财帛难如意，晚景欣然便不忧。',45:'名利推来竟若何，前番辛苦后奔波；命中难养男与女，骨肉扶持也不多。',46:'东西南北尽皆通，出姓移居更觉隆；衣禄无亏天数定，中年晚景一般同。',47:'此命推为旺末年，妻荣子贵自怡然；平生原有滔滔福，可有财源若水泉。',48:'初年运道未曾亨，若是蹉跎再不兴；兄弟六亲皆无靠，一身事业晚年成。',49:'此命推来福不轻，自成自立显门庭；从来富贵人钦敬，使婢差奴过一生。',50:'为利为名终日劳，中年福禄也多遭；老来是有财星照，不比前番目下高。',51:'一世荣华事事通，不须劳碌自亨通；弟兄叔侄皆如意，家业成时福禄宏。',52:'一世荣华事事能，不须劳苦自然宁；宗族欣然心皆好，家业丰亨自称心。',53:'此格推为气量真，兴家发达在其中；一生福禄安排定，却是人间一富翁。',54:'此命推来厚且清，诗书满腹看功成；丰衣足食自然稳，正是人间有福人。',55:'走马扬鞭争利名，少年作事费筹论；一朝福禄源源至，富贵荣华显六亲。',56:'此格推来礼义通，一身福禄用无穷；甜酸苦辣皆尝过，滚滚财源稳且丰。',57:'福禄丰盈万事全，一身荣耀乐天年；名扬威震人争羡，此世逍遥宛似仙。',58:'平生福禄自然来，名利兼全福寿偕；雁塔题名为贵客，紫袍金带走金阶。',59:'细推此格妙且清，必定才高礼义通；甲第之中应有分，扬鞭走马显威荣。',60:'一朝金榜快题名，显祖荣宗立大功；衣禄定然原裕足，田园财帛更丰盈。',61:'不作朝中金榜客，定为世上大财翁；聪明天赋经书熟，名显高科自是荣。',62:'此命生来福不穷，读书必定显亲宗；紫衣金带为卿相，富贵荣华皆可同。',63:'命主为官福禄长，得来富贵实丰常；名题雁塔传金榜，定中高科天下扬。',64:'此格威权不可当，紫袍金带坐高堂；荣华富贵谁能及，万古留名姓氏扬。',65:'细推此命福非轻，富贵荣华孰与争；定国安邦人极品，威声显赫震寰瀛。',66:'此格人间一福人，堆金积玉满堂春；从来富贵由天定，正笏垂绅谒圣君。',67:'此命生来福自宏，田园家业最高隆；平生衣禄盈丰足，一世荣华万事通。',68:'富贵由天莫苦求，万事家计不须谋；十年不比前番事，祖业根基千古留。',69:'君是人间福禄星，一生富贵众人钦；总然衣禄由天定，安享荣华过一生。',70:'此命推来福不轻，何须愁虑苦劳心；荣华富贵已天定，正笏垂绅拜紫宸。',71:'此命生成大不同，公侯卿相在其中；一生自有逍遥福，富贵荣华极品隆。'};
+  var CG_NOTES={21:'早年特别辛苦，靠山少、起步难。这一档写的是起步低，不是命定一辈子低 — 肯熬肯学，中年后会慢慢稳下来。',22:'年轻时容易觉得孤单无助，钱也紧。最忌自暴自弃：一技傍身、踏实过日子，就是翻身的本钱。',23:'在家乡难施展，离乡出外反而有路。六亲缘分淡一点，靠自己双手打天下，朋友就是亲人。',24:'祖业指望不上，年轻时多在外奔波。这是白手起家的底子，晚年靠自己的积蓄和手艺安稳。',25:'家里帮不上太多，凡事自己扛。勤劳肯干是你的本钱，守旧稳进比冒险更合你，日子会越过越有。',26:'早年要离乡别井去闯，辛苦是真的；好在越走越顺，晚年衣食不缺，是先苦后甜的一档。',27:'做事要靠自己拿主意，别人帮不上太多。年轻时早立方向、少折腾，老来有靠。',28:'一生走动多，安定感来得晚。这档适合动中求财，晚年定下来就好。',29:'前半生运气未开，四十岁后才真正起步。别跟同龄人比早晚，你的花期在后面，移居换环境反而有利。',30:'一生劳碌，靠勤力吃饭。不求大富，肯勤肯俭，老来不愁温饱，是踏实过日子的一档。',31:'前半生忙碌辛苦，中年后家业渐立、衣食渐丰。乌云总会散，你的转机多在中年。',32:'初年难，中年后财源渐开，名利一起来。典型的大器晚成，年轻时多积累，别怕慢。',33:'早年多劳少得，半世像水流走；好在后来运到 — 坚持到最后的人，才等得到这一程。',34:'与佛道、清静生活有缘，心善好静。这档不争名利反而自在，衣禄不缺，修心就是福。',35:'福分要靠守：守旧业、守本分，衣食会胜从前。这档忌贪大求快，稳稳当当就是好运。',36:'不必太劳碌，命中自有福星照，做事多能成。是难得的顺遂档，也要记得惜福、帮人。',37:'兄弟助力少，多靠自己单打独斗。祖业来去分明，钱要自己守好，这档贵在自立自强。',38:'骨格清高，有读书功名的缘分，中年后身份地位有提升。是靠学识和名声吃饭的一档。',39:'劳心劳力却总差临门一脚，容易觉得白忙。这档要学会借力、找对方向，努力才不白费。',40:'衣禄绵长，前半生受些风霜，后半生安康。做事有主见、能自己拿主意，是稳中带福的一档。',41:'能力出众、不甘平庸，中年后有逍遥福。前段路未通是时运未到，不是你不行 — 站主本人称出来也是这一档。',42:'心放宽，运就宽。中年命运转济时名利齐来，这档赢在心态：少皱眉，多行动。',43:'心性聪明、做事有气度，容易得贵人青睐。衣禄天定，不必过劳，是靠脑子和人缘吃饭的一档。',44:'福禄要靠自己修，早年财帛难如意，晚景却欣然无忧。越老越有福，年轻时别为钱太苦了自己。',45:'名利路上前苦后波，子息缘分薄一点。这档要把心思放在自己身上，靠自己最稳。',46:'东西南北都走得通，出外发展更隆昌。衣禄无亏，中晚年一般顺遂，是越走越宽的一档。',47:'旺在末年，妻贤子贵、财源如泉。平生自有滔滔福，这档的好日子在后半程，越老越旺。',48:'初年运道未开、蹉跎过，兄弟六亲靠不上，一身事业晚年成 — 大器晚成，说的就是这档。',49:'福不轻，自成自立、显耀门庭。一生受人钦敬，是有头有脸、晚景风光的一档。',50:'为名为利忙了大半生，中年福禄渐多，老来财星高照。越老越吃香，先苦后甘。',51:'一世荣华、事事亨通，兄弟亲族都如意，家业成时福禄宏。是难得的顺遂大档，记得多分享福气。',52:'荣华事事能，不劳苦自安宁。宗族和睦、家业丰亨，这档贵在和气 — 和气生财是真的。',53:'气量大、能兴家发达，一生福禄安排定。是人间富翁的格局，守得住比赚得到更重要。',54:'命厚且清，有诗书功名的缘分。丰衣足食、自然安稳，是人间有福人的一档。',55:'少年争名费筹谋，中年后福禄源源至，富贵荣华显六亲。这档赢在坚持到转运那一刻。',56:'礼义通达，福禄无穷。酸甜苦辣都尝过，财源滚滚又稳又丰 — 阅历就是你的财富。',57:'福禄丰盈、万事全，一身荣耀乐天年。名扬人羡，这档要守的是低调：福满更要谦。',58:'福禄自然来，名利兼全福寿偕。有功名贵气的一档，是读书做事都有成的好格局。',59:'才高礼通，科甲有分，扬鞭走马显威荣。这档靠真本事吃饭，越专业越吃香。',60:'金榜题名、显祖荣宗，衣禄裕足、田园丰盈。是功名与家业双收的大格局。',61:'不作官场客，也是世上大财翁。聪明熟经书、名显高科 — 走商走学问，都是人上人。',62:'福不穷，读书显亲宗，紫衣金带、富贵荣华。这档是天生的好命格，更要修德配位。',63:'为官福禄长，富贵丰常，名题雁塔传天下。是功名路上走得远的一档。',64:'威权不可当，紫袍金带坐高堂，荣华富贵谁能及。这档格局极高，位高更要心宽。',65:'福非轻，富贵荣华少人争，定国安邦人极品。是做大事、担大任的格局。',66:'人间一福人，堆金积玉满堂春。富贵由天定，这档福气满盈，惜福积德守得更久。',67:'福自宏，田园家业最高隆，一世荣华万事通。是衣禄丰足、家业兴旺的大福档。',68:'富贵由天莫苦求，家计不须太谋，祖业根基深厚。这档赢在守成 — 守得住就是赢。',69:'人间福禄星，一生富贵众人钦。衣禄由天定、安享荣华；福厚之人，更要厚待身边人。',70:'福不轻，荣华富贵已天定，何须愁虑苦劳心。这档格局罕有，安心做人就是福。',71:'生成大不同，公侯卿相在其中，一生自有逍遥福 — 称骨里最重的一档，世所罕有。'};
+  var CG_CN=['','一','二','三','四','五','六','七','八','九'];
+  function cgFmtW(q){
+    var l=Math.floor(q/10),r=q%10;
+    if(l===0)return CG_CN[r]+'钱';
+    return CG_CN[l]+'两'+(r?CG_CN[r]+'钱':'');
+  }
+  (function(){
+    var sel=document.getElementById('cg-hour');
+    for(var h=0;h<24;h++){var o=document.createElement('option');o.value=h;var hb=Math.floor(((h+1)%24)/2);o.textContent=h+' 点（'+CG_HOURNAMES[hb]+'）';if(h===12)o.selected=true;sel.appendChild(o);}
+    var u=document.createElement('option');u.value=-1;u.textContent='不知道时辰';sel.appendChild(u);
+  })();
+  function cgCalc(){
+    var out=document.getElementById('cg-out');
+    var dv=document.getElementById('cg-date').value;
+    if(!dv){out.innerHTML='<p class="note">先选出生日期。</p>';return;}
+    var p=dv.split('-');var y=+p[0],m=+p[1],d=+p[2];
+    var hour=+document.getElementById('cg-hour').value;
+    var dy=y,dm=m,dd=d;
+    if(hour===23){var t=new Date(y,m-1,d+1);dy=t.getFullYear();dm=t.getMonth()+1;dd=t.getDate();}
+    var L=cgLunar(dy,dm,dd);
+    var gzIdx=((L.year-4)%60+60)%60;
+    var gz=STEMS[gzIdx%10]+BRANCHES[gzIdx%12];
+    var yw=CG_YEAR_W[gzIdx],mw=CG_MONTH_W[L.month-1],dw=CG_DAY_W[L.day-1];
+    var lunarLine='农历'+L.year+'年（'+gz+'年）'+(L.leap?'闰':'')+CG_MONTHNAMES[L.month-1]+CG_DAYNAMES[L.day-1];
+    var head='<div class="sharecard"><div style="text-align:center"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">袁天罡称骨 · 你的骨重</div>';
+    var rows='<div style="margin:12px 0;color:#2A2018">'
+      +'<div>年 · '+gz+'年：'+cgFmtW(yw)+'</div>'
+      +'<div>月 · '+(L.leap?'闰':'')+CG_MONTHNAMES[L.month-1]+'：'+cgFmtW(mw)+'</div>'
+      +'<div>日 · '+CG_DAYNAMES[L.day-1]+'：'+cgFmtW(dw)+'</div>';
+    if(hour<0){
+      var lo=99,hi=0,list=[];
+      for(var b=0;b<12;b++){var tt=yw+mw+dw+CG_HOUR_W[b];if(tt<lo)lo=tt;if(tt>hi)hi=tt;list.push(CG_HOURNAMES[b]+' '+cgFmtW(tt));}
+      out.innerHTML=head
+        +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+cgFmtW(lo)+' ～ '+cgFmtW(hi)+'</div>'
+        +'<div style="color:#2A2018">'+lunarLine+' · 时辰未定</div></div>'
+        +rows+'<div style="margin-top:6px">年月日三项共 '+cgFmtW(yw+mw+dw)+'，时辰不同，总重不同：</div>'
+        +'<div style="margin-top:4px;font-size:13px">'+list.join(' · ')+'</div></div>'
+        +'<div style="margin-top:10px;font-size:12px;color:#2A2018">称骨算命 · thyong-glitch.github.io</div></div>'
+        +'<p class="note">时辰差一项，歌就差一首 — 想想大概的出生时段（天亮前？吃午饭时？），选个最接近的再称一次。想细看你的八字盘，点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+      return;
+    }
+    var branch=Math.floor(((hour+1)%24)/2);
+    var hw=CG_HOUR_W[branch];
+    var total=yw+mw+dw+hw;
+    var delta=0,dispute=[];
+    if(gz==='癸亥'){delta-=1;dispute.push('癸亥年另说六钱');}
+    if(gz==='己丑'){delta+=1;dispute.push('己丑年另说八钱');}
+    if(L.day===20){delta-=5;dispute.push('二十日另说一两');}
+    var h=head
+      +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+cgFmtW(total)+'</div>'
+      +'<div style="color:#2A2018">'+lunarLine+' · '+CG_HOURNAMES[branch]+'</div></div>'
+      +rows
+      +'<div>时 · '+CG_HOURNAMES[branch]+'：'+cgFmtW(hw)+'</div></div>'
+      +'<div style="margin-top:12px;font-size:12px;letter-spacing:2px;color:#2A2018">称骨歌（'+cgFmtW(total)+'）</div>'
+      +'<div style="color:#2A2018;margin-top:4px">'+CG_VERSES[total].replace('；','<br>')+'</div>'
+      +'<div style="margin-top:12px;font-size:12px;letter-spacing:2px;color:#2A2018">白话一句</div>'
+      +'<div style="color:#2A2018;margin-top:4px">'+CG_NOTES[total]+'</div>'
+      +'<div style="margin-top:10px;font-size:12px;color:#2A2018">称骨算命 · thyong-glitch.github.io</div></div>';
+    if(dispute.length){
+      h+='<p class="note">小注：你碰上了骨重表的异说项（'+dispute.join('、')+'）。按另一说算，总重是 '+cgFmtW(total+delta)+'，对的是另一首歌 — 各本略有出入，知道就好，不必纠结。</p>';
+    }
+    h+='<p class="note">称骨是民间流传的简法，歌诀版本众多、字句略有出入，仅供参考娱乐，不作任何保证。称的是骨，不是命 — 想细看你的八字盘，点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+    out.innerHTML=h;
+  }
+  </script>
+  </div>
+
   <div class="tpanel" id="tool-ziwei">
   <h2>免费自助排盘 · 紫微斗数</h2>
   <p class="intro">紫微斗数是古人用星宿排出的一张「人生地图」：用你的<b>农历</b>生日和时辰，排出十二个宫位 — 命宫看性格、财帛宫看财运、夫妻宫看感情，每个宫管人生一方面。填好当场立盘；看不懂没关系，点 Message 私信我帮你解。不记得农历生日？我帮你换算。</p>
