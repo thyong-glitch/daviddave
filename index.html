@@ -135,11 +135,13 @@ main{position:relative;z-index:1}
 .bz3d-tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .16s ease-out;will-change:transform}
 .bz3d-tilt.bz3d-return{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .bz3d-flip{position:relative;width:100%;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.22,1,.36,1)}
-.bz3d-flip.bz3d-flipped{transform:rotateY(180deg)}
+.bz3d-flip.bz3d-flipped{transform:rotateY(180deg);-webkit-transform:rotateY(180deg)}
 .bz3d-face{position:relative;width:100%;background:var(--c);border:1px solid #D8CDB8;border-radius:20px;box-shadow:0 28px 70px rgba(35,31,27,.16),0 8px 24px rgba(154,123,79,.12);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .bz3d-face::before{content:"";position:absolute;inset:8px;border-radius:14px;border:1px solid rgba(154,123,79,.18);pointer-events:none;z-index:2}
-.bz3d-front{padding:24px 26px;display:flex;flex-direction:column;gap:16px}
-.bz3d-back{position:absolute;inset:0;padding:24px 26px;transform:rotateY(180deg);display:flex;flex-direction:column;gap:14px}
+.bz3d-front{padding:24px 26px;display:flex;flex-direction:column;gap:16px;visibility:visible;transition:visibility 0s linear .39s}
+.bz3d-back{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;padding:24px 26px;transform:rotateY(180deg);-webkit-transform:rotateY(180deg);display:flex;flex-direction:column;gap:14px;visibility:hidden;transition:visibility 0s linear .39s}
+.bz3d-flip.bz3d-flipped .bz3d-front{visibility:hidden}
+.bz3d-flip.bz3d-flipped .bz3d-back{visibility:visible}
 .bz3d-sheen{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,35%),rgba(255,250,236,.55),rgba(154,123,79,.06) 42%,transparent 72%);mix-blend-mode:soft-light}
 .bz3d-stage:hover .bz3d-sheen{opacity:1}
 .bz3d-topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -186,7 +188,7 @@ main{position:relative;z-index:1}
 .bz3d-secondary:hover{border-color:var(--g);color:var(--ink)}
 .bz3d-backline{position:relative;z-index:5;font-size:14px;line-height:1.75;color:#4A4238;margin:6px 0 0}
 @media (max-width:520px){.bz3d-front,.bz3d-back{padding:20px 18px}.bz3d-orb{height:164px}.bz3d-title{font-size:20px}.bz3d-item{padding:10px 12px}.bz3d-item p{font-size:13px}.bz3d-secondary{padding:0 15px}}
-@media (prefers-reduced-motion:reduce){.bg-spin-a,.bg-spin-b,.bg-spin-c,.bz3d-ringp,.bz3d-ringe{animation:none!important}.bz3d-flip,.bz3d-stage,.bz3d-tilt{transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){.bg-spin-a,.bg-spin-b,.bg-spin-c,.bz3d-ringp,.bz3d-ringe{animation:none!important}.bz3d-flip,.bz3d-stage,.bz3d-tilt{transition-duration:.01ms!important}.bz3d-front,.bz3d-back{transition-delay:0s}}
 </style></head>
 <body>
 <svg width="0" height="0" aria-hidden="true">
@@ -200,6 +202,7 @@ main{position:relative;z-index:1}
 <symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 19.2C8.6 19.2 5.6 17.3 4 14.2c2.1-.3 4 .2 5.5 1.4C9 12.5 10 9.2 12 6.6c2 2.6 3 5.9 2.5 9 1.5-1.2 3.4-1.7 5.5-1.4-1.6 3.1-4.6 5-8 5z"/></symbol>
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
 <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3C6.9 16.4 3.6 13.1 3.6 9.7 3.6 7.1 5.6 5.1 8.1 5.1c1.6 0 3 .8 3.9 2.2.9-1.4 2.3-2.2 3.9-2.2 2.5 0 4.5 2 4.5 4.6 0 3.4-3.3 6.7-8.4 10.6z"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.7-2.9 7.9-7 9.9-4.1-2-7-5.2-7-9.9V5.6z"/><path d="M9.3 11.6l2 2 3.6-3.8"/></symbol>
 </svg>
 <div class="bg-grain" aria-hidden="true"></div>
@@ -361,6 +364,7 @@ main{position:relative;z-index:1}
   <div class="toolgrid">
     <button class="tcard" data-ttab="taisui"><svg class="ic"><use href="#i-shield"/></svg>2027 太岁</button>
     <button class="tcard" data-ttab="bazi"><svg class="ic"><use href="#i-bazi"/></svg>八字</button>
+    <button class="tcard" data-ttab="hehun"><svg class="ic"><use href="#i-heart"/></svg>八字合婚</button>
     <button class="tcard" data-ttab="ziwei"><svg class="ic"><use href="#i-star"/></svg>紫微</button>
     <button class="tcard" data-ttab="yijing"><svg class="ic"><use href="#i-gua"/></svg>易经</button>
     <button class="tcard" data-ttab="num"><svg class="ic"><use href="#i-num"/></svg>数字</button>
@@ -464,6 +468,34 @@ main{position:relative;z-index:1}
     <div id="bz-result"></div>
   </div>
 
+  </div>
+  <div class="tpanel" id="tool-hehun">
+  <h2>免费自助试算 · 八字合婚</h2>
+  <p class="intro">把两个人的八字放在一起，看先天契合：日主合不合、夫妻宫冲不冲、五行补不补。填好两个人的公历生日和时辰，当场出结果。合婚看的是底子，日子是两个人过出来的 — 想细看，点 Message 私信我。</p>
+  <div class="calc">
+    <p style="margin:0"><b>第一个人</b></p>
+    <label>姓名（可不填）</label>
+    <input type="text" id="hh-name-a" placeholder="例如：阿明">
+    <label>出生日期（公历）</label>
+    <input type="date" id="hh-date-a" min="1930-01-01" max="2030-12-31">
+    <div class="hint">公历（阳历）日期，点选年月日即可</div>
+    <label>出生时间</label>
+    <select id="hh-hour-a"></select>
+    <label>性别</label>
+    <select id="hh-sex-a"><option value="1">男</option><option value="0">女</option></select>
+    <p style="margin:20px 0 0"><b>第二个人</b></p>
+    <label>姓名（可不填）</label>
+    <input type="text" id="hh-name-b" placeholder="例如：阿玲">
+    <label>出生日期（公历）</label>
+    <input type="date" id="hh-date-b" min="1930-01-01" max="2030-12-31">
+    <div class="hint">公历（阳历）日期，点选年月日即可</div>
+    <label>出生时间</label>
+    <select id="hh-hour-b"></select>
+    <label>性别</label>
+    <select id="hh-sex-b"><option value="0">女</option><option value="1">男</option></select>
+    <button id="hh-go" type="button">看看合不合</button>
+    <div id="hh-out"></div>
+  </div>
   </div>
   <div class="tpanel" id="tool-ziwei">
   <h2>免费自助排盘 · 紫微斗数</h2>
@@ -891,6 +923,145 @@ if(minE.length){html+='<p>命中没见到 <b>'+minE.join('、')+'</b>——'+min
 html+='<p class="note">本工具按通用节气公式试算，节气交界日前后一天可能有出入；内容只供参考和娱乐，不作任何保证。想认真看你的盘，点「Message 我」私信我，慢慢聊。</p>';
 box.innerHTML=html;
 });
+})();
+</script>
+<script>
+/* 八字合婚：复用上方八字引擎（STEMS / yearPillar / monthPillar / dayPillar / hourPillar / NAYIN / gzIdx），只加两人关系推算 */
+var HH_ELI={'木':0,'火':1,'土':2,'金':3,'水':4};
+var HH_ZOD=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+function hhEsc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function hhElRel(ea,eb){var d=((HH_ELI[eb]-HH_ELI[ea])%5+5)%5;return d===0?'同气':(d===1?'A生B':(d===2?'A克B':(d===3?'B克A':'B生A')));}
+function hhXingPair(a,b){
+  function inG(g,x){return g.indexOf(x)>=0;}
+  if(inG([2,5,8],a)&&inG([2,5,8],b))return true;
+  if(inG([1,7,10],a)&&inG([1,7,10],b))return true;
+  return (a===0&&b===3)||(a===3&&b===0);
+}
+function hhBranchRel(a,b){
+  if(a===b)return (a===4||a===6||a===9||a===11)?'自刑':'同支';
+  var sum=a+b,diff=((a-b)%12+12)%12;
+  if(diff===6)return '相冲';
+  if(sum%12===1)return '六合';
+  if(a%4===b%4)return '三合';
+  if(hhXingPair(a,b))return '相刑';
+  if(sum%12===7)return '相害';
+  return '无特殊关系';
+}
+function hhChart(dateStr,hourVal){
+  if(!dateStr)return null;
+  var p=dateStr.split('-');var y=+p[0],m=+p[1],d=+p[2];
+  if(!(y>0)||!(m>=1&&m<=12)||!(d>=1&&d<=31))return null;
+  var chk=new Date(y,m-1,d);
+  if(chk.getFullYear()!==y||chk.getMonth()!==m-1||chk.getDate()!==d)return null;
+  var Y=yearPillar(y,m,d),M=monthPillar(y,m,d,Y.stem);
+  var dy=y,dmn=m,dd=d,hasHour=(hourVal>=0);
+  if(hasHour&&hourVal===23){var t=new Date(y,m-1,d+1);dy=t.getFullYear();dmn=t.getMonth()+1;dd=t.getDate();}
+  var D=dayPillar(dy,dmn,dd);
+  var H=hasHour?hourPillar(D.stem,hourVal):null;
+  var ps=H?[Y,M,D,H]:[Y,M,D];
+  var counts={'木':0,'火':0,'土':0,'金':0,'水':0};
+  for(var i=0;i<ps.length;i++){counts[STEM_EL[ps[i].stem]]++;counts[BR_EL[ps[i].branch]]++;}
+  return {Y:Y,M:M,D:D,H:H,ps:ps,counts:counts,hasHour:hasHour,dmEl:STEM_EL[D.stem]};
+}
+(function(){
+  var names=['子时','丑时','寅时','卯时','辰时','巳时','午时','未时','申时','酉时','戌时','亥时'];
+  ['hh-hour-a','hh-hour-b'].forEach(function(id){
+    var sel=document.getElementById(id);if(!sel)return;
+    var o0=document.createElement('option');o0.value=-1;o0.textContent='时辰未知（只看年月日）';o0.selected=true;sel.appendChild(o0);
+    for(var h=0;h<24;h++){var o=document.createElement('option');o.value=h;var hb=Math.floor(((h+1)%24)/2);o.textContent=h+' 点（'+names[hb]+'）';sel.appendChild(o);}
+  });
+  var go=document.getElementById('hh-go');if(!go)return;
+  go.addEventListener('click',function(){
+    var out=document.getElementById('hh-out');
+    var nameA=document.getElementById('hh-name-a').value.replace(/^\s+|\s+$/g,'');
+    var nameB=document.getElementById('hh-name-b').value.replace(/^\s+|\s+$/g,'');
+    var sexA=+document.getElementById('hh-sex-a').value,sexB=+document.getElementById('hh-sex-b').value;
+    var dA=document.getElementById('hh-date-a').value,dB=document.getElementById('hh-date-b').value;
+    var hA=+document.getElementById('hh-hour-a').value,hB=+document.getElementById('hh-hour-b').value;
+    if(!dA||!dB){out.innerHTML='<p class="note">两个人的出生日期都要选好，我才能排盘合看。</p>';return;}
+    var A=hhChart(dA,hA),B=hhChart(dB,hB);
+    if(!A||!B){out.innerHTML='<p class="note">日期好像有点不对，检查一下再试。</p>';return;}
+    var dispA=hhEsc(nameA)||(sexA===1?'他':'她'),dispB=hhEsc(nameB)||(sexB===1?'他':'她');
+    var titleA=hhEsc(nameA)||'第一个人',titleB=hhEsc(nameB)||'第二个人';
+    var labels=['年柱','月柱','日柱','时柱'];
+    function mini(c,title,sex){
+      var h='<div style="flex:1;min-width:230px"><p style="margin:0"><b>'+title+'</b>（'+(sex===1?'男':'女')+'）· 日主 <b>'+STEMS[c.D.stem]+c.dmEl+'</b></p><div class="pillars">';
+      for(var i=0;i<c.ps.length;i++){h+='<div class="pillar"><small>'+labels[i]+'</small><b>'+STEMS[c.ps[i].stem]+BRANCHES[c.ps[i].branch]+'</b></div>';}
+      h+='</div>';
+      if(!c.hasHour)h+='<p class="note" style="margin:0">时辰未知，只排年月日三柱 — 日主和夫妻宫照样看。</p>';
+      return h+'</div>';
+    }
+    var html='<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px">'+mini(A,titleA,sexA)+mini(B,titleB,sexB)+'</div>';
+    var pts=[],score=0;
+    /* 1 日主五行关系 */
+    var r1=hhElRel(A.dmEl,B.dmEl),dmA=STEMS[A.D.stem]+A.dmEl,dmB=STEMS[B.D.stem]+B.dmEl,l1;
+    if(r1==='同气'){l1=dispA+'是'+dmA+'，'+dispB+'也是'+dmB+' — 同气。脾气底子像，对方想什么一看就懂；顶起牛来，也是谁也不服谁。';score+=1;}
+    else if(r1==='A生B'){l1=dispA+'的'+dmA+'生'+dispB+'的'+dmB+' — '+dispA+'天生愿意托着对方走，付出多一点；'+dispB+'是被照顾、被让着的那个。';score+=2;}
+    else if(r1==='B生A'){l1=dispB+'的'+dmB+'生'+dispA+'的'+dmA+' — '+dispB+'天生愿意托着对方走，付出多一点；'+dispA+'是被照顾、被让着的那个。';score+=2;}
+    else if(r1==='A克B'){l1=dispA+'的'+dmA+'克'+dispB+'的'+dmB+' — '+dispA+'性子比较能拿主意，'+dispB+'多半愿意让。不是怕，是让；'+dispA+'收一收强势，就更顺了。';}
+    else{l1=dispB+'的'+dmB+'克'+dispA+'的'+dmA+' — '+dispB+'性子比较能拿主意，'+dispA+'多半愿意让。不是怕，是让；'+dispB+'收一收强势，就更顺了。';}
+    pts.push(['日主相看',l1]);
+    /* 2 日支（夫妻宫） */
+    var dayScore={'六合':3,'三合':2,'同支':1,'自刑':-1,'相刑':-1,'相害':-1,'相冲':-2,'无特殊关系':0};
+    var r2=hhBranchRel(A.D.branch,B.D.branch),brA=BRANCHES[A.D.branch],brB=BRANCHES[B.D.branch],l2;
+    if(r2==='六合')l2='夫妻宫六合（'+brA+'合'+brB+'）：天生有黏性，越处越离不开，是合婚里最讨喜的一种。';
+    else if(r2==='三合')l2='夫妻宫三合（'+brA+'、'+brB+'同局）：性情合拍，很多事不用说出口，对方就懂。';
+    else if(r2==='同支')l2='夫妻宫同支（同是'+brA+'）：节奏一样、喜好相近，像照镜子 — 舒服，也要防着一起钻牛角尖。';
+    else if(r2==='自刑')l2='夫妻宫同是'+brA+'又逢自刑：最怕自己跟自己较劲，再把气撒到对方身上；想通了，就没事。';
+    else if(r2==='相冲')l2='夫妻宫相冲（'+brA+'冲'+brB+'）：不是不好，是动象大 — 两个人都很有主见，秘诀是对事不对人，吵完记得和好，日子反而越过越有声响。';
+    else if(r2==='相刑')l2='夫妻宫相刑（'+brA+'刑'+brB+'）：都是认死理的性子，顶牛时谁也不让谁。刑也主磨合 — 磨久了，棱角就磨成了默契；记住一条：吵架不过夜。';
+    else if(r2==='相害')l2='夫妻宫相害（'+brA+'害'+brB+'）：容易有些小误会、小别扭，多半是话没说清。话说开了，就没什么大事。';
+    else l2='夫妻宫不冲不合：没有先天的加分，也没有先天的别扭，平平实实。';
+    score+=dayScore[r2];
+    pts.push(['夫妻宫（日支）',l2]);
+    /* 3 年支（生肖） */
+    var yrScore={'六合':2,'三合':1,'同支':1,'自刑':-1,'相刑':-1,'相害':-1,'相冲':-1,'无特殊关系':0};
+    var r3=hhBranchRel(A.Y.branch,B.Y.branch),yA=BRANCHES[A.Y.branch],yB=BRANCHES[B.Y.branch],l3;
+    if(r3==='六合')l3='生肖六合（'+yA+'合'+yB+'）：长辈缘、眼缘都好，两个人在一起，旁人看着都顺眼。';
+    else if(r3==='三合')l3='生肖三合：处事路数合拍，一起做事容易成。';
+    else if(r3==='同支')l3='同生肖（同属'+HH_ZOD[A.Y.branch]+'）：喜好习惯都像，一起过日子有共鸣。';
+    else if(r3==='自刑')l3='生肖同支又自刑：偶尔一起钻牛角尖，笑笑就过去了。';
+    else if(r3==='相冲')l3='生肖相冲（'+yA+'冲'+yB+'）：年轻时容易各执一词，是越吵越亲的那种组合 — 冲的是脾气，冲不散的是缘分。';
+    else if(r3==='相刑')l3='生肖相刑：小摩擦难免，多半为琐事；大事上反而齐心。';
+    else if(r3==='相害')l3='生肖相害：偶有小误会，话说清楚就好。';
+    else l3='生肖不冲不合（'+yA+'与'+yB+'）：平平稳稳，没有先天的坎。';
+    score+=yrScore[r3];
+    pts.push(['生肖（年支）',l3]);
+    /* 4 五行互补 */
+    var els=['木','火','土','金','水'];
+    function lack(c1,c2){var o=[];for(var i=0;i<5;i++){if(c1.counts[els[i]]===0&&c2.counts[els[i]]>0)o.push(els[i]);}return o;}
+    var lackA=lack(A,B),lackB=lack(B,A),l4;
+    if(lackA.length&&lackB.length){l4='你缺的我有，我缺的你有：'+dispA+'缺的'+lackA.join('、')+'，'+dispB+'都有；'+dispB+'缺的'+lackB.join('、')+'，'+dispA+'也有 — 这叫互补，在一起正好补全。';score+=2;}
+    else if(lackA.length){l4=dispB+'能补'+dispA+'：'+dispA+'命中缺'+lackA.join('、')+'，'+dispB+'正好带着 — 跟'+dispB+'在一起，等于把缺的那一面补上了。';score+=1;}
+    else if(lackB.length){l4=dispA+'能补'+dispB+'：'+dispB+'命中缺'+lackB.join('、')+'，'+dispA+'正好带着 — 跟'+dispA+'在一起，等于把缺的那一面补上了。';score+=1;}
+    else{
+      var bothLack=[];for(var i=0;i<5;i++){if(A.counts[els[i]]===0&&B.counts[els[i]]===0)bothLack.push(els[i]);}
+      if(bothLack.length)l4='两个人命中都缺'+bothLack.join('、')+'：这一面谁也补不了谁，要靠后天一起补 — 日子过对了，一样补得回来。';
+      else l4='两个人的五行都齐全，谁也不缺谁的：不靠互补，靠的是合拍和相处。';
+    }
+    pts.push(['五行互补',l4]);
+    /* 5 纳音（年柱） */
+    var nyA=NAYIN[Math.floor(gzIdx(A.Y.stem,A.Y.branch)/2)],nyB=NAYIN[Math.floor(gzIdx(B.Y.stem,B.Y.branch)/2)];
+    var nyElA=nyA.charAt(nyA.length-1),nyElB=nyB.charAt(nyB.length-1);
+    var r5=hhElRel(nyElA,nyElB),l5;
+    if(r5==='同气'){l5='两个人的年柱纳音同是「'+nyA+'」：同气连枝，根是一样的 — 老辈人说，这是有缘分的底子。';score+=1;}
+    else if(r5==='A生B'){l5='年柱纳音：'+dispA+'的「'+nyA+'」（'+nyElA+'）生'+dispB+'的「'+nyB+'」（'+nyElB+'）— 纳音相生，老辈人最看重：一个愿意托，一个接得住。';score+=1;}
+    else if(r5==='B生A'){l5='年柱纳音：'+dispB+'的「'+nyB+'」（'+nyElB+'）生'+dispA+'的「'+nyA+'」（'+nyElA+'）— 纳音相生，老辈人最看重：一个愿意托，一个接得住。';score+=1;}
+    else if(r5==='A克B'){l5='年柱纳音带克：'+dispA+'的「'+nyA+'」（'+nyElA+'）克'+dispB+'的「'+nyB+'」（'+nyElB+'）。纳音带克不主凶，多半是性子一强一弱，强的多让一步就顺了。';}
+    else{l5='年柱纳音带克：'+dispB+'的「'+nyB+'」（'+nyElB+'）克'+dispA+'的「'+nyA+'」（'+nyElA+'）。纳音带克不主凶，多半是性子一强一弱，强的多让一步就顺了。';}
+    pts.push(['纳音（年柱）',l5]);
+    /* 结论 */
+    var band=score>=5?'高':(score>=2?'中上':'平稳');
+    var bandLine=band==='高'?'先天合的地方多，是那种越过越合拍的底子。':(band==='中上'?'合的地方多过冲的地方，小磨擦有，伤不了根本。':'先天没有大合，也没有大冲，是实实在在过日子的组合。');
+    var h2='<div style="margin:16px 0;padding:14px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018">';
+    h2+='<p style="margin:0 0 8px"><b>合婚看点</b></p>';
+    for(var i=0;i<pts.length;i++){h2+='<p style="margin:7px 0"><b>'+pts[i][0]+'</b> — '+pts[i][1]+'</p>';}
+    h2+='<div style="text-align:center;margin:14px 0 4px"><div style="font-size:12px;letter-spacing:2px">八字合婚 · 契合度</div><div style="font-size:26px;font-weight:700;margin:4px 0">'+band+'</div><div>'+bandLine+'</div></div>';
+    h2+='<p style="margin:10px 0 0">说到底，合婚只看先天契合，日子是两个人一天一天过出来的 — 盘里的小冲小刑，到了会过日子的人手里，都是磨合。</p>';
+    h2+='<p class="note" style="margin:8px 0 0">本工具按通用节气公式试算，仅供参考娱乐，不作任何保证。想把两个人的盘细看一遍 — 性格、财运、哪几年要留神 — 点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+    h2+='</div>';
+    out.innerHTML=html+h2;
+  });
 })();
 </script>
 <script>
