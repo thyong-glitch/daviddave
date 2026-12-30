@@ -81,15 +81,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,243,235,.
 .tag{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:600}
 .tag.up{color:#3E7C35;background:rgba(96,150,80,.15)}
 .tag.dn{color:var(--r);background:rgba(181,61,43,.1)}
-#btc-spark{width:100%;height:44px;margin-top:6px}
+#btc-spark{width:100%;height:44px;margin-top:6px;display:none}
 .svc{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 20px;margin:10px 0}
 .svc b{font-size:19px;font-weight:600;font-family:var(--s)}
 .svc span{color:var(--muted);font-size:14px;display:block}
 .svc .mark{font-family:var(--s);font-size:24px;color:var(--g);flex:none}
 .sharecard{margin:12px auto;padding:16px 14px;max-width:340px;border:1px solid var(--line);border-radius:14px;background:var(--c);color:var(--ink)}
 .ic{width:26px;height:26px;flex:none;color:var(--g);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
-.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:10px;margin:16px 0}
-.tcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 13px;background:var(--c);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:15px;font-family:inherit;text-decoration:none;transition:.25s}
+.toolgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+.tcard{flex:1 1 104px;max-width:176px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 13px;background:var(--c);border:1px solid var(--line);border-radius:14px;color:var(--ink);font-size:15px;font-family:inherit;text-decoration:none;transition:.25s}
 .tcard:hover{border-color:var(--g);box-shadow:0 4px 16px rgba(154,123,79,.18)}
 .tcard.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 4px 16px rgba(154,123,79,.18)}
 .tpanel{display:none}
@@ -187,6 +187,523 @@ main{position:relative;z-index:1}
 .bz3d-secondary{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid #D8CDB8;background:var(--c);color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit;transition:all .22s ease}
 .bz3d-secondary:hover{border-color:var(--g);color:var(--ink)}
 .bz3d-backline{position:relative;z-index:5;font-size:14px;line-height:1.75;color:#4A4238;margin:6px 0 0}
+
+/* —— 全站工具 3D 科普视窗（tp3d：复用 bz3d 翻面骨架与 WebKit visibility 修复） —— */
+.tp3d-visual{position:relative;z-index:5;height:186px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(154,123,79,.1),rgba(247,243,235,.55) 68%,rgba(247,243,235,.85));border:1px solid rgba(154,123,79,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:760px}
+.tp3d-cap{position:absolute;left:12px;bottom:10px;font-size:11px;color:var(--muted);letter-spacing:.04em;pointer-events:none;z-index:6}
+@media (max-width:520px){.tp3d-visual{height:164px}}
+@media (prefers-reduced-motion:reduce){.tp3d-visual *{animation:none!important}}
+/* —— Gemini 小样主视觉（类名加 g3- 前缀，避免与站内样式冲突） —— */
+.g3-scene {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+  }
+
+  .g3-seal {
+    position: relative;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    border: 1.5px solid var(--r);
+    background: linear-gradient(145deg, #FFFDFA 0%, #F5EBE3 100%);
+    color: var(--r);
+    font-family: var(--s);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.12;
+    box-shadow: 0 4px 12px rgba(181, 61, 43, 0.14), inset 0 0 0 2px rgba(181, 61, 43, 0.12);
+  }
+
+  .g3-seal.solid {
+    background: linear-gradient(155deg, #C24633 0%, #A93625 100%);
+    color: #FFFDFA;
+    border-color: #8F2B1C;
+    box-shadow: 0 6px 16px rgba(181, 61, 43, 0.26), inset 0 0 0 2px rgba(255, 253, 250, 0.22);
+  }
+
+  .g3-seal.two-char {
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+
+  .g3-seal.taisui-seal {
+    width: 50px;
+    height: 50px;
+    font-size: 14px;
+  }
+
+  .g3-seal.taisui-seal small {
+    font-size: 10px;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    opacity: 0.92;
+    margin-top: 1px;
+    font-weight: 600;
+  }
+
+  /* 1. 紫微斗数: layered star-palace rings orbiting 紫微 seal */
+  .g3-scene-ziwei .g3-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.25px solid var(--g);
+    transform-style: preserve-3d;
+  }
+  .g3-scene-ziwei .g3-orbit-1 {
+    width: 92px;
+    height: 92px;
+    border-style: dashed;
+    border-color: rgba(154, 123, 79, 0.62);
+    animation: g3orbitRingA 18s linear infinite;
+  }
+  .g3-scene-ziwei .g3-orbit-2 {
+    width: 74px;
+    height: 74px;
+    border-color: rgba(181, 61, 43, 0.45);
+    animation: g3orbitRingB 14s linear infinite;
+  }
+  .g3-scene-ziwei .g3-star-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--r);
+    box-shadow: 0 0 8px rgba(181, 61, 43, 0.45);
+    top: -3px;
+    left: 50%;
+    margin-left: -3px;
+  }
+  .g3-scene-ziwei .g3-orbit-2 .g3-star-dot {
+    background: var(--g);
+    box-shadow: 0 0 8px rgba(154, 123, 79, 0.45);
+  }
+  .g3-scene-ziwei .g3-orbit-1 .g3-star-dot.b {
+    top: auto;
+    bottom: -3px;
+    background: var(--g);
+  }
+
+  /* 2. 八字合婚: two interlocking bronze/cinnabar rings orbiting 合婚 seal */
+  .g3-scene-hehun .g3-lock-ring {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2.5px solid var(--g);
+    box-shadow: 0 0 12px rgba(154, 123, 79, 0.16);
+  }
+  .g3-scene-hehun .g3-lock-ring.left {
+    border-color: var(--g);
+    animation: g3linkRingLeft 8s ease-in-out infinite;
+  }
+  .g3-scene-hehun .g3-lock-ring.right {
+    border-color: var(--r);
+    box-shadow: 0 0 12px rgba(181, 61, 43, 0.16);
+    animation: g3linkRingRight 8s ease-in-out infinite;
+  }
+  .g3-scene-hehun .g3-seal {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 13px;
+  }
+
+  /* 3. 易经占卜: layered 6-line hexagram / Bagua fine-line disc */
+  .g3-scene-yijing .g3-bagua-disc {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 1.25px solid rgba(154, 123, 79, 0.45);
+    background: radial-gradient(circle, rgba(255, 253, 250, 0.96) 52%, rgba(242, 236, 224, 0.72) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 18px rgba(35, 31, 27, 0.08);
+    animation: g3floatBob 5.8s ease-in-out infinite;
+  }
+  .g3-scene-yijing .g3-bagua-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: g3slowSpin 38s linear infinite;
+  }
+  .g3-scene-yijing .g3-hex-lines {
+    position: relative;
+    z-index: 2;
+    width: 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5px;
+  }
+  .g3-scene-yijing .g3-hex-row {
+    height: 3px;
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .g3-scene-yijing .g3-hex-row span {
+    flex: 1;
+    background: var(--ink);
+    border-radius: 1px;
+  }
+  .g3-scene-yijing .g3-hex-row.cinnabar span {
+    background: var(--r);
+  }
+  .g3-scene-yijing .g3-hex-row.solid {
+    gap: 0;
+  }
+
+  /* 4. 2027 太岁: 丁未 2027 cinnabar seal inside rotating stem-branch ring */
+  .g3-scene-taisui .g3-stem-ring {
+    position: absolute;
+    inset: 0;
+    animation: g3slowSpin 34s linear infinite;
+  }
+
+  /* 5. 生肖运程: 12-branch minimalist circular dial (typography only) */
+  .g3-scene-zodiac .g3-dial-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    animation: g3slowSpinReverse 42s linear infinite;
+  }
+  .g3-scene-zodiac .g3-dial-center {
+    position: relative;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--g);
+    background: var(--c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--s);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--r);
+    box-shadow: 0 2px 8px rgba(154, 123, 79, 0.14);
+  }
+
+  /* 6. 数字能量: 3x3 Luoshu subtle glowing geometric grid tilting in 3D */
+  .g3-scene-num {
+    perspective: 420px;
+  }
+  .g3-scene-num .g3-luoshu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 24px);
+    grid-template-rows: repeat(3, 24px);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 9px;
+    border: 1px solid rgba(154, 123, 79, 0.40);
+    background: rgba(255, 253, 250, 0.88);
+    box-shadow: 0 12px 22px -6px rgba(154, 123, 79, 0.22);
+    animation: g3luoshuFloat 7s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+  .g3-scene-num .g3-luoshu-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    border: 1px solid rgba(154, 123, 79, 0.24);
+    font-family: var(--s);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgba(247, 243, 235, 0.72);
+  }
+  .g3-scene-num .g3-luoshu-cell.center {
+    background: var(--r);
+    color: #FFFDFA;
+    border-color: var(--r);
+    box-shadow: 0 0 10px rgba(181, 61, 43, 0.30);
+  }
+
+  /* 7. 号码测算: stacked minimalist g3-digit-tile ribbon drifting in depth */
+  .g3-scene-phone {
+    perspective: 420px;
+  }
+  .g3-scene-phone .g3-digit-tile {
+    position: absolute;
+    width: 36px;
+    height: 46px;
+    border-radius: 7px;
+    border: 1px solid rgba(154, 123, 79, 0.45);
+    background: linear-gradient(160deg, #FFFDFA 0%, #F4ECE0 100%);
+    box-shadow: 0 8px 18px -6px rgba(35, 31, 27, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--s);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .g3-scene-phone .g3-digit-tile small {
+    font-family: inherit;
+    font-size: 8px;
+    color: var(--g);
+    letter-spacing: 0.08em;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+  .g3-scene-phone .g3-digit-tile.t1 { animation: g3tileDrift1 6.4s ease-in-out infinite; }
+  .g3-scene-phone .g3-digit-tile.t2 {
+    border-color: var(--r);
+    color: var(--r);
+    z-index: 3;
+    animation: g3tileDrift2 6.4s ease-in-out infinite;
+  }
+  .g3-scene-phone .g3-digit-tile.t3 { animation: g3tileDrift3 6.4s ease-in-out infinite; }
+
+  /* 8. 塔罗牌: elegant bronze-framed tarot card back with subtle 3D flip glow */
+  .g3-scene-tarot {
+    perspective: 460px;
+  }
+  .g3-scene-tarot .g3-tarot-card {
+    width: 56px;
+    height: 86px;
+    border-radius: 8px;
+    border: 1.5px solid var(--g);
+    background: linear-gradient(160deg, #FFFDFA 0%, #F4ECE0 100%);
+    box-shadow: 0 12px 22px -8px rgba(35, 31, 27, 0.20), 0 0 16px rgba(154, 123, 79, 0.16);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: g3tarotSwing 6.8s ease-in-out infinite;
+  }
+  .g3-scene-tarot .g3-tarot-card::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(154, 123, 79, 0.50);
+    border-radius: 4px;
+  }
+
+  /* 9. 观音灵签: minimalist geometric bamboo tube + 3 slips gently bobbing in 3D */
+  .g3-scene-guanyin .g3-tube-wrap {
+    position: relative;
+    width: 68px;
+    height: 92px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .g3-scene-guanyin .g3-slip {
+    position: absolute;
+    bottom: 42px;
+    width: 9px;
+    height: 44px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #FBF7F0 0%, #EADFCB 100%);
+    border: 1px solid rgba(154, 123, 79, 0.55);
+    transform-origin: bottom center;
+    box-shadow: 0 3px 8px rgba(35, 31, 27, 0.08);
+  }
+  .g3-scene-guanyin .g3-slip::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 2px;
+    right: 2px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--r);
+  }
+  .g3-scene-guanyin .g3-slip.s1 { left: 19px; animation: g3slipBob1 4.2s ease-in-out infinite; }
+  .g3-scene-guanyin .g3-slip.s2 { left: 29.5px; animation: g3slipBob2 4.6s ease-in-out infinite; }
+  .g3-scene-guanyin .g3-slip.s3 { left: 40px; animation: g3slipBob3 4.4s ease-in-out infinite; }
+  .g3-scene-guanyin .g3-tube-body {
+    position: relative;
+    z-index: 3;
+    width: 44px;
+    height: 50px;
+    border-radius: 5px 5px 10px 10px;
+    border: 1.5px solid var(--g);
+    background: linear-gradient(90deg, #EFE5D3 0%, #FFFDFA 48%, #E6D8C0 100%);
+    box-shadow: 0 8px 16px -6px rgba(35, 31, 27, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .g3-scene-guanyin .g3-tube-body::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: -3px;
+    right: -3px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--g);
+    background: #F4ECE0;
+  }
+  .g3-scene-guanyin .g3-tube-label {
+    width: 18px;
+    height: 28px;
+    border: 1px solid var(--r);
+    background: rgba(181, 61, 43, 0.08);
+    color: var(--r);
+    font-family: var(--s);
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+  }
+
+  /* 10. 人生牌: layered playing-card fan in gentle depth perspective */
+  .g3-scene-lifecard {
+    perspective: 460px;
+  }
+  .g3-scene-lifecard .g3-pcard {
+    position: absolute;
+    width: 44px;
+    height: 64px;
+    border-radius: 6px;
+    border: 1.25px solid rgba(154, 123, 79, 0.55);
+    background: var(--c);
+    box-shadow: 0 8px 16px -6px rgba(35, 31, 27, 0.16);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px;
+    font-family: var(--s);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    transform-origin: bottom center;
+  }
+  .g3-scene-lifecard .g3-pcard.c1 { animation: g3fanLeft 5.6s ease-in-out infinite; }
+  .g3-scene-lifecard .g3-pcard.c2 {
+    z-index: 3;
+    border-color: var(--r);
+    color: var(--r);
+    animation: g3fanCenter 5.6s ease-in-out infinite;
+  }
+  .g3-scene-lifecard .g3-pcard.c3 { animation: g3fanRight 5.6s ease-in-out infinite; }
+  .g3-scene-lifecard .g3-pcard .g3-pip {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  /* 11. 手相自测: delicate minimalist palm-line SVG */
+  .g3-scene-palm .g3-palm-frame {
+    width: 88px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: g3subtleBreath 5.2s ease-in-out infinite;
+  }
+  .g3-scene-palm svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  
+  /* ====================
+@keyframes g3fanCenter {
+    0%, 100% { transform: rotate(0deg) translateY(-2px) translateZ(16px); }
+    50% { transform: rotate(0deg) translateY(-7px) translateZ(24px); }
+  }
+@keyframes g3fanLeft {
+    0%, 100% { transform: rotate(-16deg) translateX(-14px) translateY(4px); }
+    50% { transform: rotate(-20deg) translateX(-18px) translateY(1px); }
+  }
+@keyframes g3fanRight {
+    0%, 100% { transform: rotate(16deg) translateX(14px) translateY(4px); }
+    50% { transform: rotate(20deg) translateX(18px) translateY(1px); }
+  }
+@keyframes g3floatBob {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+@keyframes g3linkRingLeft {
+    0%, 100% { transform: translateX(-14px) rotateY(22deg) rotateX(16deg); }
+    50% { transform: translateX(-10px) rotateY(-12deg) rotateX(22deg); }
+  }
+@keyframes g3linkRingRight {
+    0%, 100% { transform: translateX(14px) rotateY(-22deg) rotateX(-16deg); }
+    50% { transform: translateX(10px) rotateY(12deg) rotateX(-22deg); }
+  }
+@keyframes g3luoshuFloat {
+    0%, 100% { transform: rotateX(24deg) rotateY(-18deg) translateY(0); }
+    50% { transform: rotateX(18deg) rotateY(14deg) translateY(-4px); }
+  }
+@keyframes g3orbitRingA {
+    from { transform: rotateX(64deg) rotateY(18deg) rotateZ(0deg); }
+    to { transform: rotateX(64deg) rotateY(18deg) rotateZ(360deg); }
+  }
+@keyframes g3orbitRingB {
+    from { transform: rotateX(64deg) rotateY(-24deg) rotateZ(360deg); }
+    to { transform: rotateX(64deg) rotateY(-24deg) rotateZ(0deg); }
+  }
+@keyframes g3slipBob1 {
+    0%, 100% { transform: translateY(0) rotate(-9deg); }
+    50% { transform: translateY(-9px) rotate(-11deg); }
+  }
+@keyframes g3slipBob2 {
+    0%, 100% { transform: translateY(-4px) rotate(1deg); }
+    50% { transform: translateY(-14px) rotate(-1deg); }
+  }
+@keyframes g3slipBob3 {
+    0%, 100% { transform: translateY(2px) rotate(10deg); }
+    50% { transform: translateY(-7px) rotate(12deg); }
+  }
+@keyframes g3slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+@keyframes g3slowSpinReverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+@keyframes g3subtleBreath {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.03); }
+  }
+@keyframes g3tarotSwing {
+    0%, 100% { transform: rotateY(-16deg) rotateX(6deg) translateY(0); }
+    50% { transform: rotateY(16deg) rotateX(-4deg) translateY(-5px); }
+  }
+@keyframes g3tileDrift1 {
+    0%, 100% { transform: translate3d(-22px, 12px, -18px) rotateY(-12deg); }
+    50% { transform: translate3d(-16px, 4px, 8px) rotateY(-6deg); }
+  }
+@keyframes g3tileDrift2 {
+    0%, 100% { transform: translate3d(0px, -2px, 16px) rotateY(-6deg); }
+    50% { transform: translate3d(0px, -9px, 28px) rotateY(6deg); }
+  }
+@keyframes g3tileDrift3 {
+    0%, 100% { transform: translate3d(22px, -16px, -6px) rotateY(12deg); }
+    50% { transform: translate3d(16px, -8px, 14px) rotateY(4deg); }
+  }
+/* —— 市场卡价格片段不折行 —— */
+.mwn{white-space:nowrap}
+/* —— 服务卡可点开科普视窗 —— */
+#svc-bazi{cursor:pointer}
 @media (max-width:520px){.bz3d-front,.bz3d-back{padding:20px 18px}.bz3d-orb{height:164px}.bz3d-title{font-size:20px}.bz3d-item{padding:10px 12px}.bz3d-item p{font-size:13px}.bz3d-secondary{padding:0 15px}}
 @media (prefers-reduced-motion:reduce){.bg-spin-a,.bg-spin-b,.bg-spin-c,.bz3d-ringp,.bz3d-ringe{animation:none!important}.bz3d-flip,.bz3d-stage,.bz3d-tilt{transition-duration:.01ms!important}.bz3d-front,.bz3d-back{transition-delay:0s}}
 </style></head>
@@ -303,21 +820,21 @@ main{position:relative;z-index:1}
   fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d&sparkline=true').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   if(!btcOk)return;var c7=d[0].price_change_percentage_7d_in_currency||0;var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
   document.getElementById('btc-7d').innerHTML='<span class="btc7d-l">7日走势</span><b>'+t+'</b><span>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）</span>';
-  var ps=(d[0].sparkline_in_7d||{}).price||[];if(ps.length>1){var mn=Math.min.apply(null,ps),rg=(Math.max.apply(null,ps)-mn)||1,pts='';for(var i=0;i<ps.length;i++)pts+=(i/(ps.length-1)*260).toFixed(1)+','+(41-((ps[i]-mn)/rg)*38).toFixed(1)+' ';var svg=document.getElementById('btc-spark');if(svg)svg.innerHTML='<polyline points="'+pts+'" fill="none" stroke="#9A7B4F" stroke-width="1.5"/>';}
-  }).catch(function(){});
+  var ps=(d[0].sparkline_in_7d||{}).price||[];if(ps.length>1){var mn=Math.min.apply(null,ps),rg=(Math.max.apply(null,ps)-mn)||1,pts='';for(var i=0;i<ps.length;i++)pts+=(i/(ps.length-1)*260).toFixed(1)+','+(41-((ps[i]-mn)/rg)*38).toFixed(1)+' ';var svg=document.getElementById('btc-spark');if(svg){svg.innerHTML='<polyline points="'+pts+'" fill="none" stroke="#9A7B4F" stroke-width="1.5"/>';svg.style.display='block';}}
+  }).catch(function(){var e=document.getElementById('btc-7d');if(e&&!e.innerHTML)e.innerHTML='<span class="btc7d-l">7日走势</span><span>暂时取不到，稍后再看</span>';});
   var audUsd=null,metalQ=null;
   function renderMetals(){
   if(!metalQ)return;
   function one(label,q){
   var s='<b>'+label+'</b> $'+fmt2(q.close)+'/oz';
-  if(audUsd)s+=' · A$'+fmt(Math.round(q.close/audUsd))+'/oz';
+  if(audUsd)s+=' · <span class="mwn">A$'+fmt(Math.round(q.close/audUsd))+'/oz</span>';
   return s+chgHtml(q.change);
   }
   document.getElementById('metal-line').innerHTML=one('黄金',metalQ.gold)+'<br>'+one('白银',metalQ.silver);
   }
   fetch('https://open.er-api.com/v6/latest/AUD').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
   var r2=d.rates;audUsd=r2.USD;
-  document.getElementById('fx-line').innerHTML='<b>1 澳币 =</b> ¥'+r2.CNY.toFixed(2)+' 人民币 · RM '+r2.MYR.toFixed(2)+' 马币 · S$'+r2.SGD.toFixed(2)+' · HK$'+r2.HKD.toFixed(2)+' · NT$'+r2.TWD.toFixed(1);
+  document.getElementById('fx-line').innerHTML='<b>1 澳币 =</b> <span class="mwn">¥'+r2.CNY.toFixed(2)+' 人民币</span> · <span class="mwn">RM '+r2.MYR.toFixed(2)+' 马币</span> · <span class="mwn">S$'+r2.SGD.toFixed(2)+'</span> · <span class="mwn">HK$'+r2.HKD.toFixed(2)+'</span> · <span class="mwn">NT$'+r2.TWD.toFixed(1)+'</span>';
   upd('fx-upd');renderMetals();
   }).catch(function(){document.getElementById('fx-line').textContent='汇率暂时取不到，稍后再看。';});
   Promise.all([tvQuote('TVC:GOLD'),tvQuote('TVC:SILVER')]).then(function(qs){
@@ -351,7 +868,7 @@ main{position:relative;z-index:1}
   <section id="tools" class="sect">
   <h2>命理与测算工具</h2>
   <p class="intro">厨师是我的手艺，命理是我钻研多年的兴趣。不讲玄的，也不作保证——只帮你把方向看清楚一点。命是参考，路还是自己走。</p>
-  <div class="svc"><div><b>八字命盘</b><span>把出生时间换成「八个字」，看性格、事业和每年的方向</span></div><div class="mark">字</div></div>
+  <div class="svc" id="svc-bazi" role="button" tabindex="0" title="先看看八字科普"><div><b>八字命盘</b><span>把出生时间换成「八个字」，看性格、事业和每年的方向</span></div><div class="mark">字</div></div>
   <div class="svc"><div><b>紫微斗数</b><span>用农历生日排出一张十二宫「人生地图」，看一生格局</span></div><div class="mark">微</div></div>
   <div class="svc"><div><b>手相</b><span>看手掌纹路：感情线、智慧线、生命线，拍照就能看</span></div><div class="mark">掌</div></div>
   <div class="svc"><div><b>面相</b><span>看五官和脸型，读性格、运势和状态，素颜照就能看</span></div><div class="mark">面</div></div>
@@ -367,12 +884,16 @@ main{position:relative;z-index:1}
     <button class="tcard" data-ttab="bazi"><svg class="ic"><use href="#i-bazi"/></svg>八字</button>
     <button class="tcard" data-ttab="hehun"><svg class="ic"><use href="#i-heart"/></svg>八字合婚</button>
     <button class="tcard" data-ttab="chenggu"><svg class="ic"><use href="#i-scale"/></svg>称骨</button>
+    <button class="tcard" data-ttab="cezi"><svg class="ic"><use href="#i-gua"/></svg>测字</button>
+    <button class="tcard" data-ttab="jiemeng"><svg class="ic"><use href="#i-star"/></svg>周公解梦</button>
     <button class="tcard" data-ttab="ziwei"><svg class="ic"><use href="#i-star"/></svg>紫微</button>
     <button class="tcard" data-ttab="yijing"><svg class="ic"><use href="#i-gua"/></svg>易经</button>
     <button class="tcard" data-ttab="num"><svg class="ic"><use href="#i-num"/></svg>数字</button>
     <button class="tcard" data-ttab="phone"><svg class="ic"><use href="#i-phone"/></svg>号码</button>
+    <button class="tcard" data-ttab="xingming"><svg class="ic"><use href="#i-num"/></svg>姓名测试</button>
     <button class="tcard" data-ttab="tarot"><svg class="ic"><use href="#i-tarot"/></svg>塔罗</button>
     <button class="tcard" data-ttab="guanyin"><svg class="ic"><use href="#i-lotus"/></svg>观音灵签</button>
+    <button class="tcard" data-ttab="yuelao"><svg class="ic"><use href="#i-heart"/></svg>月老灵签</button>
     <button class="tcard" data-ttab="lifecard"><svg class="ic"><use href="#i-sun"/></svg>人生牌</button>
     <button class="tcard" data-ttab="zodiac"><svg class="ic"><use href="#i-ring"/></svg>生肖运程</button>
     <a class="tcard" href="tools.html"><svg class="ic"><use href="#i-palm"/></svg>手相自测<span class="ext-badge">独立页 ↗</span></a>
@@ -450,7 +971,7 @@ main{position:relative;z-index:1}
   +'<div style="margin-top:12px;font-size:12px;letter-spacing:2px;color:#2A2018">2027 流年运势</div>'
   +'<div style="color:#2A2018;margin-top:4px">'+TS_GIST[z]+'</div>'
   +'<div style="margin-top:10px;font-size:12px;color:#2A2018">2027 犯太岁自查 · thyong-glitch.github.io</div></div></div>';
-  h+='<p class="note">犯太岁是传统民俗说法，各家说法略有出入，仅供参考娱乐。想细看你 2027 的流年，点下面 Message 私信我。</p>';
+  h+='<p class="note">犯太岁是传统民俗说法，各家说法略有出入，仅供参考娱乐。想细看你 2027 的流年，点下面「私信」找我。</p>';
   out.innerHTML=h;
   }
   </script>
@@ -473,7 +994,7 @@ main{position:relative;z-index:1}
   </div>
   <div class="tpanel" id="tool-hehun">
   <h2>免费自助试算 · 八字合婚</h2>
-  <p class="intro">把两个人的八字放在一起，看先天契合：日主合不合、夫妻宫冲不冲、五行补不补。填好两个人的公历生日和时辰，当场出结果。合婚看的是底子，日子是两个人过出来的 — 想细看，点 Message 私信我。</p>
+  <p class="intro">把两个人的八字放在一起，看先天契合：日主合不合、夫妻宫冲不冲、五行补不补。填好两个人的公历生日和时辰，当场出结果。合婚看的是底子，日子是两个人过出来的 — 想细看，点「私信」找我。</p>
   <div class="calc">
     <p style="margin:0"><b>第一个人</b></p>
     <label>姓名（可不填）</label>
@@ -583,7 +1104,7 @@ main{position:relative;z-index:1}
         +rows+'<div style="margin-top:6px">年月日三项共 '+cgFmtW(yw+mw+dw)+'，时辰不同，总重不同：</div>'
         +'<div style="margin-top:4px;font-size:13px">'+list.join(' · ')+'</div></div>'
         +'<div style="margin-top:10px;font-size:12px;color:#2A2018">称骨算命 · thyong-glitch.github.io</div></div>'
-        +'<p class="note">时辰差一项，歌就差一首 — 想想大概的出生时段（天亮前？吃午饭时？），选个最接近的再称一次。想细看你的八字盘，点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+        +'<p class="note">时辰差一项，歌就差一首 — 想想大概的出生时段（天亮前？吃午饭时？），选个最接近的再称一次。想细看你的八字盘，点「私信」找我，慢慢聊，随喜红包就好。</p>';
       return;
     }
     var branch=Math.floor(((hour+1)%24)/2);
@@ -606,15 +1127,564 @@ main{position:relative;z-index:1}
     if(dispute.length){
       h+='<p class="note">小注：你碰上了骨重表的异说项（'+dispute.join('、')+'）。按另一说算，总重是 '+cgFmtW(total+delta)+'，对的是另一首歌 — 各本略有出入，知道就好，不必纠结。</p>';
     }
-    h+='<p class="note">称骨是民间流传的简法，歌诀版本众多、字句略有出入，仅供参考娱乐，不作任何保证。称的是骨，不是命 — 想细看你的八字盘，点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+    h+='<p class="note">称骨是民间流传的简法，歌诀版本众多、字句略有出入，仅供参考娱乐，不作任何保证。称的是骨，不是命 — 想细看你的八字盘，点「私信」找我，慢慢聊，随喜红包就好。</p>';
     out.innerHTML=h;
   }
   </script>
   </div>
 
+<div class="tpanel" id="tool-cezi">
+  <h2>免费自助试算 · 测字</h2>
+  <p class="intro">心里想着一件放不下的事，随手写一个字 — 测字就是拆这个字：看它的结构、部首和藏着的部件，替你把事情说个方向。写一个字，选你在问什么，拆给你看。</p>
+  <div class="calc">
+    <label>想测的字（只写一个）</label>
+    <input type="text" id="cz-char" maxlength="1" placeholder="例如：福">
+    <label>所测之事（可选）</label>
+    <select id="cz-topic">
+      <option value="综合">综合 · 就问个大概</option>
+      <option value="姻缘">姻缘感情</option>
+      <option value="事业">事业工作</option>
+      <option value="财运">财运生意</option>
+      <option value="健康">健康平安</option>
+      <option value="学业">学业考试</option>
+      <option value="出行">出行远行</option>
+    </select>
+    <button class="btn" onclick="czCheck()">拆字看看</button>
+    <div class="result" id="cz-out"></div>
+  </div>
+  <script>
+  // 常用字康熙笔画/结构/五行/部首表 — 数据来源：康熙字典笔画表（shunshi-kangxi-core 数据集，离线核对生成）
+// 格式：字+康熙笔画+结构码+五行码+部首，用 | 分隔。结构码：0独体 1上下 2左右 3上中下 4左中右 5全包围 6半包围 7品字 8穿插 9其他。五行码：0木 1火 2土 3金 4水，空=未定。
+// 收录 1241 个常用字。
+var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一|上0313一|下0314一|不0414一|丑1701一|且0503一|世0503一|丘0500丿|业1310一|东0800一|丝1213一|两0811一|个1012人|中0481丨|丹0401丿|为0901丶|主0513丶|丽1911一|乃0291丿|么1414丿|义1390丶|之0411丶|乌1091丿|乐1501丿|乖0880丿|九0200丿|也0302乙|习1194乙|乡160x乙|书1003乛|买1214乙|了0211乛|争0813刀|事0803亅|二0211二|于0302二|云1214二|亓0410二|五0410二|亚0812二|些0713二|亢0410亠|产1113亠|亮0911亠|亲1610亠|人0203人|亿1522亻|什0423亻|仁0423亻|仇0423亻|仉0421亻|今0410人|从1121人|他0521亻|代0521亻|令0511人|以0502人|仪1520亻|们1024亻|仲0621亻|件0620亻|任0623亻|伊0622亻|伏0624亻|伐0624亻|会1314人|伞1213人|伟1122亻|传1321亻|伤1323亻|伯0724亻|似0722亻|但0721亻|位0722亻|低0721亻|住0721亻|佑0722亻|体2321亻|何0720亻|佘0713人|余0712人|作0723亻|佟0721亻|你072x亻|佳0820亻|佴0821亻|使0823亻|侯0924亻|便0924亻|俊0921亻|俟0923亻|信0923亻|俭1520亻|倒1021亻|候1024亻|借1023亻|倩1023亻|假1120亻|做1123亻|偶1120亻|傅1224亻|像1423亻|儿0823儿|兄0514儿|先0613儿|光0611儿|克0710十|兔0893刀|全0611入|八0204八|公0410八|六0411八|兰2310丷|共0610八|关1910丷|兴1534八|其0810八|具0810八|内0481冂|冈0894冂|再0613冂|写1514冖|军0910冖|农1381冖|冬0511夂|冯1224冫|冰0624冫|决0824冫|况0924冫|冶0724冫|冷0724冫|净1224冫|准1024冫|凉1024冫|凝1624冫|几1200几|凡0394几|凤1494几|凶0694凵|出0513凵|刀0293刀|分0414|切0423刀|列0623刂|刘1523刂|刚1023刂|利0723刂|别0723刂|到0823刂|制0823刂|刻0823刂|前0913刂|剑1523刂|剧1523刂|剪1113刀|力0281力|办1684力|功0520力|加0520力|动1121力|勇0912力|勤1320力|包0594勹|化0424亻|北0524匕|匙1193匕|医1892匚|十0203十|千0313十|午0411十|半0514十|华1414十|单1211十|卖1514十|南0911十|博1224十|卜1704卜|卢1611卜|卧0820卜|卫1512卩|危0694厄|却0920卩|卿1140卩|厂1502厂|厅2592厂|历1692厂|厕1292厂|厚0992厂|原1092厂|厦1392厂|厨1592厂|去0510厶|又0202又|及0400又|友0492又|双1823又|反0494又|发1204又|叔0823又|取0823又|受0813又|变2314又|口0300口|古0510口|只0511口|叫0520口|可0590口|台0511口|史0503口|右0592口|叶1522口|号1314口|司0593口|吃0621口|各0610口|合0614口|吉0610口|吊0611口|同0691口|名0614口|后0694口|向0694口|吕0711口|吗1324口|君0790口|吧0724口|听2221口|吴0710口|呀0722口|告0710口|员1012口|呢0820口|周0893口|味0824口|呼0824口|命0814口|和0824口|咏0822口|咖082x口|咸2094口|哀0932口|哈0924口|响2224口|哥1010口|哪1021口|哭1010口|哲1011口|唐1091口|唱1123口|商1113口|啊1122口|啡1124口|啤112x口|善1213口|喜1214口|嘉1410口|嘴1520口|四0553囗|回0654囗|因0652囗|团1451囗|园1352囗|围1252囗|国1150囗|图1451囗|圆1352囗|土0312土|在0692土|地0622土|场1222土|坏1922土|坐0782土|块1322土|垂0832土|垚0912土|城1022土|塑1312土|墨1512土|壤2022土|士0313士|声1713士|壳1210士|处1193夂|夏1011夂|外0520夕|多0611夕|夜0812夕|够1124夕|大0381大|天0411大|太0491大|夫0484大|失0523大|头1601大|夹0780大|奕0910大|套1011大|女0301女|奶0521女|她0621女|好0624女|如0623女|妇1124女|妈1324女|妍0724女|妹0824女|妻0813女|始0823女|姐0821女|姑0820女|姚0922女|姜1910女|姣0920女|姨0922女|姬0920女|娅1122女|娜1021女|娟1020女|娣1021女|娥1024女|娴1522女|婆1114女|婉1122女|婕1120女|婴1712女|婵1523女|婷1221女|婿1223女|媛1221女|媳1323女|子0304子|孔0424子|字0614子|孙1024子|孝0794子|孟0814子|季0814子|学1634子|孩0924子|宁1411宀|它0511宀|宇0612宀|安0612宀|宋0713宀|完0712宀|宗0813宀|官0810宀|宙0813宀|定0811宀|宜0810宀|实1413宀|客0910宀|室0913宀|宫1013宀|宰1013宀|害1014宀|家1010宀|容1012宀|宽1510宀|宾1414宀|宿1113宀|寇1110宀|富1214宀|寒1214宀|对1421寸|导1611寸|寿1493寸|将1121寸|尉1122寸|小0303小|少0413小|尔1411小|尝1410小|就1221尢|尹0482尸|尺0401尸|居0890尸|屋0992尸|屠1291尸|山0302山|屿1722山|岁1312山|岚1212山|岛1092山|岳1712山|峡1022山|崔1112山|川0303川|工0300工|左0591工|巧0520工|巨0500工|巫0781工|己0302己|已0300己|巾0300巾|市0513巾|布0594巾|帅0923巾|师1023巾|希0714巾|帐1121巾|帘1911巾|帝0911巾|带1131巾|席1093巾|常1113巾|帽1224巾|干0300干|平0584干|年0601干|并081x干|庆1592广|床0792广|应1792广|底0892广|店0892广|康1192广|廖1492广|延0792廴|建0990廴|开1210廾|弟0711弓|张1121弓|弱1023弓|强1120弓|归1820彐|当1311彐|彭1224彡|影1522彡|往0822彳|很0924彳|律0921彳|徐1023彳|徒1021彳|得1123彳|微1324彳|德1521彳|心0401心|必0581心|忍0711心|志0711心|忘0711心|忙0721忄|忠0811心|快0821忄|念0811心|怎0911心|怒0911心|怕0921忄|思0911心|怡0921忄|急0911心|总1711心|恨1021忄|恭1010小|恶1211心|恼1321忄|悦1121忄|您1111心|悲1211忄|情1221忄|惜1221忄|想1311心|愁1311心|意1311心|愚1311心|感1311心|愿1491心|慕1514小|慢1521忄|慧1511心|懿2221心|戎0693戈|戏1723戈|成0793戈|我0703戈|或0893戈|战1623戈|戚1193戈|戴1893戈|户0414户|房0894户|所0823户|扁0994户|手0403手|才0403扌|打0621扌|托0721扌|找0821扌|把0824扌|护2124扌|担1721扌|拉0921扌|拓0921扌|拱1020扌|拿1011手|指1023扌|掌1213手|接1221扌|推1223扌|提1321扌|摩1594手|摸1524扌|收0624攵|改0720攵|放0824攵|政0821攵|敌1521攵|敏1124攵|整151x攵|文0414文|斗0401斗|料1021斗|新1323斤|方0414方|旁1014方|旅1021方|无1214一|日0401日|早0611日|时1021日|昃0811日|昆0811日|昊0811日|明0821日|易0811日|星0911日|春0911日|昨0921日|昭0921日|是0911日|晋1011日|晓1621日|晚1121日|晨1111日|晴1221日|晶1211日|智1211日|暑1311日|暗1321日|曲0600曰|更0710曰|曹1013曰|曾1213曰|最1210曰|月0400月|有0692月|朋0824月|服0724月|朗1121月|望1114月|朝1223月|木0400木|未0500木|本0500木|朱0600木|朴1620木|机1620木|杆0720木|李0710木|杏0710木|村0720木|杜0720木|条1110木|来0800木|杨1320木|杰1210木|松1820木|板0820木|枕0820木|林0820木|果0880木|枝0820木|枣1210木|枫1320木|柏0920木|柔0910木|柜1820木|柠1820木|柰0910木|柱0920木|柳0920木|柿0820木|栋1220木|树1620木|栗1010木|校1020木|样1520木|核1020木|根1020木|桂1020木|桃1020木|桌1010木|桔1020木|桥1620木|梁1110木|梅1120木|梓1120木|梦1410木|梨1110木|梯1120木|梳1120木|棉1220木|棋1220木|森1210木|椅1220木|椰1320木|楂1320木|楚1310木|楼1520木|榴1420木|樱2120木|橙1620木|檬1820木|次0623欠|欢2224欠|欣0820欠|欧1522欠|歌1420欠|正0513止|此0623止|步0714止|武0894止|段0921殳|殷1022殳|母0404母|每0714母|毓1321母|比0404比|毛0414毛|民0504氏|气1030气|水0444水|永0504水|汐0724氵|汛0724氵|汝0724氵|江0724氵|汤1324氵|汪0824氵|汽0824氵|沈0824氵|沙0824氵|没0824氵|河0924氵|油0924氵|治0924氵|泉0914水|泊0924氵|法0924氵|波0924氵|泼1624氵|泽1724氵|洁1624氵|洋1024氵|洪1024氵|活1024氵|流1024氵|浅1224氵|浊1724氵|测1324氵|浩1124氵|浪1124氵|海1124氵|涂1324氵|涛1824氵|液1224氵|涵1224氵|淡1224氵|深1224氵|淳1224氵|淼1214水|清1224氵|渊1224氵|温1424氵|港1324氵|渴1324氵|湖1324氵|湾2624氵|源1424氵|溪1424氵|满1524氵|滢1924氵|漆1524氵|漕1524氵|漠1524氵|潘1624氵|潜1624氵|潮1624氵|澜2124氵|澹1724氵|濮1824氵|瀑1924氵|火0411火|灯1621火|灰0691火|点1711灬|烛1721火|烟1321火|烦1321火|热1511灬|焦1211灬|焱1211火|然1211灬|照1311灬|熊1411灬|熙1311灬|燕1631灬|爬0892爪|爱1312爫|父0414父|爷1312父|爸0814父|爽1183爻|片0404片|牙0400牙|牛0400牛|牟0614牛|物0824牜|犇121x牛|狐0924犭|狗0920犭|狸1121犭|狼1121犭|猪1621犭|猫1624犭|猴1320犭|玄0514玄|率1113玄|玉0592玉|王0412王|玛1522王|玩0922王|环1822王|现1224见|玲1022王|玻1022王|珀1022王|珊1022王|珍1022王|珠1122王|理1222王|琥1322王|琦1322王|琬1322王|琰1322王|琳1322王|琴1312王|琼2022王|瑗1422王|瑙1422王|瑚1422王|瑞1422王|瑶1522王|瑾1622王|璃1622王|璐1722王|璧1812玉|瓜0500瓜|瓷1112瓦|甜1121甘|生0503生|用0592用|甫0794用|田0502田|由0502田|申0502田|电1382田|男0712田|画1212田|界0912田|痒1192疒|痛1291疒|瘦1593疒|白0503白|百0613白|的0823白|皇0913白|皓1223白|皮0504皮|盈0914皿|盐2412皿|盖1610皿|直0811目|相0920目|眉0994目|看0910目|真1013目|眼1120目|着1593目|睛1320目|睡1323目|督1311目|睿1433目|知0821矢|短1221矢|矮1322矢|石0592石|码1522石|研0922石|砚1222石|确1522石|磊1512石|礼1821礻|社0823礻|祖1023礻|神1023礻|祥1123礻|祸1424礻|禄1321礻|福1424礻|离1911忄|秀0710禾|秋0920禾|科0920禾|秒0920禾|秤1020禾|秦1010禾|称1420禾|程1220禾|究0712穴|空0812穴|穿0912穴|窄1012穴|窗1212穴|窝1412穴|立0511立|站1021立|章1111立|端1421立|竹0620竹|笑1010竹|笔1210毛|笪1110竹|第1110竹|等1210竹|筒1210竹|答1210竹|筠1310竹|签1910竹|算1410竹|管1410竹|箭1510竹|箱1510竹|米0600米|粉1020|粽1420米|精1420米|糕1620米|糖1620米|素1013糸|紧1410糸|紫1113糸|累1111糸|红0924纟|约0922纟|级1020纟|纨0921纟|纪0920纟|纯1023纟|纸1023纟|线1523纟|经1320纟|结1220纟|给1220纟|绸1423纟|绿1421纟|缑1524纟|缸0920缶|罗2011罒|罪1410罒|羊0612羊|羌0890八|美0914八|群1320羊|羽0622羽|翔1222羽|翠1413羽|翡1414羽|老0691耂|者1091耂|而0613而|耳0604耳|聪1724耳|肉0601肉|肌0820月|肖0910月|肚0922月|肝0920月|肠1523月|肤1724月|肩1090月|育1012月|肺1024月|肾1413月|胃1112月|背1114月|胖1124月|胡1122月|胱1220月|胸1223月|能1221月|脏2323月|脑1521月|脖1324月|脚1520月|脸1921月|腰1521月|腾2021月|腿1623月|膀1624月|膝1723月|臂1914月|臣0603臣|自0601自|臭1014自|致0921至|舅1310臼|舌0613舌|舍0813舌|舒1223舌|舞1414夕|船1123舟|良0711艮|色0613色|艳2422色|艺2110艹|芒0910艹|芝1010艹|芥1010艹|芬1010|花1010艹|芳1010艹|芸1010艹|苍1610艹|苏2210艹|苑1110艹|英1110艹|苹2210艹|范1510艹|茗1210艹|茜1210艹|茶1230艹|草1210艹|荒1210艹|荔1210艹|荣1410艹|荷1310艹|莉1310艹|莎1310艹|莓1310艹|莫1310艹|莲1710艹|莺2110艹|菁1410艹|菊1410艹|菜1410艹|菠1410艹|菲1410艹|萄1410艹|萍1410艹|萝2510艹|萧1810艹|葛1510艹|葡1510艹|董1510艹|蒋1710艹|蓉1610艹|蓓1610艹|蓝2010艹|蔡1710艹|蕉1810艹|蕊1810艹|薄1910艹|薇1910艹|薛1910艹|藏2010艹|虎0894虍|虑1591虍|虚1294虍|虞1391虍|虹0920虫|虾1524虫|蚁1920虫|蚂1624虫|蚊1024虫|蚕2413虫|蛇1123虫|蛋1111虫|蛙1222虫|蛛1223虫|蜂1324虫|蜘1423虫|蜜1414虫|蝇1920虫|蝴1522虫|蝶1521虫|融1622虫|蟹1910虫|血0614血|行0624行|街1240行|衣0612衣|表0914一|衰1033亠|袁1012土|袜2121衤|被1124衤|裙1320衤|裤162x衤|裳1411衣|西0613覀|要0912覀|覃1210覀|见0700见|观2520见|视1223见|觉2030见|解1320角|认1423讠|让2421讠|记1020讠|讲1720讠|许1120讠|论1521讠|识1923讠|词1223讠|诗1323讠|诚1423讠|话1322讠|该1320讠|语1420讠|说1423讠|诸1623讠|诺1621讠|读2221讠|谁1523讠|调1521讠|谢1723讠|谦1720讠|谭1921讠|谯1923讠|谷0700谷|豆0700豆|豌1520豆|象1233豕|豪1414豕|豹1024豸|贝0704贝|贞0911贝|财1023贝|贤1510贝|败1124贝|贫1114贝|贱1520贝|贵1210贝|费1212贝|贺1214贝|贾1314贝|赏1513贝|赖1621贝|赫1421赤|走0713走|赶1490走|起1090走|超1293走|越1292走|趾1123足|跋1224足|跑1224足|跟1320足|路1321足|跳1321足|身0703身|躺152x身|车0703车|轩1022车|转1821车|轮1521车|轻1420车|轿1920车|辉1524车|辕1722车|辰0792辰|辱1013辰|边2294辶|过1690辶|运1692辶|近1190辶|还2094辶|这1491辶|进1591辶|远1792辶|连1491辶|迟1893辶|迩2191辶|送1393辶|造1493辶|逸1592辶|遐1692辶|道1691辶|邓1922阝|那1122阝|邱1222阝|邵1222阝|邹1722阝|邻1922阝|郑1922阝|郝1422阝|部1522阝|郭1522阝|都1622阝|鄢1822阝|酒1023酉|酱1813酉|醋1523酉|醒1623酉|里1311里|重0901里|金0813金|鑫2413金|针1023钅|钟2023钅|钢1623钅|钥2523钅|钦1223钅|钱1623钅|铁2123钅|铜1423钅|铝1523钅|银1423钅|锡1623钅|锣2723钅|锦1623钅|镜1923钅|长0801长|门0804门|闫119x门|问1193门|闰1291门|闲1294门|间1290门|闻1494门|闾1593门|阎1690门|阙1893门|队1722阝|阳1722阝|阴1622阝|阵1522阝|阶1722阝|阿1322阝|附1322阝|陆1622阝|陈1622阝|院1522阝|险2122阝|陶1622阝|隧2122阝|难1920隹|雁1290隹|雕1623隹|雨0814雨|雪1114雨|零1314雨|雷1314雨|雾1914雨|需1414雨|霄1514雨|霜1714雨|霞1714雨|霭2414雨|露2014雨|青0813青|静1623青|面0910面|革0900革|鞋1522革|韩1724韦|韵1922音|顺1223页|须1223彡|顾2120页|领1421页|颖1620页|题1891页|颛1823页|风0994风|飘2021风|飞0904飞|食0913飠|饭1324饣|饺1520饣|饼1524饣|饿1620饣|馆1720饣|馒2024饣|首0913首|香0914香|馥1824香|馨2013香|马1094马|驷1523马|驹1520马|骂1614马|验2320马|骏1723马|骨1010骨|高1030高|魏1820鬼|鱼1134鱼|鲜1724鱼|鳞2324鱼|鸟1192鸟|鸡1820鸟|鸣1424鸟|鸭1622鸟|鸿1724鸟|鹅1820鸟|鹏1924鸟|鹤2124鸟|鹿1191鹿|麒1920鹿|麟2321鹿|麻1194麻|黄1232黄|黎1511黍|黑1214黑|黛1714黑|鼓1320鼓|鼠1313鼠|鼻1414鼻|龙1681龙|龚2210龙|龟1613刀";
+
+  var KX={};
+  (function(){var p=KX_PACKED.split('|');for(var i=0;i<p.length;i++){var e=p[i];KX[e.charAt(0)]={kx:parseInt(e.substr(1,2),10),st:e.charAt(3),el:e.charAt(4),rad:e.substr(5)};}})();
+  var CZ_STRUCT={'0':'独体字','1':'上下结构','2':'左右结构','3':'上中下结构','4':'左中右结构','5':'全包围结构','6':'半包围结构','7':'品字结构','8':'穿插结构','9':'结构待考'};
+  var CZ_ELEM={'0':'木','1':'火','2':'土','3':'金','4':'水'};
+  var CZ_STRUCT_GIST={
+  '0':'这个字是一个整体，拆不开、散不了 — 主心定。问的事，关键在你自己拿主意，别人替不了。',
+  '1':'上下结构，上承下托 — 上面有人或规矩压着，下面有根基托着。问的事，先敬上、再稳下，顺序对了就顺。',
+  '2':'左右结构，两边并立 — 这件事有「两边」要兼顾：两个人、两头事，或者两个选择。别偏废一边。',
+  '3':'上中下三层，层层有序 — 事情分阶段、有次序，急不得，一层一层来。',
+  '4':'左中右三列并排 — 人和事都不少，要居中协调，你站在中间的位置最要紧。',
+  '5':'全包围，围得严严实实 — 心里藏着事，或者这件事暂时不透风。守得住，是好事；但也别把自己围死了。',
+  '6':'半包围，围了大半，留着一个口 — 事情还没封死，留了转圜的余地，那个口就是你的机会。',
+  '7':'品字结构，三足鼎立 — 三方互相撑着，也互相牵制。问的事，要三方都点头才成。',
+  '8':'部件互相穿插交织 — 这件事牵扯的人和事不少，丝丝入扣。别硬扯，顺着纹理慢慢解。',
+  '9':'这个字的结构比较特别，不硬套 — 往下看它的部首和部件，意思都在那里。'};
+  var CZ_RAD_GIST={
+  '氵':'三点水主流动、主财、也主情感 — 事情在动，不在一时，心要像水一样能绕弯。','水':'水主财、主流动、主智慧 — 顺势而为，比硬顶管用。',
+  '木':'木主生长、主向上的劲 — 事情在长，急不得，给它时间。','艹':'草头主生机、主草根的韧劲 — 起步虽微，长起来快。',
+  '竹':'竹主节节高、主气节 — 一节一节往上走，步步算数。','禾':'禾主收成、主本业 — 种什么收什么，踏实最灵。',
+  '心':'心字底，主的是心 — 这件事的答案，先问你自己的心。','忄':'竖心旁，事关情与心 — 动了心的事，要认真对待。',
+  '日':'日主光明、主日子 — 光明正大去做，别走暗路。','月':'月主团圆、主阴柔、也主时日 — 给它一个月的工夫看变化。',
+  '火':'火主旺、主急 — 势头是热的，但火大易燥，急事要缓办。','灬':'四点底是火 — 底下有火，表面平静，内里热着，动力在暗处。',
+  '土':'土主根基、主家宅 — 先把根扎稳，别的随后。','山':'山主靠山、主不动 — 有靠山，也主这件事宜守不宜攻。',
+  '石':'石主硬、主实在 — 硬碰硬不行，但实在的东西经得起时间。','王':'王字旁多是玉 — 主贵重、主品格，像玉一样，要慢慢养、慢慢磨。',
+  '玉':'玉主贵重、主品德 — 是好东西，更要好生保管。','田':'田主田地、主口粮 — 有田就有饭吃，主的是安稳和收成。',
+  '金':'金主钱财、主决断 — 该断则断，拖泥带水反伤财。','钅':'金字旁主钱财、主器械 — 事情和钱、和工具脱不了干系，账要清。',
+  '刂':'刀旁主决断、主手艺 — 一刀下去，要准，不要乱。','刀':'刀主决断 — 快刀斩乱麻，但刀口向外别向内。',
+  '口':'口主吃、主说 — 这件事成败在一张嘴上：该说的说，不该说的守住。','言':'言主说话、主承诺 — 说出去的话要算数。',
+  '讠':'言字旁，事关言语消息 — 近来有句话、一条消息是关键。','贝':'贝主钱财 — 事情绕不开一个钱字，先把账算清。',
+  '女':'女字旁主阴柔、主家里的女性 — 这件事，家里那位的话要听。','子':'子主子孙、主种子 — 小处着手，会长成大事。',
+  '人':'人字旁，主的是人 — 成也人，关键也在人，先把人处理好。','亻':'单人旁，事在人为 — 靠人不如靠己，先动的是你自己。',
+  '手':'手主手艺、主亲手做 — 这件事要你亲手来，假手于人要打折。','扌':'提手旁主动手 — 光想没用，先做起来。',
+  '足':'足主走、主根基 — 要走动才有结果，也主知足。','目':'目主看、主眼光 — 先把事情看清楚，再下决定。',
+  '耳':'耳主听、主消息 — 多听少说，消息里有你要的答案。','辶':'走之底主走动、主远行 — 这件事要动起来，或者和远方有关。',
+  '阝':'耳刀旁主地方、主根基所在 — 事情和某个地方、某处房产脱不了干系。','门':'门主出入、主门路 — 门开着，路就通；找对门，比敲门重要。',
+  '广':'广主屋檐、主庇护 — 有瓦遮头是福，事情和家宅有关。','宀':'宝盖主家、主护 — 家里安，万事安；这件事的根在家里。',
+  '雨':'雨主润、主天时 — 等一场雨，就是等一个时机。','车':'车主前程、主奔波 — 要跑动，停在原地没结果。',
+  '舟':'舟主渡、主载 — 顺水推舟，借力比使力聪明。','马':'马主奔波、主速度 — 快是快，别忘了勒缰绳。',
+  '鸟':'鸟主消息、主自由 — 有信要来，或者心想飞一飞。','鱼':'鱼主余、主水里的财 — 有余就是福，别贪满。',
+  '虫':'虫主小而多 — 琐事虽小，攒多了也要清理。','犭':'反犬旁主性情、主野性 — 这件事有一股不服管的劲，顺毛捋。',
+  '衣':'衣主面子、主穿戴 — 体面要顾，但里子比面子重要。','衤':'衣字旁主外表、主打扮 — 先把门面理好，机会爱敲整齐的门。',
+  '食':'食主吃、主口福 — 民以食为天，这件事和吃、和饭碗有关。','饣':'食字旁主吃喝 — 饭碗的事，先顾饭碗。',
+  '示':'示主祭祀、主规矩礼数 — 按规矩来，别省了该有的礼数。','礻':'示字旁主福分、主礼 — 有福之人，先敬天地，再敬人。',
+  '大':'大主格局 — 把眼光放大一点，眼前这点事就小了。','小':'小主细处 — 大事化小，从小处做起。',
+  '士':'士主读书人、主担当 — 有担当的人，运气不会差。','工':'工主手艺、主做工 — 靠手艺吃饭的人，饿不着。',
+  '巾':'巾主布、主包裹 — 有些事要包一包、缓一缓。','弓':'弓主弹性和蓄势 — 拉满了别急着放，等目标看准。',
+  '力':'力主使劲、主力气 — 这件事躲不过，要真出力。','攵':'攵主敲打、主教导 — 有人在敲打你，是为你好。',
+  '斤':'斤主斤两、主斧头 — 账要称得清清楚楚。','文':'文主文书、主文化 — 和文字、合同、考试有关，细看字眼。',
+  '页':'页主头面、主文书的脸面 — 第一印象和门面文书是关键。','酉':'酉主酒、主时辰 — 应酬上留分寸，时间上卡准点。',
+  '豆':'豆主小而实 — 小东西有大用处，别看轻。','米':'米主粮食、主细碎 — 细水长流，攒少成多。',
+  '纟':'丝旁主纠缠、主细密 — 线头多，慢慢理，越急越乱。','糸':'糸主丝线、主牵连 — 牵一发动全身，动手前先看全。',
+  '穴':'穴主藏、主窟 — 先有个安身的地方，再图发展。','皿':'皿主器皿、主盛东西 — 有器量，才装得下福。',
+  '白':'白主清白、主明白 — 把话说白、把账算白，就没事了。','辛':'辛主辛苦、主辣 — 要吃点苦，但苦后有回甘。',
+  '戈':'戈主兵器、主纷争 — 能避则避，动武动气都不划算。','户':'户主门户、主家 — 守好自家门户。',
+  '厂':'厂主遮护、主厂房 — 有个安身立命的地方最要紧。','黑':'黑主深沉、主夜 — 有些事要在暗处慢慢办，别声张。',
+  '自':'自主自己 — 答案在你自己身上。','耳刀':'见阝。'};
+  /* 拆字表：[部件, 一句原创断语] —— 只收最常见的测字 */
+  var CZ_PARTS={
+  '福':['礻 · 一 · 口 · 田','字里藏着一口田：有田有口，就是有吃有住。福气不在天上，在这一口田的实处。'],
+  '禄':['礻 · 录','禄是福分里带俸禄的那一份 — 求禄的人，先要把本事练到值这个价。'],
+  '寿':['一 · 工 · 口 · 寸','寿字有工有口有寸：肯做、能吃、分寸得当，就是长寿的底子。'],
+  '喜':['士 · 一 · 口','喜事从口出：好消息要说出来，喜气才散得开。'],
+  '安':['宀 · 女','家里安，万事安。这个字的答案在「家」里 — 先把家里安顿好。'],
+  '家':['宀 · 豕','屋檐下有豕，古人说这就是家。问家事：和气、丰足，就是家的样子。'],
+  '想':['相 · 心','想 = 把人放在心上。问感情：你心里装着谁，这个字已经替你说了。'],
+  '念':['今 · 心','念是今天的心。别想太远，眼下这个决定，就是答案。'],
+  '忘':['亡 · 心','忘是心上丢了东西。问的那件事，你其实是想放下 — 放下也是一种答复。'],
+  '忙':['忄 · 亡','忙字心里藏个亡 — 忙到丢了心，就该停一停了。这件事，缓比赶好。'],
+  '愁':['秋 · 心','秋天的心，主收敛。心事像落叶，扫一扫，堆一堆，慢慢就过去了。'],
+  '感':['咸 · 心','感是心被触动。有感应，就说明这件事对你真的要紧，别装不在乎。'],
+  '情':['忄 · 青','情字带青，青是生发的颜色。这段情还在长，别急着定性。'],
+  '爱':['爫 · 冖 · 友','爱里有友：先是朋友般的相处，才是长久的爱。问感情，这个顺序别反了。'],
+  '亲':['立 · 木','亲要站在木上看：亲人之间，距离站对了，反而更亲。'],
+  '新':['亲 · 斤','新 = 亲手用斤斧开出来。要新气象，得自己动手砍掉旧的。'],
+  '明':['日 · 月','日月同辉就是明。事情已经摆在明处 — 别在暗处猜，大大方方去问、去看。'],
+  '好':['女 · 子','女与子合为好。问姻缘、问家事，这个字本身就是一句吉话。'],
+  '妙':['女 · 少','妙在少：少一点纠缠、少一点贪心，事情反而妙。'],
+  '名':['夕 · 口','名是晚上喊出来的口碑。名声这事，急不得，靠日子攒。'],
+  '利':['禾 · 刂','利是禾边一把刀：收成要用刀割。求财，这个字提醒你 — 该出手收的时候别犹豫。'],
+  '财':['贝 · 才','财 = 贝 + 才。有才才有财 — 先值钱，再赚钱，顺序别反。'],
+  '富':['宀 · 一 · 口 · 田','富和福只差一竖：同样的一口田。守得住田，就是富。'],
+  '贵':['中 · 一 · 贝','贵是把贝捧在正中。贵人不在远处 — 把手里的东西当回事，人就贵了。'],
+  '钱':['钅 · 戋','钱字带戈戋，主钱财易有争。近来谈钱，先把规矩说在前面。'],
+  '银':['钅 · 艮','银带艮，艮为止。银钱上知道停手的人，才守得住银子。'],
+  '金':['人 · 王 · 丷','金是人中之王的意象。这个字主贵重、主底气 — 你手里有硬货，别低估自己。'],
+  '宝':['宀 · 玉','宝是家里的玉。好东西要藏好，也要让对的人看见。'],
+  '成':['丿 · 戌','成字带戌藏丁火 — 成事要等火候，差的那一撇，是耐心。'],
+  '功':['工 · 力','功 = 工 + 力。没有别的路：下工夫、出气力，功就来了。'],
+  '赢':['亡 · 口 · 月 · 贝 · 凡','赢字五件俱全：危机感、口碑、时间、钱财、平常心。问输赢，这五样你缺哪样，补哪样。'],
+  '败':['贝 · 攵','败是贝边受敲打。钱财上受点敲打，未必是坏事 — 是提醒你收手。'],
+  '事':['一 · 口 · 彐','事字中间一个口：事情成败，常在一句话上。这阵子说话多留神。'],
+  '业':['丷 · 一 · 凵','业是底下有托盘的活计。根基在托盘上 — 先把底盘稳住。'],
+  '运':['云 · 辶','运 = 云 + 走之。运气是走出来的 — 原地等，云不会自己飘过来。'],
+  '命':['人 · 一 · 口 · 卩','命是人一口节气。问命的人，这个字说：先把这一口气顺过来。'],
+  '顺':['川 · 页','顺是水流配人头：顺水、顺人，才叫顺。硬顶着来，就不顺了。'],
+  '吉':['士 · 口','吉是读书人开口 — 有文化、有分寸的话，就是吉言。'],
+  '祥':['礻 · 羊','祥是祭祀边上一只羊：敬天、敬人、心里安，就是祥。'],
+  '庆':['广 · 大','庆是屋檐下的大喜事。家里要有喜事了，先把屋子收拾好迎客。'],
+  '泰':['大 · 水','泰是大水在下、从容不迫。问运势：稳坐钓鱼台，就是泰。'],
+  '平':['干 · 丷','平是干戈化出的平稳。把争的东西放平，心就平了。'],
+  '和':['禾 · 口','和 = 有禾有口：大家有饭吃，话就好说。问合作，先保住大家的饭碗。'],
+  '合':['人 · 一 · 口','合是众人一口。意见合到一处，事就成了大半。'],
+  '分':['八 · 刀','分是八下一把刀：该分清的要分清，账目、界限分明，才不伤感情。'],
+  '圆':['囗 · 员','圆是把人围在正中。问团圆：人在，就是圆。'],
+  '满':['氵 · 艹 · 两','满是水草两全。满招损 — 八分满，就是最好的满。'],
+  '空':['穴 · 工','空是洞里在做工。空不是没有，是正在腾地方装新的。'],
+  '真':['目 · 八','真要睁大眼睛看八方。这个字提醒你：别听转述，自己去看。'],
+  '信':['亻 · 言','信是人言为信。问承诺：看他做没做到，别只听他怎么说。'],
+  '诚':['讠 · 成','诚 = 言 + 成：说到做到，才叫诚。这件事，先看对方的兑现记录。'],
+  '时':['日 · 寸','时是日子加分寸。问时机：时机对了，也要拿捏分寸。'],
+  '晚':['日 · 免','晚带免：晚一点，能免掉许多麻烦。这个字主迟来的稳当。'],
+  '早':['日 · 十','早是太阳刚过十字。问时机：宜早不宜迟，太阳已经升起来了。'],
+  '星':['日 · 生','星是日下生光。你的光在慢慢亮 — 别急，星星都是熬夜熬出来的。'],
+  '春':['三 · 人 · 日','春是三人同行、太阳在下托着。问新局：有人陪、有人托，可以开始。'],
+  '秋':['禾 · 火','秋是禾熟带火。收成的季节到了，也提醒你收完要藏好。'],
+  '冬':['夂 · 冫','冬是终点带冰。先收尾、先封藏，冬天过去才是春。'],
+  '来':['丷 · 米','来 = 米上有丷：好东西在上头招手。问的事，在来的路上。'],
+  '去':['土 · 厶','去是土下藏私。走的时候，记得把根留好 — 还会回来。'],
+  '回':['囗 · 口','回是口在门内。问归期：人已经在门口了，快了。'],
+  '进':['井 · 辶','进 = 井 + 走之：有根基的往前走。步步为营地进，是好进。'],
+  '退':['艮 · 辶','退带艮为止。退不是输，是知道在哪里停。问进退：这一局，退比进高明。'],
+  '远':['元 · 辶','远 = 元 + 走之：从头走起，路再远也到。问远行、远事：能成，就是慢。'],
+  '近':['斤 · 辶','近带斤：近处的事要称斤两。机会就在手边，先把账称清。'],
+  '道':['首 · 辶','道是首 + 走之：脑子先行，脚步跟上。问方向：你心里那条道是对的。'],
+  '路':['足 · 各','路是各走各的足迹。问前程：别人的路只能参考，你的路要自己踩。'],
+  '梦':['林 · 夕','梦是林间的夕阳：半真半幻。问的事，别全当真，也别全不当真。'],
+  '醒':['酉 · 星','醒是酒醒见星。糊涂的事要清醒了 — 你其实已经明白，只是还没承认。'],
+  '影':['日 · 京 · 彡','影是太阳下的倒影。问真假：你追的可能是个影子，先看实物。'],
+  '音':['立 · 日','音是站在日头下出声。把话说出来、站出来，事情就响了。'],
+  '乐':['丿 · 木','乐是一棵小树上的一撇阳光。快乐不用大，有一点就够亮。'],
+  '歌':['哥 · 欠','歌是哥欠着的。唱出来就是抒发 — 心里有话，找个方式唱出来。'],
+  '问':['门 · 口','问是门口一张口。问事的人，答案常在开口问的那一刻就来了。'],
+  '答':['竹 · 合','答是竹下相合。有回应、合得上 — 你等的那句答复，会来。'],
+  '难':['又 · 隹','难是又见隹鸟 — 一难接一难。别慌，鸟飞过去，天就晴了。'],
+  '易':['日 · 勿','易是日下勿急。事情没那么难，先把「急」字去掉。'],
+  '快':['忄 · 夬','快是心里做了决断。问速度：你心里定了，脚下就快了。'],
+  '慢':['忄 · 曼','慢是心里铺展开。慢有慢的好处 — 这件事，快反而坏事。'],
+  '急':['刍 · 心','急字心在下头被压着。越急越要先把心放平，不然容易出错。'],
+  '稳':['禾 · 急','稳 = 禾 + 急：再急，也要先顾饭碗、先扎根。稳住，就是赢。'],
+  '定':['宀 · 正','定是家里走正道。心定了，家就定了，事也就定了。'],
+  '静':['青 · 争','静是青里藏争：真正的静，是心里有争也能压得住。你现在缺的就是这一压。'],
+  '行':['彳 · 亍','行是左一步右一步。问能不能行：走起来，就行了。'],
+  '走':['土 · 止','走是土上止步又迈步。走走停停是常态，别因为停过就怀疑路。'],
+  '站':['立 · 占','站是立着占位。先把位置站稳，比急着往前冲重要。'],
+  '坐':['人 · 人 · 土','坐是两个人坐在土上。问合作：两个人坐下来谈，比什么都管用。'],
+  '测':['氵 · 则','测 = 水 + 规则：心里再乱，也要有把尺。你来测这个字，本身就说明你在找那把尺。'],
+  '字':['宀 · 子','字是家里添子、字字生发。你问的这个字，会生出后续 — 事情还有下文。'],
+  '天':['一 · 大','天 = 一 + 大：最大的那一，压在大上头。问大事：格局要大，心要定。'],
+  '人':['丿 · 捺','人是一撇一捺互相撑着。人字的答案永远是：互相撑着，才站得住。'],
+  '心':['卧钩 · 两点','心字三点一钩：心事再多，最后要钩住一个主心骨。问心事：先定那一件最要紧的。'],
+  '国':['囗 · 玉','国是围墙里藏着玉。守得住核心的好东西，就是你的国。'],
+  '龙':['尤 · 丶','龙带一点，是点睛之笔。问大事：就差最后那一点 — 点上了，就活了。'],
+  '发':['丿 · 又','发是一撇带出又一重。问财运、问发展：势头在起，别在半路收手。'],
+  '开':['一 · 廾','开是双手托起一横。要开局了 — 双手一起使劲，门就开。'],
+  '关':['丷 · 天','关是天字头上两点：关口在天意，也在人为。问关卡：尽人事，听天命。'],
+  '见':['丿 · 贝','见是撇下见贝：看见了，才有收获。问消息：你要亲眼去看一次。'],
+  '风':['丿 · 乂','风是一撇卷起尘。问变动：风已经起了，顺风的时候借势走。'],
+  '雨':['一 · 冂 · 丶','雨是一天下落的点滴。问时机：润物细无声 — 慢，就是它的快。'],
+  '云':['一 · 厶','云是天上藏着的私。有些事像云，聚散无常，别抓得太紧。'],
+  '山':['丨 · 凵','山是三竖冲天。问靠山：山在那里，不动就是最大的力量。'],
+  '水':['亅 · 人人','水是中间一竖、两边分流。问财、问情：顺势分流，别堵。'],
+  '林':['木 · 木','林是两木成林。一棵是树，两棵是林 — 问合作：再找一个人，就成气候了。'],
+  '森':['木 · 木 · 木','森是三木叠罗汉。根基、人手、时机三样齐了，事情就森然成势。'],
+  '品':['口 · 口 · 口','品是三张口。人言可畏也是人言可贵 — 问口碑：嘴多，话要稳。'],
+  '众':['人 · 人 · 人','众是三人成众。问人心：得人心者，得这一局。'],
+  '鑫':['金 · 金 · 金','鑫是三金叠起。问财：财气是攒起来的，三份叠罗汉，稳中求多。'],
+  '昌':['日 · 日','昌是两个太阳。问前程：光明叠光明，日子要旺起来了。'],
+  '炎':['火 · 火','炎是两把火。势头热，但火大伤身 — 旺的时候更要留三分冷静。'],
+  '朋':['月 · 月','朋是两月并肩。问朋友、问合作：并肩的人，就是朋。'],
+  '多':['夕 · 夕','多是两个黄昏叠着。多是好事，也提醒你：别贪多，嚼不烂。'],
+  '望':['亡 · 月 · 王','望是站在高处望月。问盼头：有望，就是有王气 — 值得等。'],
+  '光':['小 · 兀','光是小上加高。光在高处 — 把你的长处放到台面上。'],
+  '生':['丿 · 土','生是土上冒芽。问新生事物：芽已经破土，护着它长。'],
+  '育':['丷 · 月','育是慢慢养。问子女、问培养：育字没有捷径，就是日子。'],
+  '学':['丷 · 冖 · 子','学是把孩子护在屋檐下求知。问学业：环境对了，学就顺了。'],
+  '师':['丿 · 巾','师是带队伍的旗。问贵人：你的老师/前辈，就是那面旗，去靠近他。'],
+  '老':['土 · 匕','老是土里藏匕 — 姜还是老的辣。问长辈：听老人的，没错。'],
+  '官':['宀 · 口','官是屋檐下管口的。问功名：管住嘴、守住位，官运自来。'],
+  '职':['耳 · 只','职是耳朵加一只：听得进、做得对。问工作：多听，少辩。'],
+  '位':['亻 · 立','位是人站立的地方。问位置：先站稳，再谈高。'],
+  '升':['丿 · 十','升是撇过十字往上。问晋升：过了一关，还有一关，关关都往上。'],
+  '调':['讠 · 周','调是言语求周全。问调动、问商量：话说周全了，事就调顺了。'],
+  '任':['亻 · 壬','任是人担壬水之重。问担子：担得起，就是任。'],
+  '试':['讠 · 式','试是言语比式样。问考试：按规矩、按式样来，别出奇招。'],
+  '店':['广 · 占','店是屋檐下占个位。问生意：先有个立足之地，再谈大小。'],
+  '市':['丷 · 巾','市是挂起招牌布。问行情：招牌亮出来，市就活了。'],
+  '买':['乙 · 大','买是弯身拾大。问买卖：放低姿态，反而买得到好东西。'],
+  '卖':['十 · 买','卖比买多一横：卖东西要多一分吆喝。问出手：主动一点。'],
+  '产':['丷 · 厂','产是厂房上出头。问产业：有个遮风挡雨的生产地，就是产。'],
+  '农':['丷 · 辰','农字带辰时。问田事、本业：按时令来，急不得。'],
+  '商':['丷 · 冏','商是屋里亮着窗。问生意：把窗户打开、把货摆亮，生意就来了。'],
+  '康':['广 · 彐 · 水','康是屋檐下水流通畅。问健康：通则不痛 — 哪里堵了，通哪里。'],
+  '宁':['宀 · 丁','宁是家里有个丁壮。问平安：家里有人气，就安宁。'],
+  '离':['丷 · 凵','离是头上有网、心里有底。问离合：离不是散，是各自安顿。'],
+  '聚':['耳 · 又 · 人','聚是耳朵听招呼、人就来了。问聚散：你开口，人就聚。'],
+  '散':['共 · 月 · 攵','散是月下敲打着分开。散也有散的好处 — 散开，才看得清谁留下。'],
+  '实':['宀 · 头','实是家里有头脑。问真假虚实：这个字告诉你，落到实处才算数。'],
+  '虚':['虍 · 业','虚是虎皮下的业。看着吓人，底下是虚的 — 别被阵势唬住。'],
+  '语':['讠 · 五 · 口','语是五口之言：话多。问沟通：话要说，但要挑要紧的说。'],
+  '话':['讠 · 舌','话是言语在舌尖。祸从口出，福也从口出 — 这几天管住舌尖。'],
+  '说':['讠 · 兑','说是言语兑现。问承诺：说得出，要兑得现，看行动。']
+  };
+  var CZ_TOPIC_LINE={
+  '综合':'总的来看，这个字给的方向是清楚的：顺着它的性子走，别拧着来。',
+  '姻缘':'落在姻缘上：感情最忌猜 — 这个字提醒你，把话说到明处，把心放正，人就近了。',
+  '事业':'落在事业上：先站稳位置、再谈往上走。这个字的势，是稳中求进的势。',
+  '财运':'落在财运上：财要走正路、留得住，才算你的财。这个字主的是稳财，不是快财。',
+  '健康':'落在健康上：字里看的是个「养」字 — 好好吃饭、好好睡觉，比什么都强。真不舒服，去看医生，别拖。',
+  '学业':'落在学业上：这个字主积累。功夫下在平时，考场上自然有底气。',
+  '出行':'落在出行上：出门看天气、查路线，准备足了再走。这个字主的是平安往返。'};
+  function czCheck(){
+    var out=document.getElementById('cz-out');
+    var ch=(document.getElementById('cz-char').value||'').replace(/\s/g,'');
+    var topic=document.getElementById('cz-topic').value;
+    if(!ch){out.innerHTML='<p class="note">先写一个字，我帮你拆。</p>';return;}
+    if(ch.length>1){out.innerHTML='<p class="note">测字一次只测一个字 — 把心里最先跳出来的那个字写下来就好。</p>';return;}
+    var rec=KX[ch];
+    if(!rec){out.innerHTML='<p class="note">「'+ch+'」这个字暂时不在我的字库里（收录常用字约 1,200 个）。换一个常用字试试，或者点「私信」找我 — 你把字发我，我亲手帮你拆。</p>';return;}
+    var elem=CZ_ELEM[rec.el]||'';
+    var parts=CZ_PARTS[ch];
+    var h='<div class="sharecard">'
+    +'<div style="text-align:center"><div style="font-size:12px;letter-spacing:2px">测字 · 问'+topic+'</div>'
+    +'<div style="font-size:44px;font-weight:700;margin:8px 0">'+ch+'</div>'
+    +'<div style="font-size:14px">'+CZ_STRUCT[rec.st]+(rec.rad?' · 部首「'+rec.rad+'」':'')+(elem?' · 五行'+(CZ_RAD_GIST[rec.rad]?'':'')+'属'+elem:'')+' · '+rec.kx+'画（康熙）</div></div>'
+    +'<div style="margin-top:10px">'+CZ_STRUCT_GIST[rec.st]+'</div>';
+    if(rec.rad&&CZ_RAD_GIST[rec.rad]){h+='<div style="margin-top:8px">'+CZ_RAD_GIST[rec.rad]+'</div>';}
+    if(parts){h+='<div style="margin-top:8px"><b>拆字：</b>'+parts[0]+'<br>'+parts[1]+'</div>';}
+    else{h+='<div style="margin-top:8px">这个字我先不硬拆 — 测字最忌牵强。它的意思，主要就落在上面的结构和部首里。</div>';}
+    h+='<div style="margin-top:8px">'+CZ_TOPIC_LINE[topic]+'</div>'
+    +'<div style="margin-top:10px;font-size:12px">测字 · thyong-glitch.github.io</div></div>';
+    h+='<p class="note">测字是传统民俗的玩法，拆法各家略有不同，仅供参考娱乐。心里那件事真放不下，点「私信」找我，慢慢聊。</p>';
+    out.innerHTML=h;
+  }
+  </script>
+</div>
+<div class="tpanel" id="tool-jiemeng">
+  <h2>免费自助试算 · 周公解梦</h2>
+  <p class="intro">昨晚梦见了什么？把梦里最记得的那样东西输进来 — 蛇、水、掉牙、故人 — 我按老辈传下来的说法，再用白话替你圆一圆。梦是提醒，不是判决，听完安心睡个好觉最要紧。</p>
+  <div class="calc">
+    <label>梦见了什么（输一个词就行）</label>
+    <input type="text" id="jm-q" placeholder="例如：蛇 / 鱼 / 掉牙 / 下雨">
+    <div class="hint">大家常查的：
+      <a href="javascript:void(0)" onclick="jmQuick('蛇')">蛇</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('鱼')">鱼</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('掉牙')">掉牙</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('水')">水</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('棺材')">棺材</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('结婚')">结婚</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('飞')">飞</a> ·
+      <a href="javascript:void(0)" onclick="jmQuick('钱')">钱</a>
+    </div>
+    <button class="btn" onclick="jmCheck()">解一解</button>
+    <div class="result" id="jm-out"></div>
+  </div>
+  <script>
+  /* 词条格式：[主词, 分类, 解语, 别名(用|分隔)] —— 全部原创白话，安心向 */
+  var JM=[
+  ["蛇","动物","梦到蛇，多是提醒：身边的人事留个心，也主灵感和转变。别怕，蛇在梦里更多是「有件事该醒觉了」，把手头的人情账理一理就好。","大蛇|蟒蛇|小蛇|青蛇|白蛇|毒蛇"],
+  ["狗","动物","狗是朋友、是忠诚。梦到狗亲近你，主朋友得力；狗冲你吠，是有人在背后议论，听过就算，别往心里去。","小狗|大狗|狗叫|狗咬"],
+  ["猫","动物","猫主独立，也主小心思。梦到猫，多是提醒你对某件事多留个心眼；家里有猫的人，也常是想它了。","小猫|野猫|猫叫"],
+  ["老虎","动物","老虎主权威，也主压力。梦里不怕虎，是你有底气；被虎追，是最近担子重 — 歇一歇，虎就退了。","虎|猛虎"],
+  ["狮子","动物","狮子主大场面和拿主意的人。梦到它，多是有要紧事等你拍板，稳住，你压得住场。",""],
+  ["狼","动物","狼主合伙里的心眼。梦到狼，提醒你合作、合伙把账目分清，分清了就什么事都没有。",""],
+  ["熊","动物","熊主靠山和实力。梦到熊，多是你底气足，或有长辈在背后撑着你，安心。","黑熊|大熊"],
+  ["马","动物","马主奔波和进取。骑马顺畅，主事情有进展；马跑了，是机会在催你抓紧。","骑马|骏马|白马|马跑"],
+  ["牛","动物","牛主勤恳和家业。梦到牛，是踏实过日子的提醒：一分耕耘一分收获，收成在后头。","黄牛|水牛|耕牛"],
+  ["羊","动物","羊主和气、平安。梦到羊，家里和和气气，就是顶好的福气。","山羊|绵羊"],
+  ["猪","动物","猪主福气和口福。梦到肥猪，多主日子滋润、有好吃好喝，福气在嘴边。","肥猪|野猪"],
+  ["鸡","动物","鸡主消息和准时。梦到鸡叫，是有消息要来，这几天留意电话和信件。","公鸡|母鸡|鸡叫"],
+  ["鸭","动物","鸭主平平顺顺。没消息就是好消息，日子照常过，就是福。","鸭子"],
+  ["鹅","动物","鹅主家宅安宁，也提醒你看好门户，家里平安最要紧。","大鹅|白鹅"],
+  ["鱼","动物","鱼主「余」，也主财。梦到活鱼在水里游，是顺风顺水的象；抓到鱼，主你抓得住眼前的机会。","大鱼|鲤鱼|金鱼|抓鱼|吃鱼"],
+  ["钓鱼","动物","钓鱼主等待和耐心 — 愿者上钩。你等的那件事，急不得，时候到了自己来。",""],
+  ["虾","动物","虾主小财小喜，也提醒你：别为了小事把腰弯得太低，不值当。","龙虾|河虾"],
+  ["螃蟹","动物","螃蟹有横财的说法，也主「横」。梦到它，提醒你做事别太冲，横着走容易碰壁。","蟹"],
+  ["乌龟","动物","龟主长寿和稳。梦到乌龟，是慢就是快的提醒：根基稳了，什么都会来。","龟|海龟"],
+  ["青蛙","动物","青蛙主生机和田园气。梦到它，多半有个小惊喜在等你。","蛙|癞蛤蟆"],
+  ["鸟","动物","鸟主自由和消息。鸟飞得高，你的志向也高；鸟飞进屋，主有客人到，或有喜信来。","小鸟|飞鸟|鸟飞"],
+  ["燕子","动物","燕子进门，是老辈人最喜欢的好意头：家宅兴旺，喜事临门。",""],
+  ["乌鸦","动物","先别怕 — 乌鸦在梦里多是提醒你注意休息和身体。作息调好，它就不来了。",""],
+  ["老鹰","动物","鹰主眼光和格局。梦到鹰，是让你站高一点看全局，适合定大方向。","鹰"],
+  ["蝴蝶","动物","蝴蝶主美好的转变和心动。姑娘梦到它，多主桃花；人人梦到，都是要变好的象。","蝶"],
+  ["蜜蜂","动物","蜜蜂主勤劳有收成，也主众人拾柴。梦到它，你的忙碌会有甜头。","蜂"],
+  ["蚂蚁","动物","蚂蚁主积少成多。小钱攒成大钱，小事办成大事，你的路子是对的。","蚁"],
+  ["蜘蛛","动物","蜘蛛主织网布局。你布的局在慢慢成形；也提醒你把纠缠的人事一条条理清。","蜘蛛网"],
+  ["蚊子","动物","蚊子是小烦恼、小破财，拍掉就好，别让它扰了你的大局。",""],
+  ["老鼠","动物","老鼠主小破财或小算计。梦到它，检查一下钱袋和门窗，心里有数就安心了。","鼠|耗子"],
+  ["兔子","动物","兔子主温和机灵，也主桃花和新机会。梦到它，近来人缘不错。","兔|白兔"],
+  ["鹿","动物","鹿主福禄和善缘。梦到鹿，是清净的好梦，福气在慢慢靠近。","梅花鹿"],
+  ["大象","动物","象主稳重和靠山。梦到大象，多是有大人物或大机会在向你靠近，稳稳接住。","象"],
+  ["龙","动物","龙是大吉之象，主贵人、主大运将至。心里那件大事，可以着手了。","巨龙|金龙|龙飞"],
+  ["凤凰","动物","凤凰主大喜和翻身，苦尽甘来的意头。熬的日子，快到头了。","凤"],
+  ["麒麟","动物","麒麟主祥瑞和子孙福。梦到它，家里多半有喜事在酝酿。",""],
+  ["猴子","动物","猴主机灵和变通。梦到猴，是提醒你做事灵活点，别一条道走到黑。","猴"],
+  ["狐狸","动物","狐狸主魅力和心眼。梦到它，提醒你别被甜言蜜语带偏 — 看行动，别光听话。","狐"],
+  ["刺猬","动物","刺猬主自我保护。最近防备心重一点没坏处，先护好自己。",""],
+  ["蜈蚣","动物","蜈蚣主琐事缠身。一件件来，别乱阵脚，处理完就清净了。",""],
+  ["蝙蝠","动物","蝠同「福」。梦到蝙蝠，是福气临门的意头，安心收下。",""],
+  ["喜鹊","动物","喜鹊叫，喜事到。梦到喜鹊，主有好消息要上门。","鹊"],
+  ["鸽子","动物","鸽子主和平与书信。远方有消息要来，留意这几天的联系。","白鸽"],
+  ["孔雀","动物","孔雀主展示和魅力。适合把你好的一面亮出来，会有人欣赏。",""],
+  ["仙鹤","动物","鹤主长寿和清贵。梦到仙鹤，家里老人安康，自己也添寿添福。","鹤|白鹤"],
+  ["去世的人","人物","梦到过世的亲人，多是想念。他们在梦里安好，就是来报个平安 — 你安心，他们就安心。","死人|故人|过世的亲人|亡者"],
+  ["亲人","人物","梦到在世的亲人，是心里惦记。醒来打个电话、约顿饭，比什么解梦都强。","家人|亲戚"],
+  ["父母","人物","梦到父母，主牵挂。也提醒你留意他们的身体，抽空多陪陪。","爸爸|妈妈|父亲|母亲"],
+  ["小孩","人物","小孩主新生和希望，心里有个新计划在萌芽；也主操心，提醒你多陪陪孩子。","孩子|小孩子|儿童"],
+  ["婴儿","人物","婴儿主纯洁的新开始。你手头的事，要打开新局面了。","宝宝|婴孩"],
+  ["老人","人物","老人主智慧和贵人。梦里老人说的话，醒来可以多想一想，常有提醒在里头。","老者|老头|老太太"],
+  ["和尚","人物","僧人主清净和指点。心里乱的时候梦到他，是让你静一静 — 静下来，答案就浮出来了。","僧人|尼姑|出家人"],
+  ["神仙","人物","神仙主愿力。梦到神仙，是你心里那件大事想成 — 愿要许，力也要出，神仙帮的是肯走路的人。","仙人|神明"],
+  ["佛","人物","佛主慈悲和安心。梦到佛像，心里就有靠山，不必慌，慢慢来。","菩萨|佛祖|佛像|观音"],
+  ["鬼","人物","先说清：梦到鬼，多是压力和心事的化身，不是真有鬼。把心事说出来、睡个好觉，它就散了。","鬼魂|幽灵"],
+  ["陌生人","人物","陌生人主新机会、新人际。留意最近新认识的人，里面可能有你的贵人。","生人"],
+  ["朋友","人物","朋友主情义和助力。梦到老朋友，是该联系联系了 — 感情要走动才热乎。","老朋友|好友"],
+  ["同事","人物","梦到同事，是工作还没放下，梦里都在加班。提醒你：活是干不完的，觉要先睡好。",""],
+  ["领导","人物","领导主压力，也主认可。你在意自己的表现 — 放轻松，本分做好，自有人看见。","上司|老板"],
+  ["明星","人物","明星主向往。梦到他们，是心里有个想成为的样子 — 把那股劲用在自己日子上，最实在。","名人|偶像"],
+  ["警察","人物","警察主规矩和约束。提醒你最近做事守规矩、留凭证，就什么都不怕。","公安"],
+  ["医生","人物","医生主健康提醒。梦到看病，是身体在喊你：有空去做个体检，查了就安心。","大夫|看病"],
+  ["老师","人物","老师主教导和考运。近来学东西、考证都顺，梦到老师是好意头。","先生|师傅"],
+  ["新娘","人物","新娘新郎主喜事和新阶段。不一定是婚事 — 凡是成双成对、谈成签成的好事，都算。","新郎|婚礼|新娘子"],
+  ["孕妇","人物","孕妇主孕育和成果。你酝酿已久的那件事，快要有结果了，再耐心等等。","怀孕的人"],
+  ["小偷","人物","小偷主小破财，或心里怕失去什么。检查一下门窗钱财，安心就好，破财免灾也是老话。","贼|盗贼"],
+  ["乞丐","人物","乞丐主「舍」。有舍才有得；也提醒你帮人量力而行，先顾好自家。","要饭的"],
+  ["皇帝","人物","皇帝主贵人和赏识。梦到他，多有被提拔、被看见的机会，好好表现。","当官的|官员|国王"],
+  ["军人","人物","军人主纪律和执行力。你定的计划，别光想了，该动起来了。","士兵|当兵的"],
+  ["掉牙","身体","这是最多人查的梦。老辈说法主惦记长辈健康，也主「吐故纳新」：旧事翻篇，新牙要长。给家里老人打个电话问声好，自己也注意牙口，就安心了。","牙齿掉|牙齿掉了|掉牙齿|牙齿松动|牙掉了"],
+  ["长牙","身体","长牙主新生和长进。家里小辈有出息，自己也有新本事要冒头。",""],
+  ["头发","身体","头发是烦恼丝。梦到剪发，是想了断烦恼；头发长得好，主福气绵长、日子顺溜。","长发|头发长"],
+  ["白头发","身体","白发主操劳，也主资历。提醒你歇一歇、别熬夜；熬出来的资历，也要配个好身体。","白发"],
+  ["眼睛","身体","眼睛主看清。你对某件事，其实心里已经有数了 — 信自己的眼光。","眼|双眼"],
+  ["耳朵","身体","耳朵主消息。留意最近听到的话，里面有真信息，别当耳边风全吹走。","耳"],
+  ["手","身体","手主抓得住、抓不住。梦里手有力，主你掌控得住局面；手使不上劲，是提醒你别逞强。","手指|手掌|手受伤"],
+  ["脚","身体","脚主根基和出行。脚步稳，主你站得稳；脚疼脚累，是提醒你慢一点、歇一歇。","双脚|脚疼"],
+  ["血","身体","先别怕 — 老辈说「血主财」。梦到血，多主精力和财运的意象；但若总梦到，是身体提醒你注意休息，血压也要量一量。","流血|出血|血光"],
+  ["骨头","身体","骨头主根基和硬气。梦到它，是说你的底子比你自己想的要硬，撑得住。","骨|骸骨"],
+  ["心脏","身体","心脏主你最在意的那个人、那件事。梦里心跳得厉害，是心里装着事 — 找个信得过的人说说。","心|心跳"],
+  ["肚子","身体","肚子主包容和积蓄。肚里能撑船，度量大是福；肚子饿，是提醒你对自己好一点。","腹|肚子疼"],
+  ["洗澡","身体","洗澡主洗去晦气、翻篇重启。洗完一身轻 — 旧的不愉快，就让它随水流走。","沐浴|冲凉"],
+  ["洗头","身体","洗头主了断烦恼、头脑清醒。适合在这几天做个重要决定。",""],
+  ["剪头发","身体","剪发主了断和改变。想换个活法，就先从头开始 — 剪掉的是烦恼丝。","理发|剃头"],
+  ["变胖","身体","变胖主福气和富足。日子越过越有，心宽体胖是好意头。","长胖|发胖"],
+  ["变瘦","身体","变瘦主消耗。提醒你补一补、歇一歇，别把自己熬干了。","消瘦"],
+  ["生病","身体","梦里生病，多半是反梦，主身体在自我修复。但若反复梦到，就去做个检查，查了安心。","得病|患病|住院"],
+  ["太阳","自然","太阳主光明和贵人。太阳一出，阴霾全散 — 你那件大事，可以为、能为。","日出|日头|阳光"],
+  ["月亮","自然","月亮主思念和阴柔之美。月圆主团圆；月缺是暂时的不圆满，缺了还会再圆回来。","月|圆月|月光"],
+  ["星星","自然","星星主希望和指引。星越亮，方向越清 — 跟着心里那颗星走。","星|繁星|流星"],
+  ["下雨","自然","雨主润，也主财。细雨绵绵是滋润；大雨倾盆，是提醒你手头的事缓一缓，等雨停。","雨|大雨|暴雨|淋雨"],
+  ["下雪","自然","雪主洁净和好消息。瑞雪兆丰年 — 你盼的那件事，有好兆头。","雪|大雪|雪花"],
+  ["打雷","自然","雷主声势和惊醒。有件大事要宣布，或要你拿个主意 — 别躲，雷声过后是晴天。","雷|雷声"],
+  ["闪电","自然","闪电主灵光一现。答案就在那一瞬间闪过，别错过你自己的直觉。","电闪"],
+  ["彩虹","自然","彩虹是雨过天晴的头等好象：苦尽甘来，就在眼前了。","虹"],
+  ["云","自然","云主心境。白云悠悠是自在；乌云压顶是暂时的压力 — 风一吹，就散了。","白云|乌云|云彩"],
+  ["风","自然","风主变动和消息。顺风是助力；逆风，是提醒你换条路走走。","大风|刮风|台风"],
+  ["雾","自然","雾主看不清。这几天先别下大决定，等雾散了，路自己会显出来。","大雾|雾气"],
+  ["火","自然","火主旺，也主急。火烧得旺，主家道兴旺；火势失控，是提醒你压一压脾气，急事缓办。","着火|火焰|火苗"],
+  ["火灾","自然","别慌 — 老辈说「火烧旺地」，梦见大火多主家业兴旺、人气旺。醒来顺手检查一下家里用电用火，图个安心就好。","大火|失火|房子着火"],
+  ["水","自然","水主财，也主情。清水是清财，活水是活财；水若浑了，是账目和人心要理一理。","清水|河水|喝水"],
+  ["洪水","自然","洪水主大动大财，也主情绪满溢。稳住舵、顺势而为，别硬顶 — 水退了，地更肥。","大水|发大水|涨水"],
+  ["河","自然","河主人生流向。河水平稳，日子平稳；梦到渡河，是你要过一个难关 — 过得去。","河流|小河|过河"],
+  ["海","自然","海主胸怀和大机会。海阔天空，适合在这几天定大方向，小事别计较。","大海|海洋|海边"],
+  ["湖","自然","湖主平静和积蓄。心如止水，事反而能成 — 你攒下的，正在生息。","湖水|湖泊"],
+  ["井","自然","井主根基和源泉。守住源头的人，不怕没水喝 — 你的本分就是你的源泉。","水井|井水"],
+  ["泉水","自然","泉主源源不断。小财不断、福气不断，细水长流最长久。","泉|山泉"],
+  ["瀑布","自然","瀑布主势头和宣泄。憋久了的话，找个合适的出口说出来，人就松了。",""],
+  ["桥","自然","桥主过渡和连接。桥通了，难关就过了；梦到修桥，是你在为将来铺路。","大桥|过桥|石桥"],
+  ["山","自然","山主靠山和根基。爬山主进取，一步一步来；登上山顶，主成事在望。","高山|爬山|上山|山顶"],
+  ["地震","自然","地震主根基变动，多是生活里有大调整在酝酿。提前安排好，就没什么好慌的。","地动"],
+  ["森林","自然","森林主生机和资源，也主选择多。别在林子里迷路 — 认准一条道，走出去就是天。","树林|林子"],
+  ["草原","自然","草原主开阔和自由。心一放开，事就顺了 — 这几天适合出去走走。","草地|牧场"],
+  ["沙漠","自然","沙漠主暂时的干涸和孤单。别停，坚持往前走，绿洲就在前面。",""],
+  ["花园","自然","花园主日子有滋有味。家里和气，院里开花 — 你的小日子正当时。","园子|花圃"],
+  ["田地","自然","田地主耕耘本业。种什么收什么，踏实这两个字，最靠谱。","农田|田野|庄稼地"],
+  ["道路","自然","路主前程。路宽路直，主前程顺；路窄路弯，是暂时的将就，弯过去就宽了。","路|大路|小路|马路"],
+  ["悬崖","自然","悬崖主临界点。提醒你收一收脚步 — 不是退，是别冒进，站稳了再走。","崖|峭壁"],
+  ["山洞","自然","山洞主藏和避。暂时避一避风头，不是坏事；养好精神再出来。","洞|洞穴"],
+  ["花","植物","花主喜事和人缘。花开正艳，主好事将近；花若谢了，是提醒你珍惜眼前这段好时光。","花开|鲜花|花朵"],
+  ["梅花","植物","梅花主傲骨和报春。苦日子熬到头，春天第一个信就是它带来的。","梅"],
+  ["桃花","植物","桃花主人缘和桃花运。单身的人有好消息；有伴的人，人缘旺也要注意分寸。","桃|桃花运"],
+  ["菊花","植物","菊花主长寿和清雅。梦到它，家里老人安好，自己也添清福。","菊"],
+  ["牡丹","植物","牡丹主富贵圆满。有体面的喜事要来，值得你打扮打扮去迎。",""],
+  ["莲花","植物","莲花主清净和人品。出淤泥而不染 — 你的清白和体面，就是最好的招牌。","荷花|莲"],
+  ["玫瑰","植物","玫瑰主热烈的感情。有人对你上了心，或你心里那个人，正在发烫。",""],
+  ["果树","植物","果树主收成。种下的因，要结果了 — 你之前的付出，快有回报了。","结果|果子"],
+  ["苹果","植物","苹果主平安。岁岁平安，就是顶大的福气。",""],
+  ["葡萄","植物","葡萄主多福和串串喜事。一串接一串，好事要连着来。",""],
+  ["桃子","植物","桃子主寿和喜。老人安康、喜事临门，都是它的意头。","寿桃"],
+  ["梨","植物","梨虽同「离」，梦里吃梨却是甜的 — 别多想，主口福和甘甜。分梨的场景，是提醒你珍惜团聚。","梨子"],
+  ["西瓜","植物","西瓜主圆满和清凉。家宅安宁，日子甜 — 这就是好意头。","瓜"],
+  ["橘子","植物","橘子主吉利，黄澄澄的好意头。梦到它，多半有喜事沾身。","橙子|桔子|柑橘"],
+  ["米饭","食物","米饭主衣食无忧。锅里有饭，心里不慌 — 这就是最实在的福气。","白饭|吃饭的米"],
+  ["面条","食物","面条主长寿和顺溜。事顺、路顺、人顺，长长久久。","面|拉面|面食"],
+  ["饺子","食物","饺子是元宝的形状，主团圆和招财。包饺子的梦，家里要热闹了。","水饺|包饺子"],
+  ["鸡蛋","食物","鸡蛋主圆满和新生。你小心呵护的那件事，会有圆满的结果。","蛋|鸭蛋|鸡蛋破"],
+  ["肉","食物","肉主口福和富足。日子有油水，人有精神 — 好好吃饭，也是正经事。","猪肉|牛肉|吃肉"],
+  ["酒","食物","酒主喜庆和应酬。梦里喝酒，主有聚会将近；若喝醉了，是提醒你应酬量力、少喝点。","喝酒|白酒|啤酒|醉酒"],
+  ["茶","食物","茶主清雅和待客。有朋友要来坐坐，或你心里某件事，想通透了。","喝茶|茶叶|泡茶"],
+  ["糖","食物","糖主甜头和小喜。日子有甜头是好事；也提醒你：甜要适量，话要听分寸。","糖果|吃糖|蜜糖"],
+  ["蜂蜜","食物","蜂蜜主甜言和甜头。好话人人爱听 — 听完，留个心眼看行动。","蜜"],
+  ["牛奶","食物","牛奶主滋养。身体在提醒你补一补，觉睡足、饭吃好，比什么都强。","奶|羊奶"],
+  ["钱","物品","梦到钱，多是心里惦记钱。捡钱，主小意外之喜；钱丢了，是提醒你看好钱包 — 破点小财，免个大灾，也是老话。","金钱|钞票|捡钱|丢钱|数钱"],
+  ["黄金","物品","黄金主贵重和机遇。是金子总会发光 — 你的本事，快要被人看见了。","金子|金条|金块"],
+  ["珍珠","物品","珍珠主圆满和成双。取它圆润的意头：有好事，要成双成对地来。","珠|珍珠项链"],
+  ["玉","物品","玉主温润和品德。玉在身上，贵气在身 — 人品好的人，运气不会差。","玉佩|玉石|翡翠"],
+  ["镜子","物品","镜子主自省。照镜子，是让你看看自己现在的状态；镜子若破了，是旧形象翻篇，新面貌要来。","照镜子|镜"],
+  ["梳子","物品","梳子主梳理。把头绪理清，事就顺了 — 先理人，再理事。","梳头|木梳"],
+  ["剪刀","物品","剪刀主了断和手艺。该断的断，断了干净；手艺人梦到它，主活计精进。","剪子"],
+  ["针","物品","针主细致和缝合。提醒你：破了的关系，趁早补一补，还能穿。","绣花针|缝衣针"],
+  ["钥匙","物品","钥匙主开锁和机会。钥匙在手，难题有解；钥匙丢了，是提醒你留个备份、多个心眼。","锁匙"],
+  ["锁","物品","锁主心结和防备。梦里锁开了，心结就解了；锁打不开，先别硬撬，钥匙在别处。","铁锁|开锁"],
+  ["伞","物品","伞主庇护。有人替你遮风挡雨，你也护着别人 — 互相撑伞的人，走得远。","雨伞|遮阳伞"],
+  ["鞋","物品","鞋同「谐」，主伴侣和合脚。鞋合脚，日子合心；鞋丢了，是提醒你珍惜眼前人、看好脚下路。","鞋子|穿鞋|丢鞋|新鞋"],
+  ["衣服","物品","衣服主面子和身份。穿新衣，主新气象、新开始；衣裳破了，是提醒你顾好体面。","新衣|穿衣|衣裳"],
+  ["帽子","物品","帽子主名分和责任。戴得稳，就是担当 — 这个位子，你坐得住。","戴帽"],
+  ["眼镜","物品","眼镜主看清。提醒你把事情看仔细了，再下决定，不迟。","戴眼镜"],
+  ["手表","物品","表主时间。提醒你守时，也提醒你：别跟时间赛跑得太狠，日子要留白。","钟表|钟|闹钟"],
+  ["手机","物品","手机主联系和消息。有个电话要回、有个人要联系 — 别拖了，今天就办。","电话|手机响"],
+  ["书","物品","书主学识和机会。读书、考证都顺 — 多翻几页，好处在里头。","读书|书本|看书"],
+  ["笔","物品","笔主文书和签字。近来要签的字、要写的字，多看两遍再落笔。","毛笔|钢笔|写字"],
+  ["信","物品","信主消息将至。远方有信要来，留意这几天的邮电和消息。","信件|来信|写信"],
+  ["照片","物品","照片主怀念。旧人旧事在心里浮起来 — 想他们了，就联系联系。","相片|相册"],
+  ["车","物品","车主前程和速度。车开得顺，主事情顺；车坏了，是提醒你保养检修、别赶太急。","汽车|开车|坐车|车坏了"],
+  ["船","物品","船主渡和载。船行得稳，主家业稳；梦到上船，是进入新阶段的象。","坐船|轮船|小船"],
+  ["飞机","物品","飞机主高飞和远行。远方有机会在等你，胆子放大一点。","坐飞机|航班"],
+  ["灯","物品","灯主光明和指路人。灯亮着，路就看得清 — 你的指路人，就在身边。","灯光|电灯|灯笼"],
+  ["蜡烛","物品","蜡烛主微光和坚守。黑夜里有这一点光，就不怕 — 熬过去，天就亮了。","烛光|点蜡烛"],
+  ["刀","物品","刀主决断和锋芒。用对了是手艺，用过了伤人 — 提醒你这几天说话做事，留三分分寸。","菜刀|刀子|匕首"],
+  ["剑","物品","剑主正气和决断。心正，不怕影子斜 — 你站得正，就没人推得倒你。","宝剑|长剑"],
+  ["戒指","物品","戒指主约定和圆满。感情上有承诺的意头，好事要成圈了。","金戒指|钻戒"],
+  ["钱包","物品","钱包主财库。包里满，主进账；包丢了，提醒你看好财物、记好账。","皮包|手包|背包"],
+  ["梯子","物品","梯子主步步高升。一级一级往上走 — 你的上升路，是稳的。","爬梯|楼梯"],
+  ["床","物品","床主休息和家。梦到床，是身体在喊你：把觉睡好，养足精神再战。","床铺|睡床"],
+  ["门","物品","门主出入和机会。门开着，主路路通；门关着，是此路暂不通 — 换一扇门，就是新路。","大门|开门|关门|房门"],
+  ["窗户","物品","窗主眼界和透气。窗打开了，心里也敞亮了 — 闷气散，好运进。","窗|开窗"],
+  ["墙","物品","墙主阻碍，也主依靠。墙倒了，是阻碍消除；墙裂了，提醒你修补根基，慢慢来。","墙壁|围墙|墙倒"],
+  ["房子","建筑","房子主家宅，也主你的内心。房子宽敞，主心宽；老房子，主怀旧和根基 — 根深，才叶茂。","房屋|住宅|老房子"],
+  ["新房","建筑","新房主新开始、新阶段。家宅有喜，你的日子要翻新篇了。","新房子"],
+  ["买房","建筑","买房主安家的心愿，也主手头有大安排。量力而行，稳稳当当把家安下来，就是好梦成真。","买房子|置业"],
+  ["老家","建筑","老家主根和牵挂。抽空回老家看看，或给老家的亲人打个电话，心就安了。","故乡|家乡|回老家"],
+  ["学校","建筑","学校主学习和考运，也主回到年轻时的心情。近来学什么都快，考什么都顺。","校园|上学的地方"],
+  ["医院","建筑","医院主健康提醒。梦到去医院，多半是身体在轻轻敲你：安排一次体检，查了就安心。","看病的地方|诊所"],
+  ["寺庙","建筑","寺庙主清净和庇护。心里乱的时候，去安静的地方坐一坐，心就定了。","庙|寺|庙宇"],
+  ["坟墓","建筑","别怕 — 老辈说梦坟主「分」，有升迁进财的意头；更多时候，是提醒你心里惦记先人，逢年过节上炷香，念想到了就好。","坟|坟地|墓地|上坟"],
+  ["棺材","建筑","棺同「官」、材同「财」 — 民间老话，这是升官发财的头等吉象。梦到棺材，多主有进账或晋升的好消息，放心收下。","棺|棺木"],
+  ["火车站","建筑","车站主启程和等待。你等的那班车，快进站了 — 准备好行李，别误了点。","车站|站台"],
+  ["电梯","建筑","电梯主起落。升，是进；降，是稳 — 都是在运行，别慌，站稳扶好。","升降机"],
+  ["厕所","建筑","厕所主排浊。把烦心事排出去，人就轻松了 — 这几天适合断舍离。","茅房|卫生间"],
+  ["厨房","建筑","厨房主家里的烟火气。锅气旺，家气旺 — 好好吃饭的人，运气不会差。","灶台|做饭的地方"],
+  ["飞","行为","飞主志向和自由。飞得越高，看得越远 — 你的格局，正在打开。慢慢飞，别怕高。","飞翔|飞起来|会飞"],
+  ["游泳","行为","游泳主如鱼得水。在你擅长的领域里，你是游刃有余的 — 放开手脚。","游水|泅水"],
+  ["跑步","行为","跑步主追赶和进度。你在为目标加速 — 别忘了喘口气，跑长跑的人赢在节奏。","奔跑|赛跑"],
+  ["跌倒","行为","跌倒主小挫折。提醒你脚下留神 — 慢一点，没关系，爬起来拍拍土继续走。","摔倒|摔跤|滑倒"],
+  ["被追","行为","被追赶，主压力在身后。其实停下来面对它，你会发现它没那么可怕。","追赶|被人追|逃跑"],
+  ["打架","行为","打架主内心的冲突和火气。醒来把火压一压 — 现实里，赢了道理比赢了架重要。","斗殴|动手"],
+  ["吵架","行为","吵架主有话想说开。心里憋着的话，找个合适的时候，平心静气说出来。","争吵|拌嘴"],
+  ["哭","行为","梦里哭，多半是反的：主喜事将近。委屈在梦里哭出去，好运在现实里进来。","哭泣|流泪|大哭"],
+  ["笑","行为","笑主开心和释然。笑出声的梦，醒来一整天都轻快 — 好心情就是好运气。","大笑|微笑"],
+  ["唱歌","行为","唱歌主抒发和人缘。你的好嗓子 — 也就是你的真本事 — 是时候亮出来了。","歌唱|唱曲"],
+  ["跳舞","行为","跳舞主喜庆和韵律。日子过出了节奏感，接下来会越过越顺。","舞蹈|舞"],
+  ["结婚","行为","结婚主成事和结合。不一定是婚事 — 凡是谈成、签成、合成的好事，都算这一象。","成亲|婚嫁|办喜事"],
+  ["离婚","行为","离婚主翻篇和独立。旧阶段结束，新阶段开始 — 别多想，是人生在换季。","分手|离异"],
+  ["生孩子","行为","生孩子主新计划、新成果要落地。瓜熟蒂落，你盼的那件事要成了。","生产|分娩|生娃"],
+  ["怀孕","行为","怀孕主孕育期。你酝酿的事还在长 — 耐心点，等它成形，急不得。","有喜|怀胎"],
+  ["吃饭","行为","吃饭主口福和团聚。吃得香，日子香；和谁吃，比吃什么更要紧。","用餐|进餐|吃席"],
+  ["喝水","行为","喝水主滋润，小需求得到满足。小事顺心，就是日子的小确幸。","饮水|口渴"],
+  ["做饭","行为","做饭主操持和付出。你为这个家忙里忙外 — 放心，有人记在心里。","做菜|下厨|煮饭"],
+  ["购物","行为","购物主需求和犒劳。给自己买点好的没错，量力而行，开心最要紧。","买东西|逛街|买衣服"],
+  ["借钱","行为","借钱主周转和人情。借出借入都留个字据 — 亲兄弟明算账，感情才长久。","借债|欠钱|要债"],
+  ["考试","行为","考试主被检验的压力。你在意自己的表现 — 准备好的人，不怕考。平常心，就是超常发挥。","考场|答题|测验"],
+  ["搬家","行为","搬家主变动和新环境。动一动、换换气 — 很多时候，挪个地方就是转个运。","迁居|搬新家"],
+  ["旅行","行为","旅行主见世面、换心情。计划中的那趟出行，会顺顺利利，收获满满。","旅游|出游|远行"],
+  ["迷路","行为","迷路主方向未明。先停下来，问问路、想想清楚 — 停一停，不是输。","走失|找不到路"],
+  ["回家","行为","回家主归根和安心。不管走多远，家永远是你的底气。","归家|回乡"],
+  ["拥抱","行为","拥抱主和解和温暖。有人和你一条心 — 这份暖，值得你珍惜。","抱抱|相拥"],
+  ["握手","行为","握手主合作和达成一致。生意能谈成，嫌隙能解开 — 伸手，就是和气。",""],
+  ["礼物","行为","收到礼物主惊喜和情意，有人惦记着你；送出礼物主付出，你的心意会被稳稳收到。","送礼|收礼|礼品"],
+  ["开车","行为","开车主掌控。方向盘在你手里，路你说了算；若开得太快，是提醒你稳一点、慢一点。","驾车|开汽车"],
+  ["坐车","行为","坐车主顺风和借力。搭上这班车，省力到达 — 你的贵人，就是拉你一把的人。","乘车|搭车"],
+  ["赶车","行为","赶车主怕错过的心情。提醒你：凡事提前出门，从容的人，运气都不会差。","赶飞机|赶火车|误车"],
+  ["流星","神奇","流星主许愿和短暂的机会。愿望要说出口，机会要伸手抓 — 慢了，就划过去了。","陨星"],
+  ["僵尸","神奇","僵尸主过时的烦恼又冒头。处理掉就好 — 它追不上一个好好生活的人。","丧尸"],
+  ["宝藏","神奇","宝藏主你的本事和积蓄要被看见了。藏不住的光，终究要亮出来。","挖宝|宝物"],
+  ["中奖","神奇","中奖主盼头。日子有盼头是好事 — 不过现实里小赌怡情，盼头要落在正事上。","彩票|中彩票|抽奖"],
+  ["升职","神奇","升职主被看见和认可。你的努力快有回音了 — 沉住气，该来的会来。","晋升|升官|提拔"],
+  ["回到小时候","神奇","回到小时候，主怀旧和初心。想一想：你最初想要的，到底是什么？想起了，路就直了。","童年|儿时"],
+  ["世界末日","神奇","末日主大翻篇的焦虑。多半是压力太大 — 旧的结束，新的才开始。睡个好觉，天还是那片天。","末日|天塌"]
+  ];
+  function jmFind(q){
+    q=(q||'').replace(/\s/g,'');
+    if(!q)return[];
+    var exact=[],part=[];
+    for(var i=0;i<JM.length;i++){
+      var e=JM[i],keys=[e[0]].concat(e[3]?e[3].split('|'):[]);
+      var hit=0;
+      for(var j=0;j<keys.length;j++){
+        if(q===keys[j]){hit=2;break;}
+        if(q.indexOf(keys[j])>=0||keys[j].indexOf(q)>=0){hit=1;}
+      }
+      if(hit===2)exact.push(e);else if(hit===1)part.push(e);
+    }
+    return exact.concat(part).slice(0,6);
+  }
+  function jmRender(q){
+    var out=document.getElementById('jm-out');
+    var res=jmFind(q);
+    if(!res.length){
+      out.innerHTML='<p class="note">「'+q+'」这个词我暂时还没收进梦库（现在收了 '+JM.length+' 条）。换个更常见的说法试试 — 比如梦见的东西、动物、天气，或者点上面大家常查的那几个。这个词你也可以私信我，我替你解，也顺手把它补进库里。</p>';
+      return;
+    }
+    var h='';
+    for(var i=0;i<res.length;i++){
+      var e=res[i];
+      h+='<div class="sharecard"><div style="text-align:center"><div style="font-size:12px;letter-spacing:2px">周公解梦 · '+e[1]+'</div>'
+      +'<div style="font-size:26px;font-weight:700;margin:6px 0">梦见'+e[0]+'</div></div>'
+      +'<div>'+e[2]+'</div>'
+      +'<div style="margin-top:10px;font-size:12px">周公解梦 · thyong-glitch.github.io</div></div>';
+    }
+    h+='<p class="note">解梦是老辈传下来的说法，各家略有出入，仅供参考娱乐。梦是提醒不是判决 — 真有心事解不开，点「私信」找我，慢慢聊。</p>';
+    out.innerHTML=h;
+  }
+  function jmCheck(){jmRender(document.getElementById('jm-q').value);}
+  function jmQuick(w){document.getElementById('jm-q').value=w;jmRender(w);}
+  </script>
+</div>
   <div class="tpanel" id="tool-ziwei">
   <h2>免费自助排盘 · 紫微斗数</h2>
-  <p class="intro">紫微斗数是古人用星宿排出的一张「人生地图」：用你的<b>农历</b>生日和时辰，排出十二个宫位 — 命宫看性格、财帛宫看财运、夫妻宫看感情，每个宫管人生一方面。填好当场立盘；看不懂没关系，点 Message 私信我帮你解。不记得农历生日？我帮你换算。</p>
+  <p class="intro">紫微斗数是古人用星宿排出的一张「人生地图」：用你的<b>农历</b>生日和时辰，排出十二个宫位 — 命宫看性格、财帛宫看财运、夫妻宫看感情，每个宫管人生一方面。填好当场立盘；看不懂没关系，点「私信」找我帮你解。不记得农历生日？我帮你换算。</p>
   <div class="calc">
     <label>农历出生年</label>
     <input type="number" id="zw-year" min="1900" max="2100" placeholder="例如 1981">
@@ -677,7 +1747,7 @@ main{position:relative;z-index:1}
   out+='<div style="margin:14px auto;padding:18px 14px;max-width:340px;text-align:center;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018"><div style="font-size:12px;letter-spacing:2px;color:#2A2018">你的主命数 · 截图分享</div><div style="font-size:40px;font-weight:700;margin:4px 0">'+main+'</div><div style="color:#2A2018">'+GIST[main]+'</div><div style="margin-top:10px;font-size:12px;color:#2A2018">人生数字密码 · thyong-glitch.github.io</div></div>';
   out+='<p style="text-align:center"><b>出生九宫格</b>（亮起的是你生日里有的数字）</p>'+gh;
   if(missing.length){out+='<p>你缺的数字：<b>'+missing.join('、')+'</b> — 缺数不是坏事，是这辈子要慢慢补的功课：'+missing.map(function(n){return n+'（'+MISS[n]+'）';}).join('；')+'。</p>';}
-  out+='<p class="note">数字密码是西洋民俗简法，仅供参考娱乐；想细看你的盘，点 Message 私信我。</p>';
+  out+='<p class="note">数字密码是西洋民俗简法，仅供参考娱乐；想细看你的盘，点「私信」找我。</p>';
   box.innerHTML=out;
   });
   })();
@@ -739,18 +1809,169 @@ main{position:relative;z-index:1}
   var h=numCard(a,'');
   var b=analyseNum(document.getElementById('num-b').value);
   if(b)h+=numCard(b,'对比号码');
-  h+='<p class="note">算法：取尾号四位 ÷ 80 取余查 81 数理，再配数字磁场八星。各家版本略有出入，仅供参考娱乐。想细看命盘，点下面 Message 私信我。</p>';
+  h+='<p class="note">算法：取尾号四位 ÷ 80 取余查 81 数理，再配数字磁场八星。各家版本略有出入，仅供参考娱乐。想细看命盘，点下面「私信」找我。</p>';
   out.innerHTML=h;
   }
   </script>
   </div>
+<div class="tpanel" id="tool-xingming">
+  <h2>免费自助试算 · 姓名测试</h2>
+  <p class="intro">五格剖象看名字：天格、人格、地格、外格、总格，再配 81 数理和三才。输入全名（2–4 个字，支持复姓），笔画按康熙字典算 — 这是姓名学的老规矩。</p>
+  <div class="calc">
+    <label>姓名（2–4 个汉字）</label>
+    <input type="text" id="xm-name" maxlength="6" placeholder="例如：杨忠兴">
+    <button class="btn" onclick="xmCheck()">算五格</button>
+    <div class="result" id="xm-out"></div>
+  </div>
+  <script>
+  // 常用字康熙笔画/结构/五行/部首表 — 数据来源：康熙字典笔画表（shunshi-kangxi-core 数据集，离线核对生成）
+// 格式：字+康熙笔画+结构码+五行码+部首，用 | 分隔。结构码：0独体 1上下 2左右 3上中下 4左中右 5全包围 6半包围 7品字 8穿插 9其他。五行码：0木 1火 2土 3金 4水，空=未定。
+// 收录 1241 个常用字。
+var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一|上0313一|下0314一|不0414一|丑1701一|且0503一|世0503一|丘0500丿|业1310一|东0800一|丝1213一|两0811一|个1012人|中0481丨|丹0401丿|为0901丶|主0513丶|丽1911一|乃0291丿|么1414丿|义1390丶|之0411丶|乌1091丿|乐1501丿|乖0880丿|九0200丿|也0302乙|习1194乙|乡160x乙|书1003乛|买1214乙|了0211乛|争0813刀|事0803亅|二0211二|于0302二|云1214二|亓0410二|五0410二|亚0812二|些0713二|亢0410亠|产1113亠|亮0911亠|亲1610亠|人0203人|亿1522亻|什0423亻|仁0423亻|仇0423亻|仉0421亻|今0410人|从1121人|他0521亻|代0521亻|令0511人|以0502人|仪1520亻|们1024亻|仲0621亻|件0620亻|任0623亻|伊0622亻|伏0624亻|伐0624亻|会1314人|伞1213人|伟1122亻|传1321亻|伤1323亻|伯0724亻|似0722亻|但0721亻|位0722亻|低0721亻|住0721亻|佑0722亻|体2321亻|何0720亻|佘0713人|余0712人|作0723亻|佟0721亻|你072x亻|佳0820亻|佴0821亻|使0823亻|侯0924亻|便0924亻|俊0921亻|俟0923亻|信0923亻|俭1520亻|倒1021亻|候1024亻|借1023亻|倩1023亻|假1120亻|做1123亻|偶1120亻|傅1224亻|像1423亻|儿0823儿|兄0514儿|先0613儿|光0611儿|克0710十|兔0893刀|全0611入|八0204八|公0410八|六0411八|兰2310丷|共0610八|关1910丷|兴1534八|其0810八|具0810八|内0481冂|冈0894冂|再0613冂|写1514冖|军0910冖|农1381冖|冬0511夂|冯1224冫|冰0624冫|决0824冫|况0924冫|冶0724冫|冷0724冫|净1224冫|准1024冫|凉1024冫|凝1624冫|几1200几|凡0394几|凤1494几|凶0694凵|出0513凵|刀0293刀|分0414|切0423刀|列0623刂|刘1523刂|刚1023刂|利0723刂|别0723刂|到0823刂|制0823刂|刻0823刂|前0913刂|剑1523刂|剧1523刂|剪1113刀|力0281力|办1684力|功0520力|加0520力|动1121力|勇0912力|勤1320力|包0594勹|化0424亻|北0524匕|匙1193匕|医1892匚|十0203十|千0313十|午0411十|半0514十|华1414十|单1211十|卖1514十|南0911十|博1224十|卜1704卜|卢1611卜|卧0820卜|卫1512卩|危0694厄|却0920卩|卿1140卩|厂1502厂|厅2592厂|历1692厂|厕1292厂|厚0992厂|原1092厂|厦1392厂|厨1592厂|去0510厶|又0202又|及0400又|友0492又|双1823又|反0494又|发1204又|叔0823又|取0823又|受0813又|变2314又|口0300口|古0510口|只0511口|叫0520口|可0590口|台0511口|史0503口|右0592口|叶1522口|号1314口|司0593口|吃0621口|各0610口|合0614口|吉0610口|吊0611口|同0691口|名0614口|后0694口|向0694口|吕0711口|吗1324口|君0790口|吧0724口|听2221口|吴0710口|呀0722口|告0710口|员1012口|呢0820口|周0893口|味0824口|呼0824口|命0814口|和0824口|咏0822口|咖082x口|咸2094口|哀0932口|哈0924口|响2224口|哥1010口|哪1021口|哭1010口|哲1011口|唐1091口|唱1123口|商1113口|啊1122口|啡1124口|啤112x口|善1213口|喜1214口|嘉1410口|嘴1520口|四0553囗|回0654囗|因0652囗|团1451囗|园1352囗|围1252囗|国1150囗|图1451囗|圆1352囗|土0312土|在0692土|地0622土|场1222土|坏1922土|坐0782土|块1322土|垂0832土|垚0912土|城1022土|塑1312土|墨1512土|壤2022土|士0313士|声1713士|壳1210士|处1193夂|夏1011夂|外0520夕|多0611夕|夜0812夕|够1124夕|大0381大|天0411大|太0491大|夫0484大|失0523大|头1601大|夹0780大|奕0910大|套1011大|女0301女|奶0521女|她0621女|好0624女|如0623女|妇1124女|妈1324女|妍0724女|妹0824女|妻0813女|始0823女|姐0821女|姑0820女|姚0922女|姜1910女|姣0920女|姨0922女|姬0920女|娅1122女|娜1021女|娟1020女|娣1021女|娥1024女|娴1522女|婆1114女|婉1122女|婕1120女|婴1712女|婵1523女|婷1221女|婿1223女|媛1221女|媳1323女|子0304子|孔0424子|字0614子|孙1024子|孝0794子|孟0814子|季0814子|学1634子|孩0924子|宁1411宀|它0511宀|宇0612宀|安0612宀|宋0713宀|完0712宀|宗0813宀|官0810宀|宙0813宀|定0811宀|宜0810宀|实1413宀|客0910宀|室0913宀|宫1013宀|宰1013宀|害1014宀|家1010宀|容1012宀|宽1510宀|宾1414宀|宿1113宀|寇1110宀|富1214宀|寒1214宀|对1421寸|导1611寸|寿1493寸|将1121寸|尉1122寸|小0303小|少0413小|尔1411小|尝1410小|就1221尢|尹0482尸|尺0401尸|居0890尸|屋0992尸|屠1291尸|山0302山|屿1722山|岁1312山|岚1212山|岛1092山|岳1712山|峡1022山|崔1112山|川0303川|工0300工|左0591工|巧0520工|巨0500工|巫0781工|己0302己|已0300己|巾0300巾|市0513巾|布0594巾|帅0923巾|师1023巾|希0714巾|帐1121巾|帘1911巾|帝0911巾|带1131巾|席1093巾|常1113巾|帽1224巾|干0300干|平0584干|年0601干|并081x干|庆1592广|床0792广|应1792广|底0892广|店0892广|康1192广|廖1492广|延0792廴|建0990廴|开1210廾|弟0711弓|张1121弓|弱1023弓|强1120弓|归1820彐|当1311彐|彭1224彡|影1522彡|往0822彳|很0924彳|律0921彳|徐1023彳|徒1021彳|得1123彳|微1324彳|德1521彳|心0401心|必0581心|忍0711心|志0711心|忘0711心|忙0721忄|忠0811心|快0821忄|念0811心|怎0911心|怒0911心|怕0921忄|思0911心|怡0921忄|急0911心|总1711心|恨1021忄|恭1010小|恶1211心|恼1321忄|悦1121忄|您1111心|悲1211忄|情1221忄|惜1221忄|想1311心|愁1311心|意1311心|愚1311心|感1311心|愿1491心|慕1514小|慢1521忄|慧1511心|懿2221心|戎0693戈|戏1723戈|成0793戈|我0703戈|或0893戈|战1623戈|戚1193戈|戴1893戈|户0414户|房0894户|所0823户|扁0994户|手0403手|才0403扌|打0621扌|托0721扌|找0821扌|把0824扌|护2124扌|担1721扌|拉0921扌|拓0921扌|拱1020扌|拿1011手|指1023扌|掌1213手|接1221扌|推1223扌|提1321扌|摩1594手|摸1524扌|收0624攵|改0720攵|放0824攵|政0821攵|敌1521攵|敏1124攵|整151x攵|文0414文|斗0401斗|料1021斗|新1323斤|方0414方|旁1014方|旅1021方|无1214一|日0401日|早0611日|时1021日|昃0811日|昆0811日|昊0811日|明0821日|易0811日|星0911日|春0911日|昨0921日|昭0921日|是0911日|晋1011日|晓1621日|晚1121日|晨1111日|晴1221日|晶1211日|智1211日|暑1311日|暗1321日|曲0600曰|更0710曰|曹1013曰|曾1213曰|最1210曰|月0400月|有0692月|朋0824月|服0724月|朗1121月|望1114月|朝1223月|木0400木|未0500木|本0500木|朱0600木|朴1620木|机1620木|杆0720木|李0710木|杏0710木|村0720木|杜0720木|条1110木|来0800木|杨1320木|杰1210木|松1820木|板0820木|枕0820木|林0820木|果0880木|枝0820木|枣1210木|枫1320木|柏0920木|柔0910木|柜1820木|柠1820木|柰0910木|柱0920木|柳0920木|柿0820木|栋1220木|树1620木|栗1010木|校1020木|样1520木|核1020木|根1020木|桂1020木|桃1020木|桌1010木|桔1020木|桥1620木|梁1110木|梅1120木|梓1120木|梦1410木|梨1110木|梯1120木|梳1120木|棉1220木|棋1220木|森1210木|椅1220木|椰1320木|楂1320木|楚1310木|楼1520木|榴1420木|樱2120木|橙1620木|檬1820木|次0623欠|欢2224欠|欣0820欠|欧1522欠|歌1420欠|正0513止|此0623止|步0714止|武0894止|段0921殳|殷1022殳|母0404母|每0714母|毓1321母|比0404比|毛0414毛|民0504氏|气1030气|水0444水|永0504水|汐0724氵|汛0724氵|汝0724氵|江0724氵|汤1324氵|汪0824氵|汽0824氵|沈0824氵|沙0824氵|没0824氵|河0924氵|油0924氵|治0924氵|泉0914水|泊0924氵|法0924氵|波0924氵|泼1624氵|泽1724氵|洁1624氵|洋1024氵|洪1024氵|活1024氵|流1024氵|浅1224氵|浊1724氵|测1324氵|浩1124氵|浪1124氵|海1124氵|涂1324氵|涛1824氵|液1224氵|涵1224氵|淡1224氵|深1224氵|淳1224氵|淼1214水|清1224氵|渊1224氵|温1424氵|港1324氵|渴1324氵|湖1324氵|湾2624氵|源1424氵|溪1424氵|满1524氵|滢1924氵|漆1524氵|漕1524氵|漠1524氵|潘1624氵|潜1624氵|潮1624氵|澜2124氵|澹1724氵|濮1824氵|瀑1924氵|火0411火|灯1621火|灰0691火|点1711灬|烛1721火|烟1321火|烦1321火|热1511灬|焦1211灬|焱1211火|然1211灬|照1311灬|熊1411灬|熙1311灬|燕1631灬|爬0892爪|爱1312爫|父0414父|爷1312父|爸0814父|爽1183爻|片0404片|牙0400牙|牛0400牛|牟0614牛|物0824牜|犇121x牛|狐0924犭|狗0920犭|狸1121犭|狼1121犭|猪1621犭|猫1624犭|猴1320犭|玄0514玄|率1113玄|玉0592玉|王0412王|玛1522王|玩0922王|环1822王|现1224见|玲1022王|玻1022王|珀1022王|珊1022王|珍1022王|珠1122王|理1222王|琥1322王|琦1322王|琬1322王|琰1322王|琳1322王|琴1312王|琼2022王|瑗1422王|瑙1422王|瑚1422王|瑞1422王|瑶1522王|瑾1622王|璃1622王|璐1722王|璧1812玉|瓜0500瓜|瓷1112瓦|甜1121甘|生0503生|用0592用|甫0794用|田0502田|由0502田|申0502田|电1382田|男0712田|画1212田|界0912田|痒1192疒|痛1291疒|瘦1593疒|白0503白|百0613白|的0823白|皇0913白|皓1223白|皮0504皮|盈0914皿|盐2412皿|盖1610皿|直0811目|相0920目|眉0994目|看0910目|真1013目|眼1120目|着1593目|睛1320目|睡1323目|督1311目|睿1433目|知0821矢|短1221矢|矮1322矢|石0592石|码1522石|研0922石|砚1222石|确1522石|磊1512石|礼1821礻|社0823礻|祖1023礻|神1023礻|祥1123礻|祸1424礻|禄1321礻|福1424礻|离1911忄|秀0710禾|秋0920禾|科0920禾|秒0920禾|秤1020禾|秦1010禾|称1420禾|程1220禾|究0712穴|空0812穴|穿0912穴|窄1012穴|窗1212穴|窝1412穴|立0511立|站1021立|章1111立|端1421立|竹0620竹|笑1010竹|笔1210毛|笪1110竹|第1110竹|等1210竹|筒1210竹|答1210竹|筠1310竹|签1910竹|算1410竹|管1410竹|箭1510竹|箱1510竹|米0600米|粉1020|粽1420米|精1420米|糕1620米|糖1620米|素1013糸|紧1410糸|紫1113糸|累1111糸|红0924纟|约0922纟|级1020纟|纨0921纟|纪0920纟|纯1023纟|纸1023纟|线1523纟|经1320纟|结1220纟|给1220纟|绸1423纟|绿1421纟|缑1524纟|缸0920缶|罗2011罒|罪1410罒|羊0612羊|羌0890八|美0914八|群1320羊|羽0622羽|翔1222羽|翠1413羽|翡1414羽|老0691耂|者1091耂|而0613而|耳0604耳|聪1724耳|肉0601肉|肌0820月|肖0910月|肚0922月|肝0920月|肠1523月|肤1724月|肩1090月|育1012月|肺1024月|肾1413月|胃1112月|背1114月|胖1124月|胡1122月|胱1220月|胸1223月|能1221月|脏2323月|脑1521月|脖1324月|脚1520月|脸1921月|腰1521月|腾2021月|腿1623月|膀1624月|膝1723月|臂1914月|臣0603臣|自0601自|臭1014自|致0921至|舅1310臼|舌0613舌|舍0813舌|舒1223舌|舞1414夕|船1123舟|良0711艮|色0613色|艳2422色|艺2110艹|芒0910艹|芝1010艹|芥1010艹|芬1010|花1010艹|芳1010艹|芸1010艹|苍1610艹|苏2210艹|苑1110艹|英1110艹|苹2210艹|范1510艹|茗1210艹|茜1210艹|茶1230艹|草1210艹|荒1210艹|荔1210艹|荣1410艹|荷1310艹|莉1310艹|莎1310艹|莓1310艹|莫1310艹|莲1710艹|莺2110艹|菁1410艹|菊1410艹|菜1410艹|菠1410艹|菲1410艹|萄1410艹|萍1410艹|萝2510艹|萧1810艹|葛1510艹|葡1510艹|董1510艹|蒋1710艹|蓉1610艹|蓓1610艹|蓝2010艹|蔡1710艹|蕉1810艹|蕊1810艹|薄1910艹|薇1910艹|薛1910艹|藏2010艹|虎0894虍|虑1591虍|虚1294虍|虞1391虍|虹0920虫|虾1524虫|蚁1920虫|蚂1624虫|蚊1024虫|蚕2413虫|蛇1123虫|蛋1111虫|蛙1222虫|蛛1223虫|蜂1324虫|蜘1423虫|蜜1414虫|蝇1920虫|蝴1522虫|蝶1521虫|融1622虫|蟹1910虫|血0614血|行0624行|街1240行|衣0612衣|表0914一|衰1033亠|袁1012土|袜2121衤|被1124衤|裙1320衤|裤162x衤|裳1411衣|西0613覀|要0912覀|覃1210覀|见0700见|观2520见|视1223见|觉2030见|解1320角|认1423讠|让2421讠|记1020讠|讲1720讠|许1120讠|论1521讠|识1923讠|词1223讠|诗1323讠|诚1423讠|话1322讠|该1320讠|语1420讠|说1423讠|诸1623讠|诺1621讠|读2221讠|谁1523讠|调1521讠|谢1723讠|谦1720讠|谭1921讠|谯1923讠|谷0700谷|豆0700豆|豌1520豆|象1233豕|豪1414豕|豹1024豸|贝0704贝|贞0911贝|财1023贝|贤1510贝|败1124贝|贫1114贝|贱1520贝|贵1210贝|费1212贝|贺1214贝|贾1314贝|赏1513贝|赖1621贝|赫1421赤|走0713走|赶1490走|起1090走|超1293走|越1292走|趾1123足|跋1224足|跑1224足|跟1320足|路1321足|跳1321足|身0703身|躺152x身|车0703车|轩1022车|转1821车|轮1521车|轻1420车|轿1920车|辉1524车|辕1722车|辰0792辰|辱1013辰|边2294辶|过1690辶|运1692辶|近1190辶|还2094辶|这1491辶|进1591辶|远1792辶|连1491辶|迟1893辶|迩2191辶|送1393辶|造1493辶|逸1592辶|遐1692辶|道1691辶|邓1922阝|那1122阝|邱1222阝|邵1222阝|邹1722阝|邻1922阝|郑1922阝|郝1422阝|部1522阝|郭1522阝|都1622阝|鄢1822阝|酒1023酉|酱1813酉|醋1523酉|醒1623酉|里1311里|重0901里|金0813金|鑫2413金|针1023钅|钟2023钅|钢1623钅|钥2523钅|钦1223钅|钱1623钅|铁2123钅|铜1423钅|铝1523钅|银1423钅|锡1623钅|锣2723钅|锦1623钅|镜1923钅|长0801长|门0804门|闫119x门|问1193门|闰1291门|闲1294门|间1290门|闻1494门|闾1593门|阎1690门|阙1893门|队1722阝|阳1722阝|阴1622阝|阵1522阝|阶1722阝|阿1322阝|附1322阝|陆1622阝|陈1622阝|院1522阝|险2122阝|陶1622阝|隧2122阝|难1920隹|雁1290隹|雕1623隹|雨0814雨|雪1114雨|零1314雨|雷1314雨|雾1914雨|需1414雨|霄1514雨|霜1714雨|霞1714雨|霭2414雨|露2014雨|青0813青|静1623青|面0910面|革0900革|鞋1522革|韩1724韦|韵1922音|顺1223页|须1223彡|顾2120页|领1421页|颖1620页|题1891页|颛1823页|风0994风|飘2021风|飞0904飞|食0913飠|饭1324饣|饺1520饣|饼1524饣|饿1620饣|馆1720饣|馒2024饣|首0913首|香0914香|馥1824香|馨2013香|马1094马|驷1523马|驹1520马|骂1614马|验2320马|骏1723马|骨1010骨|高1030高|魏1820鬼|鱼1134鱼|鲜1724鱼|鳞2324鱼|鸟1192鸟|鸡1820鸟|鸣1424鸟|鸭1622鸟|鸿1724鸟|鹅1820鸟|鹏1924鸟|鹤2124鸟|鹿1191鹿|麒1920鹿|麟2321鹿|麻1194麻|黄1232黄|黎1511黍|黑1214黑|黛1714黑|鼓1320鼓|鼠1313鼠|鼻1414鼻|龙1681龙|龚2210龙|龟1613刀";
+
+  var KXX={};
+  (function(){var p=KX_PACKED.split('|');for(var i=0;i<p.length;i++){var e=p[i];KXX[e.charAt(0)]=parseInt(e.substr(1,2),10);}})();
+  /* 81 数理：[档次 2吉 1半吉 0凶, 一句白话]（断语原创；分级为通行熊崎式，本站自定） */
+  var N81=[null,
+  [2,'开天辟地的一数，万事的开头 — 有领头、创始的劲。'],
+  [0,'两仪未分，根基未稳 — 做事先打底，急不得。'],
+  [2,'阴阳调和，生机萌发 — 事情容易起头，人缘也跟着来。'],
+  [0,'四象待定，进展未明 — 宜守不宜攻，等局势看清再动。'],
+  [2,'五行俱全，福禄自来 — 稳当踏实，是一数里的好底子。'],
+  [2,'六合和顺，贵人相扶 — 做事有人帮，路走得顺。'],
+  [2,'七政之数，刚毅果断 — 有冲劲，拿得起主意。'],
+  [2,'八卦之数，意志如铁 — 认准的事能坚持到底。'],
+  [0,'九数极阳，反易生变 — 势头太满时，留一分余地。'],
+  [0,'十数归零，盛极转空 — 到顶就要收，守成比扩张重要。'],
+  [2,'十一位居中，稳步向前 — 不急不躁，福气慢慢攒。'],
+  [0,'十二数根基浅 — 靠山不稳，自己要多留一手准备。'],
+  [2,'十三数智略过人 — 脑子活、点子多，适合靠智慧吃饭。'],
+  [0,'十四数起伏偏多 — 亲缘助力有限，凡事靠自己，心里先有数。'],
+  [2,'十五数福寿之象 — 敦厚得众，是一数里的厚福。'],
+  [2,'十六数重仁厚德 — 人和为贵，贵人多半是自己攒下的。'],
+  [1,'十七数刚强过头易折 — 有劲是好事，学会转弯更长久。'],
+  [2,'十八数威权显达 — 有担当、能服众，适合挑担子。'],
+  [0,'十九数风云多变 — 起伏大，心态要稳，熬过去就是路。'],
+  [0,'二十数虚空偏多 — 想法多、落地少，先把一件小事做成。'],
+  [2,'二十一数明月当空 — 独立自主，前程有光。'],
+  [0,'二十二数秋草逢霜 — 一时受挫是常事，根还在，春天会回来。'],
+  [2,'二十三数旭日东升 — 势头向上，名气和机会一起来。'],
+  [2,'二十四数白手起家 — 靠自己打拼，能攒下实实在在的家业。'],
+  [2,'二十五数英俊刚毅 — 才气和硬气都有，注意别太倔。'],
+  [1,'二十六数波澜起伏 — 人生多故事，起伏里练心态。'],
+  [1,'二十七数欲望偏盛 — 想要的多，先学会取舍。'],
+  [0,'二十八数漂泊之象 — 奔波难免，落脚处要早点定下来。'],
+  [2,'二十九数智谋兼备 — 想要的能靠脑子挣回来。'],
+  [1,'三十数吉凶参半 — 一步天堂一步稳，关键看选择。'],
+  [2,'三十一数勇往直前 — 有胆有谋，团队里容易出头。'],
+  [2,'三十二数侥幸多望 — 运气不错，更难得的是能把握住。'],
+  [2,'三十三数旭日升天 — 家门隆昌，势头正旺。'],
+  [0,'三十四数破家之象 — 提醒：守财守和气，大决定先缓三天。'],
+  [2,'三十五数温和平安 — 平平淡淡里有长久的福气。'],
+  [0,'三十六数义侠之数 — 讲义气是好事，量力而行更长久。'],
+  [2,'三十七数权威显达 — 说话有分量，做事有担当。'],
+  [1,'三十八数意志薄弱些 — 有才艺，贵在坚持。'],
+  [2,'三十九数富贵之象 — 头脑和运气都在，守得住就是福。'],
+  [1,'四十数起伏不定 — 浮沉是常态，稳住心神最重要。'],
+  [2,'四十一数德高望重 — 以德服人，路越走越宽。'],
+  [1,'四十二数博达多能 — 懂的多，更要专一门。'],
+  [0,'四十三数外强中干之戒 — 面子之外，里子要跟上。'],
+  [0,'四十四数愁眉难展之戒 — 先解开心结，事才解得开。'],
+  [2,'四十五数顺风扬帆 — 做事顺手，正是进取的时候。'],
+  [0,'四十六数载沉载浮 — 起伏中求稳，别把鸡蛋放一个篮子。'],
+  [2,'四十七数开花结果 — 前面的付出，到了收获的时候。'],
+  [2,'四十八数德智兼备 — 有德有谋，适合做军师、做长辈。'],
+  [1,'四十九数吉凶难分 — 转折点上，慢一步看清楚。'],
+  [1,'五十数一成一败 — 成败交替，守住底线就不怕。'],
+  [1,'五十一数盛衰交加 — 高处时想着退路，低处时等着转机。'],
+  [2,'五十二数先见之明 — 眼光比别人早一步，就是优势。'],
+  [0,'五十三数外祥内忧之戒 — 表面顺，更要留意暗处。'],
+  [0,'五十四数多难之象 — 提醒：难关是来练人的，过了就轻了。'],
+  [1,'五十五数外美内苦之戒 — 别只顾好看，实在更重要。'],
+  [0,'五十六数浪里行舟 — 风浪大，掌稳舵，比什么都重要。'],
+  [2,'五十七数寒雪青松 — 熬得住寒冬，才有青松的体面。'],
+  [1,'五十八数晚发之象 — 大器晚成，别跟年轻人比速度。'],
+  [0,'五十九数意志不坚之戒 — 方向定了就别摇摆。'],
+  [0,'六十数黑暗无光之戒 — 最暗的时候，恰恰离天亮不远，撑住。'],
+  [2,'六十一数牡丹芙蓉 — 名利双收，人缘也好。'],
+  [0,'六十二数衰败之象 — 提醒：守旧业、养精神，等时来。'],
+  [2,'六十三数舟归平海 — 经历过风浪，终会回到安稳。'],
+  [0,'六十四数沉浮不定 — 大起大落里，保住根基最要紧。'],
+  [2,'六十五数巨流归海 — 顺遂长寿之象，福气在后头。'],
+  [0,'六十六数进退维谷之戒 — 进退都难时，先不动，等风停。'],
+  [2,'六十七数利路亨通 — 财路和人路都顺，趁势而行。'],
+  [2,'六十八数发明赋能 — 脑子好使，适合琢磨新门道。'],
+  [0,'六十九数动摇之象 — 心定了，数就不动了。'],
+  [0,'七十数残菊逢霜之戒 — 晚景更要保养，别透支。'],
+  [1,'七十一数吉凶各半 — 有得有失，平常心最难得。'],
+  [0,'七十二数阴云蔽月之戒 — 光被暂时遮住，月亮一直在。'],
+  [1,'七十三数志高力薄之戒 — 目标分大小，先够得着的那一个。'],
+  [0,'七十四数无能之象（旧称）— 提醒：不是无能，是还没找到对的舞台。'],
+  [1,'七十五数守者可安 — 守成有余，进取要看准时机。'],
+  [0,'七十六数倾覆之戒 — 根基的事，一丝都马虎不得。'],
+  [1,'七十七数半吉半凶 — 有帮也有阻，靠自己拿捏。'],
+  [1,'七十八数先盛后衰之戒 — 盛时留退路，是老智慧。'],
+  [0,'七十九数终极之数待转 — 到了尽头就是转头，柳暗花明。'],
+  [1,'八十数得而复失之戒 — 到手的要捂热，别急着炫。'],
+  [2,'八十一数万物回春 — 绕了一圈回到最好的开头，数理里的压轴好数。']];
+  function n81(v){return ((v-1)%80)+1;}
+  function gradeTxt(g){return g===2?'吉':(g===1?'半吉':'凶（提醒）');}
+  function elemOf(n){var d=n%10;if(d===1||d===2)return'木';if(d===3||d===4)return'火';if(d===5||d===6)return'土';if(d===7||d===8)return'金';return'水';}
+  function sheng(a,b){return (a==='木'&&b==='火')||(a==='火'&&b==='土')||(a==='土'&&b==='金')||(a==='金'&&b==='水')||(a==='水'&&b==='木');}
+  function ke(a,b){return (a==='木'&&b==='土')||(a==='土'&&b==='水')||(a==='水'&&b==='火')||(a==='火'&&b==='金')||(a==='金'&&b==='木');}
+  function rel(a,b){if(a===b)return'比和';if(sheng(a,b))return'相生';if(ke(a,b))return'相克';if(sheng(b,a))return'被生';return'被克';}
+  function xmCompute(strokes){
+    var n=strokes.length,sur,total=0,i;
+    for(i=0;i<n;i++)total+=strokes[i];
+    var compound=(n===4);
+    var surSum=compound?strokes[0]+strokes[1]:strokes[0];
+    var tian=surSum+(compound?0:1);
+    var given=compound?strokes.slice(2):strokes.slice(1);
+    var ren=strokes[compound?1:0]+given[0];
+    var di=0;for(i=0;i<given.length;i++)di+=given[i];
+    if(given.length===1)di+=1;
+    var wai=tian+di-ren;
+    return {tian:tian,ren:ren,di:di,wai:wai,zong:total,compound:compound};
+  }
+  function xmCheck(){
+    var out=document.getElementById('xm-out');
+    var name=(document.getElementById('xm-name').value||'').replace(/\s/g,'');
+    if(!name){out.innerHTML='<p class="note">先写上姓名，我帮你算五格。</p>';return;}
+    var chars=name.split('');
+    if(chars.length<2||chars.length>4){out.innerHTML='<p class="note">这个工具算 2 到 4 个字的名字（单姓单名、单姓双名、复姓双名）。你这个是 '+chars.length+' 个字 — 要是复姓单名或者更长的名字，点「私信」找我，我亲手帮你排。</p>';return;}
+    var strokes=[],missing=[];
+    for(var i=0;i<chars.length;i++){var v=KXX[chars[i]];if(v==null)missing.push(chars[i]);else strokes.push(v);}
+    if(missing.length){out.innerHTML='<p class="note">「'+missing.join('、')+'」不在我的康熙笔画表里（收录常用字约 1,200 个）。笔画错一画，五格全错 — 我不乱猜。你可以点「私信」找我，把名字发我，我查康熙字典亲手帮你算。</p>';return;}
+    var g=xmCompute(strokes);
+    var grids=[['天格',g.tian,'祖上与姓氏的根，管早年根基'],['人格',g.ren,'五格的中心，管性格与中年主运'],['地格',g.di,'管青年运势与根基'],['外格',g.wai,'管社交与外缘'],['总格',g.zong,'管一生总运与晚年']];
+    var rows='';
+    for(var i=0;i<grids.length;i++){
+      var gn=n81(grids[i][1]),inf=N81[gn];
+      rows+='<tr><td><b>'+grids[i][0]+'</b><br><span style="font-size:12px">'+grids[i][2]+'</span></td><td style="text-align:center;font-size:20px"><b>'+grids[i][1]+'</b> 画</td><td>数理 '+gn+' · '+gradeTxt(inf[0])+'<br><span style="font-size:13px">'+inf[1]+'</span></td></tr>';
+    }
+    var et=elemOf(g.tian),er=elemOf(g.ren),ed=elemOf(g.di);
+    var r1=rel(et,er),r2=rel(er,ed),score=0;
+    var pts={'相生':2,'被生':2,'比和':1,'相克':0,'被克':0};
+    score=pts[r1]+pts[r2];
+    var sancaiTxt=score>=4?'三才相顺 — 天、人、地配合得好，做事阻力小。':(score===3?'三才大体平稳 — 有小起伏，靠后天努力能补。':(score===2?'三才有拉扯 — 顺逆交替，心态和选择比名字更重要。':'三才克泄偏多（传统说法叫「需留意」）— 年轻时多磨一点是常事，名字只是参考，路是自己走出来的。'));
+    var h='<div class="sharecard"><div style="text-align:center"><div style="font-size:12px;letter-spacing:2px">姓名五格剖象</div>'
+    +'<div style="font-size:26px;font-weight:700;margin:6px 0">'+name+'</div>'
+    +'<div style="font-size:13px">笔画（康熙）：'+chars.map(function(c,i){return c+' '+strokes[i]+'画';}).join(' · ')+(g.compound?' · 按复姓双名算':'')+'</div></div>'
+    +'<table style="width:100%;border-collapse:collapse;margin-top:10px">'+rows+'</table>'
+    +'<div style="margin-top:10px"><b>三才配置：</b>天'+et+' · 人'+er+' · 地'+ed+'（天对人'+r1+'，人对地'+r2+'）<br>'+sancaiTxt+'</div>'
+    +'<div style="margin-top:10px;font-size:12px">姓名测试 · thyong-glitch.github.io</div></div>'
+    +'<p class="note">姓名学是传统民俗，各派分级略有出入，仅供参考娱乐。名字跟人一辈子，真正作数的还是人怎么活 — 想细看名字配不配你的八字，点「私信」找我。</p>';
+    out.innerHTML=h;
+  }
+  </script>
+</div>
   <div class="tpanel" id="tool-tarot">
   <h2>免费自助试算 · 塔罗抽牌</h2>
   <p class="intro">心里想着一个问题，点一下抽三张牌 — 过去、现在、未来，一张一个说法。塔罗看的不是定数，是方向。</p>
   <div class="calc">
     <div id="tarot-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #9A7B4F;border-radius:14px;background:rgba(154,123,79,.07);color:#6E655A">想好你的问题，点下面抽三张牌</div>
     <button id="tarot-go" type="button">抽三张牌</button>
-    <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点 Message 私信我。</p>
+    <p class="note">大阿尔卡纳 22 张 · 正位逆位都有 · 仅供参考娱乐，想细看点「私信」找我。</p>
     <p class="note" style="margin-top:14px">只想问个是非题？心里想好问题，点这个：</p>
     <button id="yn-go" type="button">Yes / No 问一句</button>
     <div id="yn-box"></div>
@@ -811,7 +2032,7 @@ main{position:relative;z-index:1}
   <div class="calc">
     <div id="gy-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #9A7B4F;border-radius:14px;background:rgba(154,123,79,.07);color:#6E655A">想好你的问题，点下面摇一签</div>
     <button id="gy-go" type="button">摇一签</button>
-    <p class="note">观音灵签是传统民俗，一签一问，仅供参考娱乐；想细解你这一签，点 Message 私信我。</p>
+    <p class="note">观音灵签是传统民俗，一签一问，仅供参考娱乐；想细解你这一签，点「私信」找我。</p>
   </div>
   <script>
   (function(){
@@ -832,6 +2053,33 @@ main{position:relative;z-index:1}
   })();
   </script>
   </div>
+<div class="tpanel" id="tool-yuelao">
+  <h2>免费自助试算 · 月老灵签</h2>
+  <p class="intro">月老灵签专问姻缘，一共一百签，签文多是古书里的现成句子。心里先想好一个感情上的问题 — 是等是追、是合是分 — 静一静，再点「摇一签」。签看方向，白话是我替你翻的。</p>
+  <div class="calc">
+    <div id="yl-box" style="margin:6px auto 12px;max-width:560px;padding:26px 14px;text-align:center;border:2px dashed #9A7B4F;border-radius:14px;background:rgba(154,123,79,.07);color:#6E655A">想好你的姻缘问题，点下面摇一签</div>
+    <button id="yl-go" type="button">摇一签</button>
+    <p class="note">月老灵签是传统民俗，一签只问一件事，仅供参考娱乐；感情的路，签只指方向，走还是两个人一起走。想细解你这一签，点「私信」找我。</p>
+  </div>
+  <script>
+  (function(){
+  var LOTS=[[1,"上上大吉","关关雎鸠，在河之洲。窈窕淑女，君子好逑。","两情相悦的好签：你心里那个人，多半也对你有意。别光等，主动一点，好事就成。"],[2,"中","落霞与孤鹜齐飞，秋水共长天一色。","景美，人却还单着。缘分还没走到你面前，先把自己的日子过漂亮，该来的会来。"],[3,"上上大吉","宗庙享之，子孙保之。","这段缘分有福气托底，长辈多半会祝福。安安稳稳走下去，能长久。"],[4,"中","斯人也，而有斯疾也！斯人也，而有斯疾也！","再好的人也有毛病和难处。能互相包容、也肯为对方改一点，这段感情才走得远。"],[5,"上","逾东家墙而搂其处子，则得妻；不搂，则不得妻。","想要姻缘，先得主动 — 不出手，就没结果。但主动归主动，方法要正大光明。"],[6,"上吉","风弄竹声，只道金佩响；月移花影，疑是玉人来。","心上人快要出现了，等待里全是期待。把耳朵竖起来，好消息不远。"],[7,"上","斯是陋室，惟吾德馨。","条件普通不打紧，品德和内涵才是真本钱。把自己修好，自然有人看见你的好。"],[8,"中上","期我乎桑中，要我乎上宫，送我乎淇之上也。","感情是热的，但总躲着藏着不是长法。想长久，就要光明正大，也让家人知道。"],[9,"下","则父母国人皆贱之。","这段感情暂时得不到身边人的祝福，压力会很大。先别一意孤行，把关系慢慢做正。"],[10,"上","有道是养儿防老，积谷防饥。","婚姻是过一辈子的事。这支签说：找个能互相扶持到老的人，现在就为将来打算。"],[11,"中平","自剪芭蕉写佛经，金莲无复印中庭。清风明月长相忆，玉管朱弦可要听？多病不胜衣更薄，宿妆犹在酒初醒。隔年违别成何事？卧看牵牛织女星。","还沉在旧回忆里，对方却已经走远。与其回头望，不如把自己照顾好，新缘分才进得来。"],[12,"中","一则以喜，一则以惧。","这段感情有甜也有愁，喜忧参半。看清现实再决定，别因一时挫折就全盘灰心。"],[13,"上","山穷水尽疑无路，柳暗花明又一村。","以为没希望的时候，转个弯就有新天地。灰心时别急着放弃，转机就在前面。"],[14,"上上","谁谓荼苦？其甘如荠。宴尔新婚，如兄如弟。","真心喜欢一个人，苦日子也过得甜。这支签主婚事和美，也提醒你珍惜眼前人。"],[15,"中","君子审礼，不可诬以奸诈。","交往要守分寸、看清人。心正的人，不会被几句花言巧语骗走。"],[16,"上上","意中人，人中意，则那些无情花鸟也情痴，一般的解结双头学并栖。","你中意的人，恰好也中意你 — 两情相悦，连花鸟都替你们高兴。好事可成。"],[17,"中","德者本也，财者末也。","挑伴侣先看人品，再看条件。把钱财摆第一的感情，根基不会稳。"],[18,"上","非独内德茂也，盖亦有外戚之助焉。","好姻缘常有亲友在中间推一把。多跟身边人往来，牵线的人可能就在其中。"],[19,"中","或十年，或七八年，或五六年，或三四年。","缘分几时到，签也说不准，只能说：急不来，但不是不来。这段时间先经营好自己。"],[20,"上","何如？子曰：可也。","你问这段姻缘行不行？月老答：可以。眼前这个人、这段关系，过得去，也靠得住。"],[21,"上上","十亩之间兮，桑者闲闲兮。","不轰轰烈烈，平平淡淡、两个人自在相伴 — 这就是上好的姻缘。"],[22,"上上大吉","久旱逢甘雨，他乡遇故知。洞房花烛夜，金榜挂名时。","人生四大喜，这支签占了大半。喜事临门，姻缘有着落，别的方面也有好消息。"],[23,"中","只一点故情留，直似春蚕到老，尚把丝抽。","旧情还缠在心里，放不下。先分清：是真能复合，还是只剩你一个人在牵挂。"],[24,"中","他思已穷，恨不穷，是为娇鸾雏凤失雌雄。","两个人有情，却被现实隔开，相思没尽头。眼下难相聚，先等挡在中间的阻碍消下去。"],[25,"上","可妻也。","短短三个字，分量最重：这个人，可以托付终身。别被闲话和过去的事扰乱判断。"],[26,"上上","维熊维罴，男子之祥；维虺维蛇，女子之祥。","喜气临门的签，家里要添人进口、热闹起来。收下这份祝福，安心等好事。"],[27,"上平","有宗室之美。","对方家世家教都不错，两家门风也合得来，背后有家庭的支持，这段缘分有根。"],[28,"上","夫妇也，昆弟也。","夫妻不只是爱人，也是手足。互相扶持、互相体谅，日子才能过得长长久久。"],[29,"中平","有意栽花花不发，无心插柳柳成荫。","越刻意越不成。放松一点、顺其自然，缘分常在你没留意的地方冒出来。"],[30,"中","话别无长夜，相思又此春。瑶姬不可见，巫峡更何人？运石疑填海，乘槎欲问津。遥情每东注，谁共尔为邻？","相思很深，对方却远。先冷静算一算：这段等待，值不值得你再耗下去。"],[31,"中平","设虚，夜静水寒，鱼不饵，笑满船空载明月。","这一回可能钓不到鱼 — 但空船载着满船月光回来，也不算白走一趟。放宽心。"],[32,"上","因荷而得藕，有杏不须梅。","荷变成藕、杏不用梅 — 缘分天成，连媒人都可以省了。这段姻缘会水到渠成。"],[33,"上上","可以托六尺之孤，可以寄百里之命。","对方是个靠得住的人，难事、大事都扛得起。能遇上这样的人，是福气。"],[34,"中平","仍旧贯，如之何？何必改作？","维持现状就挺好，不必急着改变。旧关系没坏，别轻易折腾，也别轻易换人。"],[35,"下","遇人之不淑矣。","提醒你看清楚：眼前这个人，可能不是良配。别急着托付，多观察一阵再说。"],[36,"上","投我以木桃，报之以琼瑶。","你付出的心意，会得到加倍的回应。两个人有来有往，感情只会越来越好。"],[37,"中","求则得之，舍则失之。","这支签把话挑明了：争取，才有机会；放弃，就真的错过。主动权在你手上。"],[38,"上吉","妻也者，亲之主也。","对方会是能持家、能当家的人。也提醒你：成了家，要敬重你的另一半。"],[39,"上","不得乎亲，不可以为人；不顺乎亲，不可以为子。","婚事绕不开父母这一关。先取得家人的认同和祝福，这段姻缘走得才顺。"],[40,"中","踏破铁鞋无觅处，得来全不费功夫。","苦苦找的时候找不到，放下执念，缘分反而自己敲门。别急，该来的在路上。"],[41,"上平","良人者，所仰望而终身也，今若此。","要托付终身的人，得看清真面目。外表再风光，也要看他对你是否真心、实在。"],[42,"中","重重叠叠上瑶台，几度呼童扫不开。刚被太阳收拾去，却教明月送将来。","感情里的烦恼反反复复，赶走又来。问题没真正解决之前，先别急着翻篇。"],[43,"上吉","君子有援琴之挑，淑女无投梭之拒。","你有意，对方也不拒绝 — 两边都有好感。窗户纸就差一捅，好事可成。"],[44,"上","遐迩一体，率宾归王。","距离不是问题。异地、远方的缘分，照样能走到一家人。"],[45,"上","后生可畏，焉知来者之不如今也？","对方也许年轻、暂时没成就，但潜力不小。看人看长远，别只盯着眼前。"],[46,"中上","不愧于天，不怍于人。","感情光明磊落、问心无愧，就不怕任何流言。把腰杆挺直，安心走下去。"],[47,"中","害女红者也。","太讲究外表排场，反而耽误正事。感情要落在实处：人对了，比什么都强。"],[48,"上吉","五百英雄都在此，不知谁是状元郎？","身边不缺人选，竞争也不小。谁能胜出还没定 — 好好展现你自己。"],[49,"上平","故好而知其恶，恶而知其美者。","喜欢一个人的时候，还能看见他的缺点；不喜欢时，也看得见他的好 — 这才叫看清。"],[50,"中","两世一身，形单影只。","眼下是孤单些，缘分还没到。先把自己安顿好，形单影只只是暂时。"],[51,"上","虽有善者，亦无如之何矣。","有些事旁人再热心也帮不上。感情的决定要自己拿，也提醒你：选人要趁早选对。"],[52,"上上大吉","云从龙，风从虎，圣人作而万物睹。","同声相应、同气相求。对的人一出现，自然互相吸引。万事俱备，只等相逢。"],[53,"上上","其所厚者薄，而其所薄者厚。","提醒你分清轻重：该珍惜的人多用心，别把心思放错了地方。"],[54,"中","成也萧何，败也萧何。","促成这段缘分的关键人物或条件，反过来也可能坏事。凡事有两面，多留个心眼。"],[55,"上","不思旧姻，求尔新特。","旧情已经变了味，就别再勉强。放下过去，才腾得出手迎接新的人。"],[56,"上上","永老无离别，万古当团聚。愿天下有情人，都成眷属。","有情人终成眷属，还能长相守。这支签，是月老最直白的一句祝福。"],[57,"上上","是谓凤凰于飞，和鸣锵锵。","凤凰双飞、和鸣有声 — 两个人心意相通、步调一致，是上等的姻缘。"],[58,"中","惟旧婚媾，其能降以相从乎？","旧人旧情有重续的可能，前提是双方都肯放下一点身段。肯不肯，在你们自己。"],[59,"中","脍炙所同也，羊枣所独也。","大家都说好的，不一定合你；你自己心头好的，才是你的。选人，听自己的心。"],[60,"中","心苟不愆，何恤于人言？","只要你行得正、没做错，就不必理会旁人的闲话。感情是你们两个人的事。"],[61,"上","不知其人，视其友。","想看清一个人，先看他身边的朋友。物以类聚，这一招很准。"],[62,"上上大吉","嘉耦曰配。","天生一对，佳偶天成。这支签没别的话，就是四个字：般配，成了。"],[63,"中平","子规半夜犹啼血，不信东风唤不回。","挽回的心再强，也要先确认：对方还愿不愿意回头。别一个人唱独角戏。"],[64,"上平","齐大非吾耦也。","门户、条件差太远，未必是坏事，但要想清楚。找相配的人，比找条件最好的人重要。"],[65,"上平","在幽闺自怜。","一个人关着门顾影自怜，缘分不会自己走进来。走出去，多见人，机会就多。"],[66,"中","惊起却回头，有恨无人省。拣尽寒枝不肯栖，寂寞沙洲冷。","太挑、太孤高，选来选去都不肯落脚，最后只剩自己。标准放软一点，缘分就近一点。"],[67,"上","再，斯可矣。","想一想、再确认一次，就够了。不必反反复复犹豫 — 想清楚，就去做。"],[68,"上平","苟有可观，皆有可乐，非必怪奇玮丽者也。","对方不必十全十美，有可取之处、相处舒服，就是好缘分。知足的人，感情最甜。"],[69,"中","天下多负人，何必是。","被辜负的经历谁都有，不必把自己钉死在一个人身上。放下他，也放过自己。"],[70,"上平","利有攸往。","这支签就一句：往前走，有利。可以行动，别再原地打转。"],[71,"中上","虽有丝麻，无弃菅蒯；虽有姬姜，无弃蕉萃。","有了更好的，也别轻易抛下旧人。喜新厌旧，最伤感情，也最伤自己的福气。"],[72,"下","以若所为，求若所欲，犹缘木而求鱼也。","爬上树找鱼 — 不是你不好，是方法错了。换个方式、换个场合，再试。"],[73,"上吉","白云初晴，幽鸟相逐。","雨过天晴，两个人你追我逐、和和乐乐。阴霾过去了，好日子在前面。"],[74,"中","恨相见晚也。","相见恨晚 — 可能对方已有归属，或时机不对。先看清处境，再决定进退。"],[75,"下","则去偷香窃玉上用心，又不曾得甚。自从海棠开，想到如今。","心思全耗在追人上，什么都没得着，正事也荒废了。先把重心拉回自己身上。"],[76,"上","忘足，履之适也；忘腰，带之适也。","真正合脚的鞋，你感觉不到它的存在。相处自然、不别扭，就是对的人。"],[77,"上","摽有梅，其实七兮。求我庶士，迨其吉兮。","梅子正熟，时机正好。有意的人，该开口就开口 — 再拖，梅子要落完了。"],[78,"中","欲速则不达，见小利则大事不成。","感情急不得。为了眼前一点小甜头坏了长远，是最不划算的。慢慢来。"],[79,"上","更洒遍客舍青青，千缕柳色新。","一场春雨过后，处处是新绿。分开未必是坏事，新局面、新的人，都在展开。"],[80,"上","悲莫悲兮生别离，乐莫乐兮新相知。","离别有离别的苦，新相识有新相识的乐。旧的去了，新的就来 — 人生就是这样。"],[81,"中","经之营之，不日成之。","感情和盖房子一样，要经营、要投入。用心规划，成果不会太远。"],[82,"上上","行去耶，前朱雀而后玄武，左青龙而右白虎。","四方都有守护，尽管出发。想行动就行动吧，一路有人护着你。"],[83,"下","姑舍是。","这件事，先放一放。现在不是时候 — 放下不是放弃，是等更好的时机。"],[84,"上平","劝君莫惜金缕衣，劝君惜取少年时。花开堪折直须折，莫待无花空折枝。","花开正好就该折。青春和缘分都不等人，该把握的时候，别犹豫。"],[85,"上上大吉","得其所哉！得其所哉！","各得其所 — 你找到归宿，对方也找到归宿。这段姻缘，再合适不过。"],[86,"中","河汉清且浅，相去复几许？盈盈一水间，脉脉不得语。","明明离得不远，中间却隔着一条说不出口的河。缺的是一座桥：一次坦白的谈话。"],[87,"下","便如凤去秦楼，云敛巫山。","缘分像云一样散了，眼下难再续。先接受、各安天涯，把自己过好再说。"],[88,"中","是非吾所谓情也。","这不是真正的感情 — 可能只是一时冲动或寂寞。别急着贴标签，冷静看看。"],[89,"中","卜以决疑，不疑何卜？","会来抽签，说明你心里其实已经有答案了。信自己一次，照你的判断去做。"],[90,"上","两情若是长久时，又岂在朝朝暮暮。","真感情不怕距离和时间。暂时分开两地，不必焦虑 — 长久才是真章。"],[91,"上","你往事已沉，我只言自今。","过去的就让它沉底，从今天重新算起。两个人都不翻旧账，才有新开始。"],[92,"中","明明如月，何时可掇？","对方像天上的月亮，好看，却还摘不到。时机未到，先远远欣赏、慢慢靠近。"],[93,"上上","而浮生若梦，为欢几何？","人生短短，能相聚的快乐不多。有花堪折直须折 — 珍惜眼前这段相聚。"],[94,"中","巧言令色，鲜矣仁。","小心太会说话的人。甜言蜜语听听就好，真心要看行动。"],[95,"上","螽斯羽，薨薨兮。宜尔子孙，绳绳兮。","这是祝福子孙满堂、家道兴旺的签。成了家，好日子在后头。"],[96,"上上","虽执鞭之士，吾亦为之。","为了心爱的人，肯放低身段、肯吃苦出力 — 有这份心，什么事都成得了。"],[97,"中","归楚，楚人不信；归汉，汉人震恐。足下欲持是安归乎？","两边都不讨好，左右为难。先想清楚你自己到底要归向哪里，别两头摇摆。"],[98,"上","昨夜江边春水生，艨艟巨舰一毛轻。向来枉费推移力，此日中流自在行。","从前推不动的大船，如今顺水自在行。时机一到，从前的阻碍自己就消失了。"],[99,"中","必先苦其心志。","好事前面总有一段磨炼。眼下的辛苦不是惩罚，是在把你磨成能接住幸福的人。"],[100,"上上","花好、月圆、人寿。","花好月圆人长寿 — 圆圆满满的一支签。这段姻缘，值得你笑着期待。"]];
+  var btn=document.getElementById('yl-go'),box=document.getElementById('yl-box');
+  btn.addEventListener('click',function(){
+  var lot=LOTS[Math.floor(Math.random()*100)];
+  if(box.animate){box.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:380});}
+  box.style.borderStyle='solid';
+  box.innerHTML='<div style="margin:0 auto;max-width:420px;padding:18px 14px;border:1px solid #d8cfc0;border-radius:14px;background:#faf7f1;color:#2A2018;text-align:center">'
+  +'<div style="font-size:12px;letter-spacing:2px">月老灵签 · 只问姻缘</div>'
+  +'<div style="font-size:26px;font-weight:700;margin:6px 0">第'+lot[0]+'签 · '+lot[1]+'</div>'
+  +'<div style="font-size:16px;line-height:1.9;margin:8px 0">'+lot[2].replace(/。/g,'。<br>').replace(/；/g,'；<br>')+'</div>'
+  +'<div style="margin-top:8px;font-size:14px">白话：'+lot[3]+'</div>'
+  +'<div style="margin-top:10px;font-size:12px;color:#2A2018">月老灵签 · thyong-glitch.github.io</div></div>';
+  btn.textContent='再摇一签';
+  });
+  })();
+  </script>
+</div>
   <div class="tpanel" id="tool-lifecard">
   <h2>免费自助试算 · 生日塔罗人生牌</h2>
   <p class="intro">把出生年月日的数字逐个加起来，一直缩到 22 以内，得到的那张大阿尔卡纳，就是陪你一辈子的「人生牌」。选好生日，点一下就知道。</p>
@@ -861,7 +2109,7 @@ main{position:relative;z-index:1}
   +'<div style="margin-top:10px;font-size:13px">算法：'+steps.join(' → ')+(total===22?'（22 归到 0 号愚者）':'')+'</div>'
   +'<div style="margin-top:8px;font-size:13px">人生牌是你一辈子的底色课题：不是命定的好坏，而是你这一生反复要练的那门功课 — 练顺了，它就是你最强的本事。</div>'
   +'<div style="margin-top:10px;font-size:12px">生日塔罗人生牌 · thyong-glitch.github.io</div></div>';
-  h+='<p class="note">生日人生牌是塔罗数字学的小玩法，仅供参考娱乐；想细看你的人生牌，点 Message 私信我。</p>';
+  h+='<p class="note">生日人生牌是塔罗数字学的小玩法，仅供参考娱乐；想细看你的人生牌，点「私信」找我。</p>';
   out.innerHTML=h;
   }
   </script>
@@ -914,7 +2162,7 @@ main{position:relative;z-index:1}
   +'<div style="margin-top:8px">'+gist+'</div>'
   +'<div style="margin-top:8px;font-size:13px">幸运色：'+ZD_COLOR[hash%12]+' · 幸运数字：'+(hash%9+1)+'</div>'
   +'<div style="margin-top:10px;font-size:12px">今日生肖运程 · thyong-glitch.github.io</div></div>';
-  h+='<p class="note">生肖运程按传统地支关系推算，仅供参考娱乐；想细看你的运程，点 Message 私信我。</p>';
+  h+='<p class="note">生肖运程按传统地支关系推算，仅供参考娱乐；想细看你的运程，点「私信」找我。</p>';
   out.innerHTML=h;
   }
   </script>
@@ -1027,7 +2275,7 @@ var qd=forward?(nextJ-bJ):(bJ-prevJ);var qyY=Math.floor(qd/3);var qyM=(qd%3)*4;v
 var sd=new Date(y+qyY,m-1,d);sd.setMonth(sd.getMonth()+qyM);var startYear=sd.getFullYear();
 pro+='<p style="margin:12px 0 6px"><b>大运</b> · '+(sex===1?'男':'女')+'命'+(yangYear?'阳':'阴')+'年'+(forward?'顺':'逆')+'排，约 '+qyY+' 岁'+(qyM?' '+qyM+' 个月':'')+'起运（约 '+startYear+' 年交运），十年一步：</p>';
 for(var st=1;st<=8;st++){var li=forward?(midx+st)%60:((midx-st)%60+60)%60;var ls=li%10,lb=li%12;if(st===1||st===5)pro+='<div class="pillars">';pro+='<div class="pillar"><small>'+(qyY+(st-1)*10)+' 岁 · '+(startYear+(st-1)*10)+' 年</small><b>'+STEMS[ls]+BRANCHES[lb]+'</b><small>'+tenGod(D.stem,ls)+'</small></div>';if(st===4||st===8)pro+='</div>';}
-pro+='<p style="margin:8px 0 0;font-size:12px">起运岁数按节气日推算，是约数；想算准到月份、想细看哪一步运，点「Message 我」私信我慢慢聊。</p>';
+pro+='<p style="margin:8px 0 0;font-size:12px">起运岁数按节气日推算，是约数；想算准到月份、想细看哪一步运，点「私信」找我慢慢聊。</p>';
 pro+='</div><!--/bzpro-->';
 html+=pro;
 var P=PERSONA[ds];if(P){var sth='';if(STATS[ds]){sth='<div style="margin-top:12px;text-align:left">';for(var q=0;q<STATS[ds].length;q++){var sn=STATS[ds][q][0],sv=STATS[ds][q][1];sth+='<div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;color:#2A2018"><span style="width:32px;text-align:right">'+sn+'</span><span style="flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:'+sv+'%;background:#b08d4f"></span></span><span style="width:24px">'+sv+'</span></div>';}sth+='</div>';}
@@ -1036,7 +2284,7 @@ var maxE='',maxN=-1,minE=[],e2;
 for(e2 in counts){if(counts[e2]>maxN){maxN=counts[e2];maxE=e2;}if(counts[e2]===0)minE.push(e2);}
 html+='<p>命中 <b>'+maxE+'</b> 最旺（'+maxN+' 个）——'+EL_NOTE[maxE]+'，这是你天生的强项，用得好是福气，用过头也会累。</p>';
 if(minE.length){html+='<p>命中没见到 <b>'+minE.join('、')+'</b>——'+minE.map(function(e){return EL_NOTE[e];}).join('；')+'，这一面多半要靠后天自己补，不必强求，知道就好。</p>';}
-html+='<p class="note">本工具按通用节气公式试算，节气交界日前后一天可能有出入；内容只供参考和娱乐，不作任何保证。想认真看你的盘，点「Message 我」私信我，慢慢聊。</p>';
+html+='<p class="note">本工具按通用节气公式试算，节气交界日前后一天可能有出入；内容只供参考和娱乐，不作任何保证。想认真看你的盘，点「私信」找我，慢慢聊。</p>';
 box.innerHTML=html;
 });
 })();
@@ -1174,7 +2422,7 @@ function hhChart(dateStr,hourVal){
     for(var i=0;i<pts.length;i++){h2+='<p style="margin:7px 0"><b>'+pts[i][0]+'</b> — '+pts[i][1]+'</p>';}
     h2+='<div style="text-align:center;margin:14px 0 4px"><div style="font-size:12px;letter-spacing:2px">八字合婚 · 契合度</div><div style="font-size:26px;font-weight:700;margin:4px 0">'+band+'</div><div>'+bandLine+'</div></div>';
     h2+='<p style="margin:10px 0 0">说到底，合婚只看先天契合，日子是两个人一天一天过出来的 — 盘里的小冲小刑，到了会过日子的人手里，都是磨合。</p>';
-    h2+='<p class="note" style="margin:8px 0 0">本工具按通用节气公式试算，仅供参考娱乐，不作任何保证。想把两个人的盘细看一遍 — 性格、财运、哪几年要留神 — 点「Message 我」私信我，慢慢聊，随喜红包就好。</p>';
+    h2+='<p class="note" style="margin:8px 0 0">本工具按通用节气公式试算，仅供参考娱乐，不作任何保证。想把两个人的盘细看一遍 — 性格、财运、哪几年要留神 — 点「私信」找我，慢慢聊，随喜红包就好。</p>';
     h2+='</div>';
     out.innerHTML=html+h2;
   });
@@ -1228,7 +2476,7 @@ document.getElementById('gua-go').addEventListener('click',function(){
     } else {
       html+='<p style="margin:4px 0">六爻安静，没有动爻 — 事情暂时维持现状，看本卦的意思就好。</p>';
     }
-    html+='<p class="note">占卦只供参考，路还是自己走。想认真问一件事，点「Message 我」私信我。</p></div>';
+    html+='<p class="note">占卦只供参考，路还是自己走。想认真问一件事，点「私信」找我。</p></div>';
     document.getElementById('gua-result').innerHTML=html;
     st.textContent='卦成。';
   }
@@ -1271,7 +2519,7 @@ var ZODIAC=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','�
     +'<p><span class="yj-t yj-yi">宜</span>'+chips(yi,'yi')+'</p>'
     +'<p><span class="yj-t yj-ji">忌</span>'+chips(ji,'ji')+'</p>'
     +'<p>冲煞：今日<b>冲'+BRANCHES[opp]+'（'+ZODIAC[opp]+'）</b>，属'+ZODIAC[opp]+'的朋友今天做大事多留个心。</p>'
-    +'<p class="note">黄历为传统参考，日子好不好还要配个人八字 — 想配你的盘，点「Message 我」私信我。</p>';
+    +'<p class="note">黄历为传统参考，日子好不好还要配个人八字 — 想配你的盘，点「私信」找我。</p>';
   document.getElementById('alm-box').innerHTML=html;
 })();
 </script>
@@ -1455,7 +2703,7 @@ document.getElementById('zw-go').addEventListener('click',function(){
     if(i===3)html+=mid; // after top row, mid spans rows 2-3 cols 2-3
   });
   html+='</div>';
-  html+='<p class="note">本工具按古典安星法公式排盘（命宫、五行局、十四主星与四化均经交叉核对），只供参考和娱乐，不作任何保证；闰月按下半月归下月的主流口径处理。想认真看你的盘，点 <a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Message 我</a> 私信我，慢慢聊。</p>';
+  html+='<p class="note">本工具按古典安星法公式排盘（命宫、五行局、十四主星与四化均经交叉核对），只供参考和娱乐，不作任何保证；闰月按下半月归下月的主流口径处理。想认真看你的盘，点 <a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">私信我</a>，慢慢聊。</p>';
   box.innerHTML=html;
 });
 })();
@@ -1513,6 +2761,46 @@ document.getElementById('zw-go').addEventListener('click',function(){
 </div>
 </div>
 </div>
+
+<div class="bz3d-backdrop" id="tp3d-modal" role="dialog" aria-modal="true" aria-labelledby="tp3d-title" aria-hidden="true">
+<div class="bz3d-stage" id="tp3d-stage">
+<div class="bz3d-tilt" id="tp3d-tilt">
+<div class="bz3d-flip" id="tp3d-flip">
+<section class="bz3d-face bz3d-front" aria-label="工具科普介绍">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>先认识一下 · <span id="tp3d-kicker"></span></span></div>
+<button type="button" class="bz3d-close" id="tp3d-close-f" aria-label="关闭视窗">×</button>
+</div>
+<div class="tp3d-visual" id="tp3d-visual"></div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title" id="tp3d-title"></h2><span class="bz3d-tag" id="tp3d-tag"></span></div>
+<div class="bz3d-copy">
+<article class="bz3d-item acc"><h3>这是什么</h3><p id="tp3d-what"></p></article>
+<article class="bz3d-item"><h3>能看什么</h3><p id="tp3d-can"></p></article>
+<article class="bz3d-item"><h3>准备什么</h3><p id="tp3d-prep"></p></article>
+</div>
+<div class="bz3d-actions">
+<button type="button" class="bz3d-primary" id="tp3d-to-back"></button>
+<button type="button" class="bz3d-secondary" id="tp3d-dismiss">先收起</button>
+</div>
+</section>
+<section class="bz3d-face bz3d-back" aria-label="前往工具">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>准备就绪</span></div>
+<button type="button" class="bz3d-close" id="tp3d-close-b" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title" id="tp3d-btitle"></h2><span class="bz3d-tag">免费 · 当场出结果</span></div>
+<p class="bz3d-backline" id="tp3d-note"></p>
+<div class="bz3d-actions" style="margin-top:auto">
+<button type="button" class="bz3d-primary" id="tp3d-go"></button>
+<button type="button" class="bz3d-secondary" id="tp3d-to-front">返回科普</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
 <script>
 (function(){
 var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1541,6 +2829,7 @@ var grid=document.querySelector('.toolgrid');
 if(grid){grid.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-ttab="bazi"]'):null;if(!b)return;var p=document.getElementById('tool-bazi');if(p&&p.classList.contains('on'))return;e.preventDefault();e.stopPropagation();openModal();},true);}
 function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
 on('bz3d-close-f',closeModal);on('bz3d-close-b',closeModal);on('bz3d-dismiss',closeModal);
+on('svc-bazi',openModal);
 on('bz3d-to-form',function(){flip.classList.add('bz3d-flipped');resetTilt();});
 on('bz3d-to-front',function(){flip.classList.remove('bz3d-flipped');resetTilt();});
 on('bz3d-go-calc',function(){closeModal();if(typeof selectTool==='function')selectTool('bazi');var p=document.getElementById('tool-bazi');if(p)setTimeout(function(){p.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'});var d=document.getElementById('bz-date');if(d)d.focus({preventScroll:true});},80);});
@@ -1560,6 +2849,41 @@ orb.addEventListener('pointermove',function(e){if(!drag||RM)return;var dx=e.clie
 function endDrag(){if(!drag)return;drag=false;orx*=.35;ory*=.35;scene.style.setProperty('--orb-rx',orx.toFixed(1)+'deg');scene.style.setProperty('--orb-ry',ory.toFixed(1)+'deg');}
 orb.addEventListener('pointerup',endDrag);orb.addEventListener('pointercancel',endDrag);
 }
+}
+})();
+
+/* —— 全站工具 3D 科普视窗（tp3d）：与八字同一套翻面骨架，WebKit 镜像问题已由 bz3d-face 的 visibility 切换修复覆盖 —— */
+(function(){
+var RMt=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var TP3D={"ziwei": {"kick": "紫微", "title": "紫微斗数", "tag": "十二宫位与星曜结构", "what": "源自传统星命体系，以出生时间排出十二宫位（命宫、财帛、事业、夫妻等），再用主星与辅星的组合描述人生不同面向的性格倾向与节奏。", "can": "帮助梳理个人行事风格、关注重心与不同阶段的常见课题，适合用来对照过往经历、思考长远安排。", "prep": "公历或农历出生年月日、尽量准确的出生时辰（如不确定可标注大致时段），以及性别（用于排大限方向）。", "note": "宫位与星曜呈现的是一组结构化隐喻，不是注定剧本。把结果当作自我观察的清单，比把某颗星当成结论更有用。", "cta": "开始排盘", "go": "打开紫微排盘", "g": "<div class=\"g3-scene g3-scene-ziwei\"><div class=\"g3-orbit g3-orbit-1\"><span class=\"g3-star-dot\"></span><span class=\"g3-star-dot b\"></span></div><div class=\"g3-orbit g3-orbit-2\"><span class=\"g3-star-dot\"></span></div><div class=\"g3-seal two-char\">紫微</div></div>"}, "hehun": {"kick": "合婚", "title": "八字合婚", "tag": "双人相处节奏对照", "what": "把两个人的四柱八字并排对照，从五行互补、沟通风格与性格张力出发，观察彼此相处时容易契合或需要磨合的地方。", "can": "看到双方在情绪表达、生活节奏与价值观上的异同，提醒哪些习惯适合提前沟通、彼此留余地。", "prep": "双方的出生年月日与已知时辰；若其中一方不确定时辰，也可先做年月日三柱参考。", "note": "关系长久取决于日常沟通与相互承担，而不是单一分数或口诀。合盘只作温和对照，不贴「好/坏」标签。", "cta": "开始合参", "go": "打开合婚", "g": "<div class=\"g3-scene g3-scene-hehun\"><div class=\"g3-lock-ring left\"></div><div class=\"g3-lock-ring right\"></div><div class=\"g3-seal solid\">合婚</div></div>"}, "yijing": {"kick": "易经", "title": "易经占卜", "tag": "六爻卦象与变爻启发", "what": "基于《易经》六十四卦体系，通过起卦得到本卦、变爻与之卦，借古典卦辞与象辞的比喻来换个角度审视当下的处境。", "can": "适合在面对一个具体抉择、想理清利弊与轻重缓急时，用卦象作为冷静停顿与反思的提示。", "prep": "心里先想清楚一个具体、单一的问题（例如「这次换岗该如何评估」），避免同时问好几件无关的事。", "note": "卦象更像一面镜子：帮你看到忽略的视角，而不是替你拍板。重大决策仍应以现实条件与个人判断为准。", "cta": "开始起卦", "go": "打开占卜", "g": "<div class=\"g3-scene g3-scene-yijing\"><div class=\"g3-bagua-disc\"><svg class=\"g3-bagua-svg\" viewBox=\"0 0 96 96\" fill=\"none\"><circle cx=\"48\" cy=\"48\" r=\"44\" stroke=\"rgba(154,123,79,0.5)\" stroke-width=\"0.9\" stroke-dasharray=\"6 4\"/><polygon points=\"48,6 77.7,18.3 90,48 77.7,77.7 48,90 18.3,77.7 6,48 18.3,18.3\" stroke=\"rgba(154,123,79,0.45)\" stroke-width=\"0.9\"/></svg><div class=\"g3-hex-lines\" aria-hidden=\"true\"><div class=\"g3-hex-row solid cinnabar\"><span></span></div><div class=\"g3-hex-row\"><span></span><span></span></div><div class=\"g3-hex-row solid\"><span></span></div><div class=\"g3-hex-row\"><span></span><span></span></div><div class=\"g3-hex-row solid cinnabar\"><span></span></div><div class=\"g3-hex-row solid\"><span></span></div></div></div></div>"}, "taisui": {"kick": "太岁", "title": "2027 太岁", "tag": "丁未羊年值年参考", "what": "整理 2027 丁未年的干支纪年与传统「值年太岁」民俗关系，对照不同生肖在这一年的常见说法与传统礼俗。", "can": "快速了解自己生肖在丁未年的关系分类（值、冲、刑、破、害或平和），以及日常稳妥行事与民俗提醒。", "prep": "只需知道自己的农历出生年份（立春前后出生者建议核对具体节气）即可查阅。", "note": "民俗说法重在「知所节制、稳住节奏」。不必因为看到某个词而紧张，把注意力放在作息、健康与现实规划即可。", "cta": "开始自查", "go": "打开太岁自查", "g": "<div class=\"g3-scene g3-scene-taisui\"><svg class=\"g3-stem-ring\" viewBox=\"0 0 108 108\" fill=\"none\"><circle cx=\"54\" cy=\"54\" r=\"51\" stroke=\"rgba(154,123,79,0.55)\" stroke-width=\"1\"/><circle cx=\"54\" cy=\"54\" r=\"35\" stroke=\"rgba(181,61,43,0.36)\" stroke-width=\"0.8\" stroke-dasharray=\"3 3\"/><text x=\"54.00\" y=\"14.00\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">甲</text><text x=\"75.50\" y=\"19.76\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">乙</text><text x=\"91.24\" y=\"35.50\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">丙</text><text x=\"97.00\" y=\"57.00\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#B53D2B\" font-family=\"Songti SC, PingFang SC, serif\">丁</text><text x=\"91.24\" y=\"78.50\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">戊</text><text x=\"75.50\" y=\"94.24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">己</text><text x=\"54.00\" y=\"100.00\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">庚</text><text x=\"32.50\" y=\"94.24\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">辛</text><text x=\"16.76\" y=\"78.50\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">壬</text><text x=\"11.00\" y=\"57.00\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">癸</text><text x=\"16.76\" y=\"35.50\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#B53D2B\" font-family=\"Songti SC, PingFang SC, serif\">未</text><text x=\"32.50\" y=\"19.76\" text-anchor=\"middle\" font-size=\"8.5\" font-weight=\"600\" fill=\"#9A7B4F\" font-family=\"Songti SC, PingFang SC, serif\">亥</text></svg><div class=\"g3-seal solid taisui-seal\">丁未<small>2027</small></div></div>"}, "zodiac": {"kick": "生肖", "title": "生肖运程", "tag": "十二地支岁运概览", "what": "依据十二地支与流年的生克合冲关系，整理各生肖在年度与日常维度上的传统民俗趋势与参考建议。", "can": "浏览工作节奏、人际互动与财务习惯等常见面向的温和提示，适合年初或换季时随手对照。", "prep": "出生年份即可；若出生在一二月交界处，建议以立春作为生肖分界参考。", "note": "生肖仅使用出生年份一个维度，属于粗粒度民俗参考，同一生肖的人境遇各异，请理性阅读。", "cta": "看看运程", "go": "打开生肖运程", "g": "<div class=\"g3-scene g3-scene-zodiac\"><svg class=\"g3-dial-svg\" viewBox=\"0 0 108 108\" fill=\"none\"><circle cx=\"54\" cy=\"54\" r=\"50\" stroke=\"rgba(154,123,79,0.5)\" stroke-width=\"1\"/><circle cx=\"54\" cy=\"54\" r=\"32\" stroke=\"rgba(154,123,79,0.32)\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\"/><text x=\"54.00\" y=\"16.40\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">子</text><text x=\"74.50\" y=\"21.89\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">丑</text><text x=\"89.51\" y=\"36.90\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">寅</text><text x=\"95.00\" y=\"57.40\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">卯</text><text x=\"89.51\" y=\"77.90\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">辰</text><text x=\"74.50\" y=\"92.91\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">巳</text><text x=\"54.00\" y=\"98.40\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">午</text><text x=\"33.50\" y=\"92.91\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"700\" fill=\"#B53D2B\" font-family=\"Songti SC, PingFang SC, serif\">未</text><text x=\"18.49\" y=\"77.90\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">申</text><text x=\"13.00\" y=\"57.40\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">酉</text><text x=\"18.49\" y=\"36.90\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">戌</text><text x=\"33.50\" y=\"21.89\" text-anchor=\"middle\" font-size=\"9.5\" font-weight=\"500\" fill=\"#5F554A\" font-family=\"Songti SC, PingFang SC, serif\">亥</text></svg><div class=\"g3-dial-center\">岁运</div></div>"}, "num": {"kick": "数字", "title": "数字能量", "tag": "洛书九宫与数字组合", "what": "结合传统洛书九宫（四九二、三五七、八一六）与常见数字组合文化，对数字序列的结构与象征含义做趣味解析。", "can": "了解一组常用数字在传统数理分类里的常见意象，以及各数字之间搭配时的节奏倾向。", "prep": "一串想了解的数字（例如尾号、纪念数或编号，无需填写真实身份证件等敏感信息）。", "note": "数字本身没有吉凶魔力，解析主要用于了解数理文化意象，请勿因某个数字而产生心理负担。", "cta": "开始试算", "go": "打开数字试算", "g": "<div class=\"g3-scene g3-scene-num\"><div class=\"g3-luoshu-grid\" aria-hidden=\"true\"><div class=\"g3-luoshu-cell\">四</div><div class=\"g3-luoshu-cell\">九</div><div class=\"g3-luoshu-cell\">二</div><div class=\"g3-luoshu-cell\">三</div><div class=\"g3-luoshu-cell center\">五</div><div class=\"g3-luoshu-cell\">七</div><div class=\"g3-luoshu-cell\">八</div><div class=\"g3-luoshu-cell\">一</div><div class=\"g3-luoshu-cell\">六</div></div></div>"}, "phone": {"kick": "号码", "title": "号码测算", "tag": "手机号与尾号意象", "what": "把日常使用的电话号码或自选号码拆分成数理组段，对照传统数理辞条给出温和易读的参考说明。", "can": "在选号、换号或单纯好奇时，快速看懂号码各段组合在传统文化中的常见联想。", "prep": "待测算的号码（仅需输入末尾几位或完整数字，注意保护个人隐私，无需绑定账号）。", "note": "好记、顺口、方便联系永远是号码最实用的标准；测算仅供娱乐与文化趣味参考。", "cta": "开始试算", "go": "打开号码测算", "g": "<div class=\"g3-scene g3-scene-phone\"><div class=\"g3-digit-tile t1\">3<small>尾</small></div><div class=\"g3-digit-tile t2\">8<small>中</small></div><div class=\"g3-digit-tile t3\">6<small>首</small></div></div>"}, "tarot": {"kick": "塔罗", "title": "塔罗牌", "tag": "单张与三张牌阵启示", "what": "使用经典塔罗牌意与正逆位象征，借图像与关键词激发直觉联想，帮助梳理情绪与思路。", "can": "适合用于日常自我对话：看清「现状—阻力—建议」等维度的可能角度，整理内心的真实想法。", "prep": "一个开放式问题（例如「这周我最该专注哪件事」），以及安静片刻的阅读心态。", "note": "塔罗不是预言机器，而是图像化的提问工具。读到让你有共鸣的提示时，想想它对应现实里的哪一步。", "cta": "开始抽牌", "go": "打开塔罗", "g": "<div class=\"g3-scene g3-scene-tarot\"><div class=\"g3-tarot-card\"><svg width=\"36\" height=\"58\" viewBox=\"0 0 36 58\" fill=\"none\"><path d=\"M18 9 L21 20 L31 29 L21 38 L18 49 L15 38 L5 29 L15 20 Z\" stroke=\"#B53D2B\" stroke-width=\"1\" fill=\"rgba(181,61,43,0.08)\"/><circle cx=\"18\" cy=\"29\" r=\"5\" stroke=\"#9A7B4F\" stroke-width=\"1\"/><circle cx=\"18\" cy=\"29\" r=\"1.8\" fill=\"#B53D2B\"/><circle cx=\"18\" cy=\"14\" r=\"1.2\" fill=\"#9A7B4F\"/><circle cx=\"18\" cy=\"44\" r=\"1.2\" fill=\"#9A7B4F\"/></svg></div></div>"}, "guanyin": {"kick": "观音灵签", "title": "观音灵签", "tag": "一百签典故与白话解", "what": "收录传统观音一百签的签诗、古典典故与白话解释，以浅显温和的方式还原传统民俗签文化。", "can": "读一首典故诗文，获得一份节奏上的安抚与行事提醒，适合在举棋不定、想安静片刻时查阅。", "prep": "在心里默念一件具体近况，点击求签后静心阅读签诗与典故出处即可。", "note": "传统签文多劝人为善、量力而行、静待时机。请以平和欣赏文化典故的心态看待，不必反复重求。", "cta": "开始摇签", "go": "打开灵签", "g": "<div class=\"g3-scene g3-scene-guanyin\"><div class=\"g3-tube-wrap\"><div class=\"g3-slip s1\"></div><div class=\"g3-slip s2\"></div><div class=\"g3-slip s3\"></div><div class=\"g3-tube-body\"><div class=\"g3-tube-label\">灵签</div></div></div></div>"}, "lifecard": {"kick": "人生牌", "title": "人生牌", "tag": "扑克原型与年度周期", "what": "结合扑克花色（黑桃、红心、方块、梅花）与数字周期，把出生月日映射为一组性格与生活主题原型。", "can": "换一种轻松现代的卡片语言，认识自己在情感、行动、物质与思维四个面向的偏好。", "prep": "只需公历出生月份与日期（无需具体出生时辰，几秒钟即可查看）。", "note": "把牌面原型当作轻松的性格速写与话题引子，而非固定标签。人会随经历成长，牌意只是起点。", "cta": "开始抽牌", "go": "打开人生牌", "g": "<div class=\"g3-scene g3-scene-lifecard\"><div class=\"g3-pcard c1\"><span>A</span><span class=\"g3-pip\">♠</span></div><div class=\"g3-pcard c2\"><span>Q</span><span class=\"g3-pip\">♥</span></div><div class=\"g3-pcard c3\"><span>K</span><span class=\"g3-pip\">♦</span></div></div>"}, "palm": {"kick": "手相", "title": "手相自测", "tag": "掌纹主线科普与对照", "what": "在独立工具页中提供清晰的掌纹示意图解，带你认识生命线、智慧线、感情线等常见纹路的传统称呼与基本特征。", "can": "按图逐项勾选自查，轻松看懂传统手相科普里的常用术语，无需上传任何手部照片。", "prep": "在光线充足处低头看自己常用的双手，翻至背面点击链接即可进入独立自测页。", "note": "手纹会随年龄、用力和皮肤状态自然变化，本自测仅作民俗知识科普，不涉及任何健康诊断。", "cta": "看看手相", "go": "打开手相自测", "g": "<div class=\"g3-scene g3-scene-palm\"><div class=\"g3-palm-frame\"><svg viewBox=\"0 0 92 100\" fill=\"none\"><path d=\"M29 88 C25 76 22 65 21 53 C20 43 13 42 12 36 C11 31 18 30 23 39 L26 44 L26 19 C26 14 33 14 33 19 L33 41 L37 12 C37 7 45 7 45 12 L45 40 L51 14 C52 9 59 10 58 16 L55 42 L63 23 C65 18 71 21 69 26 L62 49 C61 60 58 76 54 88 Z\" stroke=\"#9A7B4F\" stroke-width=\"1.35\" fill=\"rgba(255,253,250,0.9)\" stroke-linejoin=\"round\"/><path d=\"M28 50 C37 52 46 61 48 80\" stroke=\"#B53D2B\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M27 49 C38 48 50 51 58 58\" stroke=\"#231F1B\" stroke-width=\"1.15\" stroke-linecap=\"round\" stroke-opacity=\"0.72\"/><path d=\"M60 44 C50 42 40 42 32 45\" stroke=\"#9A7B4F\" stroke-width=\"1.15\" stroke-linecap=\"round\"/></svg></div></div>"}};
+var modal=document.getElementById('tp3d-modal'),stage=document.getElementById('tp3d-stage'),tilt=document.getElementById('tp3d-tilt'),flip=document.getElementById('tp3d-flip');
+if(modal&&tilt&&flip){
+var isOpen=false,cur=null;
+function setText(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+function fill(key){var d=TP3D[key];if(!d)return;cur=key;
+setText('tp3d-kicker',d.kick);setText('tp3d-title',d.title);setText('tp3d-tag',d.tag);
+setText('tp3d-what',d.what);setText('tp3d-can',d.can);setText('tp3d-prep',d.prep);
+setText('tp3d-note',d.note);setText('tp3d-btitle',d.cta);setText('tp3d-to-back',d.cta);setText('tp3d-go',d.go);
+var vis=document.getElementById('tp3d-visual');if(vis)vis.innerHTML=d.g+'<span class="tp3d-cap">'+d.title+' · '+d.tag+'</span>';}
+function resetTilt(){tilt.classList.add('bz3d-return');tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg');}
+function openTp(key){fill(key);isOpen=true;flip.classList.remove('bz3d-flipped');resetTilt();modal.classList.add('bz3d-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var c=document.getElementById('tp3d-close-f');if(c)setTimeout(function(){c.focus({preventScroll:true});},180);}
+function closeTp(){if(!isOpen)return;isOpen=false;modal.classList.remove('bz3d-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';resetTilt();setTimeout(function(){flip.classList.remove('bz3d-flipped');},320);}
+var grid=document.querySelector('.toolgrid');
+if(grid){grid.addEventListener('click',function(e){if(!e.target||!e.target.closest)return;var b=e.target.closest('[data-ttab]');var key=null;
+if(b){key=b.getAttribute('data-ttab');if(!TP3D[key])return;var p=document.getElementById('tool-'+key);if(p&&p.classList.contains('on'))return;}
+else{var a=e.target.closest('a.tcard');if(!a)return;key='palm';}
+e.preventDefault();e.stopPropagation();openTp(key);},true);}
+function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+on('tp3d-close-f',closeTp);on('tp3d-close-b',closeTp);on('tp3d-dismiss',closeTp);
+on('tp3d-to-back',function(){flip.classList.add('bz3d-flipped');resetTilt();});
+on('tp3d-to-front',function(){flip.classList.remove('bz3d-flipped');resetTilt();});
+on('tp3d-go',function(){var key=cur;closeTp();if(key==='palm'){if(window.location)window.location.href='tools.html';return;}
+if(typeof selectTool==='function')selectTool(key);var p=document.getElementById('tool-'+key);if(p)setTimeout(function(){p.scrollIntoView({behavior:RMt?'auto':'smooth',block:'start'});},80);});
+modal.addEventListener('click',function(e){if(e.target===modal)closeTp();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)closeTp();});
+function applyTilt(px,py){if(RMt||!isOpen)return;var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;var fx=Math.max(0,Math.min(1,(px-r.left)/r.width)),fy=Math.max(0,Math.min(1,(py-r.top)/r.height));tilt.classList.remove('bz3d-return');tilt.style.setProperty('--rx',((.5-fy)*15).toFixed(2)+'deg');tilt.style.setProperty('--ry',((fx-.5)*15).toFixed(2)+'deg');var sh=tilt.querySelectorAll('.bz3d-sheen');for(var i=0;i<sh.length;i++){sh[i].style.setProperty('--mx',(fx*100).toFixed(1)+'%');sh[i].style.setProperty('--my',(fy*100).toFixed(1)+'%');}}
+stage.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons>0)applyTilt(e.clientX,e.clientY);});
+stage.addEventListener('pointerleave',resetTilt);
 }
 })();
 </script>
