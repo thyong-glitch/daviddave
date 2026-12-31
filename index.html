@@ -25,7 +25,7 @@ h2{font-family:var(--s);font-size:21px;letter-spacing:.1em;margin:40px 0 16px;di
 html{scroll-behavior:smooth}
 nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,243,235,.92);border-bottom:1px solid var(--line)}
 .nav-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;font-family:var(--s)}
+.nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;font-family:var(--s);cursor:pointer}
 .nav-links{display:flex;gap:18px;flex-wrap:wrap}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
 .nav-links a:hover{color:var(--r)}
@@ -216,6 +216,15 @@ main{position:relative;z-index:1}
 .ct3d-qrs .qrbox{flex:0 1 200px;padding:12px}
 .ct3d-qrs .qrbox img{height:170px}
 .ct3d-openbtn{font-family:inherit;cursor:pointer;background:var(--c)}
+/* —— 名字 3D 视窗（nm3d）：点页头名字弹出，复用 bz3d 翻面骨架 —— */
+.nav-brand:hover{color:var(--r)}
+.nav-brand:focus-visible{outline:2px solid var(--r);outline-offset:3px;border-radius:4px}
+.nm3d-lines{position:relative;z-index:5;display:flex;flex-direction:column;gap:8px}
+.nm3d-lines p{margin:0;font-size:14.5px;line-height:1.7;color:#4A4238}
+a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.nm3d-msgline{position:relative;z-index:5;margin:2px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+.nm3d-msgline a{color:var(--r);text-decoration:none;font-weight:600}
+.nm3d-msgline a:hover{text-decoration:underline}
 
 /* —— 全站工具 3D 科普视窗（tp3d：复用 bz3d 翻面骨架与 WebKit visibility 修复） —— */
 .tp3d-visual{position:relative;z-index:5;height:186px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(154,123,79,.1),rgba(247,243,235,.55) 68%,rgba(247,243,235,.85));border:1px solid rgba(154,123,79,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:760px}
@@ -787,13 +796,12 @@ main{position:relative;z-index:1}
 <canvas id="bg-dust" aria-hidden="true"></canvas>
 <nav>
   <div class="nav-in">
-    <a class="nav-brand" href="#top">David Yong</a>
+    <a class="nav-brand" href="#top" id="nav-brand" aria-haspopup="dialog" title="关于我 · 点开看介绍">David Yong</a>
     <div class="nav-links">
       <a href="#huangli">黄历</a>
       <a href="#market">市场·AI</a>
       <a href="#tools">测算</a>
       <a href="#contact" id="nav-contact">联系</a>
-      <a href="works.html">作品</a>
     </div>
   </div>
 </nav>
@@ -3101,6 +3109,32 @@ document.getElementById('zw-go').addEventListener('click',function(){
 </div>
 </div>
 </div>
+<div class="bz3d-backdrop" id="nm3d-modal" role="dialog" aria-modal="true" aria-labelledby="nm3d-title" aria-hidden="true">
+<div class="bz3d-stage" id="nm3d-stage">
+<div class="bz3d-tilt" id="nm3d-tilt">
+<div class="bz3d-flip" id="nm3d-flip">
+<section class="bz3d-face bz3d-front" aria-label="关于 David Yong">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>关于我 · 介绍</span></div>
+<button type="button" class="bz3d-close" id="nm3d-close" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title" id="nm3d-title">David Yong</h2><span class="bz3d-tag">墨尔本</span></div>
+<div class="nm3d-lines">
+<p>定居墨尔本 · 整理传统历法与命理工具</p>
+<p>主力八字、紫微，细批私信结缘，随喜红包</p>
+<p>平时也写歌、拍短片 — 作品都收在作品页</p>
+</div>
+<div class="bz3d-actions">
+<a class="bz3d-primary nm3d-works" id="nm3d-works" href="works.html">我的作品 →</a>
+<button type="button" class="bz3d-secondary" id="nm3d-dismiss">先收起</button>
+</div>
+<p class="nm3d-msgline">找我细批？<a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">私信我</a> 就行</p>
+</section>
+</div>
+</div>
+</div>
+</div>
 <script>
 /* 2027-01-01 FIX6：手机首次打开本站，停在「今日黄历」。
    只限小屏（沿用本站 640px 断点）、只限首次载入：带 #锚点 进来不干预、
@@ -3140,6 +3174,27 @@ on('ct3d-go-contact',function(){closeModal();var s=document.getElementById('cont
 on('ct3d-open-btn',openModal);
 var nav=document.getElementById('nav-contact');
 if(nav)nav.addEventListener('click',function(e){e.preventDefault();openModal();});
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)closeModal();});
+function applyTilt(px,py){if(RMc||!isOpen)return;var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;var fx=Math.max(0,Math.min(1,(px-r.left)/r.width)),fy=Math.max(0,Math.min(1,(py-r.top)/r.height));tilt.classList.remove('bz3d-return');tilt.style.setProperty('--rx',((.5-fy)*15).toFixed(2)+'deg');tilt.style.setProperty('--ry',((fx-.5)*15).toFixed(2)+'deg');var sh=tilt.querySelectorAll('.bz3d-sheen');for(var i=0;i<sh.length;i++){sh[i].style.setProperty('--mx',(fx*100).toFixed(1)+'%');sh[i].style.setProperty('--my',(fy*100).toFixed(1)+'%');}}
+stage.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons>0)applyTilt(e.clientX,e.clientY);});
+stage.addEventListener('pointerleave',resetTilt);
+})();
+</script>
+<script>
+/* —— 名字 3D 视窗（nm3d）：点页头名字弹出；与八字/联系同一套 bz3d 骨架与 WebKit visibility 修复 —— */
+(function(){
+var RMc=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var modal=document.getElementById('nm3d-modal'),stage=document.getElementById('nm3d-stage'),tilt=document.getElementById('nm3d-tilt'),flip=document.getElementById('nm3d-flip');
+if(!modal||!stage||!tilt||!flip)return;
+var isOpen=false;
+function resetTilt(){tilt.classList.add('bz3d-return');tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg');}
+function openModal(){isOpen=true;resetTilt();modal.classList.add('bz3d-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var c=document.getElementById('nm3d-close');if(c)setTimeout(function(){c.focus({preventScroll:true});},180);}
+function closeModal(){if(!isOpen)return;isOpen=false;modal.classList.remove('bz3d-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';resetTilt();}
+function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+on('nm3d-close',closeModal);on('nm3d-dismiss',closeModal);
+var brand=document.getElementById('nav-brand');
+if(brand)brand.addEventListener('click',function(e){e.preventDefault();openModal();});
 modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)closeModal();});
 function applyTilt(px,py){if(RMc||!isOpen)return;var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;var fx=Math.max(0,Math.min(1,(px-r.left)/r.width)),fy=Math.max(0,Math.min(1,(py-r.top)/r.height));tilt.classList.remove('bz3d-return');tilt.style.setProperty('--rx',((.5-fy)*15).toFixed(2)+'deg');tilt.style.setProperty('--ry',((fx-.5)*15).toFixed(2)+'deg');var sh=tilt.querySelectorAll('.bz3d-sheen');for(var i=0;i<sh.length;i++){sh[i].style.setProperty('--mx',(fx*100).toFixed(1)+'%');sh[i].style.setProperty('--my',(fy*100).toFixed(1)+'%');}}
