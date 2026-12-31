@@ -12,6 +12,7 @@ body{margin:0;background:var(--b);color:var(--ink);font-family:-apple-system,"Pi
 main{max-width:880px;margin:0 auto;padding:96px 20px 64px}
 .kicker{letter-spacing:.35em;font-size:12px;color:var(--g);text-transform:uppercase}
 h1{font-family:var(--s);font-size:52px;margin:10px 0 6px;line-height:1.15}
+.hero h1{font-size:30px}
 .sub{color:var(--muted);font-size:16px;margin:0}
 h2{font-family:var(--s);font-size:21px;letter-spacing:.1em;margin:40px 0 16px;display:flex;align-items:center;gap:12px}
 .sect>h2::before{content:"";flex:none;width:7px;height:7px;background:var(--g);transform:rotate(45deg)}
@@ -24,7 +25,7 @@ h2{font-family:var(--s);font-size:21px;letter-spacing:.1em;margin:40px 0 16px;di
 html{scroll-behavior:smooth}
 nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,243,235,.92);border-bottom:1px solid var(--line)}
 .nav-in{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;font-family:var(--s)}
+.nav-brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;font-family:var(--s)}
 .nav-links{display:flex;gap:18px;flex-wrap:wrap}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:14px}
 .nav-links a:hover{color:var(--r)}
@@ -103,9 +104,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(247,243,235,.
 .grp-t{color:var(--g);font-size:12px;letter-spacing:.18em;margin:16px 0 6px}
 a.song{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--c);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin:5px 0;line-height:1.45}
 .song b{font-size:13.5px;font-weight:600}
+.allworks{display:block;text-align:center;margin-top:12px;padding:10px 14px;border:1px solid var(--g);border-radius:10px;color:var(--r);text-decoration:none;font-weight:600;font-size:14px;background:var(--c)}
 .play{flex:none;width:0;height:0;border-left:8px solid var(--g);border-top:5px solid transparent;border-bottom:5px solid transparent;opacity:.85}
 footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
-@media (max-width:640px){.hero h1{font-size:40px}.nav-links{gap:12px}.hero-row{flex-direction:column}.zw-cell{min-height:96px}}
+@media (max-width:640px){.hero h1{font-size:26px}.nav-links{gap:12px}.hero-row{flex-direction:column}.zw-cell{min-height:96px}}
 
 /* —— 动态宣纸背景（轻量 SVG + Canvas，无外部依赖） —— */
 .bg-grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E")}
@@ -788,9 +790,9 @@ main{position:relative;z-index:1}
 </nav>
 <main id="top">
   <header class="hero">
-    <div class="kicker">MELBOURNE · AUSTRALIA</div>
-    <h1>David Yong</h1>
-    <p class="sub">David Yong｜定居墨尔本 · 整理传统历法、命理工具与日常观察</p>
+    <div class="kicker">墨尔本 · 传统历法与命理</div>
+    <h1>命是参考，路还是自己走</h1>
+    <p class="sub">黄历每日更新 · 排盘免费 · 解盘随喜，不打包票</p>
     <p class="hero-quote" id="daily-quote"></p>
     <div class="hero-row" id="huangli">
       <div class="seal" aria-hidden="true">永</div>
@@ -2460,23 +2462,12 @@ var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一
 
   <section id="create" class="sect">
   <h2>作品</h2>
-  <p class="grp-t">完整版 · YouTube</p>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/mAR_xtrkMHY"><div><b>《海外侨胞》</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/MtFDvVFjX2U"><div><b>《十年》</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/Rgad0j-VKPo"><div><b>《下个十年》</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/b5s_wF17sf8"><div><b>《她》</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/3t2J-3FZwuY"><div><b>《分界线》</b></div><div class="play"></div></a>
+  <p class="intro">我自己写的歌、自己做的短片 — 完整版、Shorts 和发条系列都收在作品页，这里先放最新几件。</p>
+  <p class="grp-t">最新作品</p>
   <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/z3SGyqryKx0"><div><b>《分寸》</b></div><div class="play"></div></a>
-  <p class="grp-t">Shorts 短片</p>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/x6A6h01HN9I"><div><b>《海外侨胞》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/3tuBdV1uhZ8"><div><b>《十年》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/j_rI46GCt1A"><div><b>《下个十年》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/pH3Yn0fAlUw"><div><b>《她》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ltqgaaAVc8M"><div><b>《分界线》Short</b></div><div class="play"></div></a>
   <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/kR33OlhJSm4"><div><b>《分寸》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/ZiDNY_nwuig"><div><b>《发条》（现实主义隐喻短片）</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/mjKBV6k7tUE"><div><b>《守店》（现实主义隐喻短片）</b></div><div class="play"></div></a>
   <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/S1tGWDNpu0Q"><div><b>《透明玻璃》（现实主义隐喻短片）</b></div><div class="play"></div></a>
+  <a class="allworks" href="works.html">全部作品 →</a>
   </section>
 
     <footer>© David Yong · 我的第一个网站，建在 GitHub Pages 上</footer>
@@ -3065,6 +3056,26 @@ document.getElementById('zw-go').addEventListener('click',function(){
 </div>
 </div>
 </div>
+<script>
+/* 2027-01-01 FIX6：手机首次打开本站，停在「今日黄历」。
+   只限小屏（沿用本站 640px 断点）、只限首次载入：带 #锚点 进来不干预、
+   浏览器恢复的滚动位置不抢、桌面端完全不跑。 */
+(function(){
+  if (window.location.hash) return;
+  if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+  var el = document.getElementById('huangli');
+  if (!el || !el.scrollIntoView) return;
+  function go(){
+    if (window.scrollY > 8) return; /* 已不在顶部（恢复位置等），不抢 */
+    var de = document.documentElement, prev = de.style.scrollBehavior;
+    de.style.scrollBehavior = 'auto'; /* 抵消全站 smooth，直接落位不做动画滚动 */
+    el.scrollIntoView({block:'start'}); /* .hero-row 自带 scroll-margin-top:84px，避开固定导航 */
+    de.style.scrollBehavior = prev;
+  }
+  if (document.readyState === 'complete') go();
+  else window.addEventListener('load', go, {once:true});
+})();
+</script>
 <script>
 (function(){
 var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
