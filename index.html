@@ -207,6 +207,15 @@ main{position:relative;z-index:1}
 .bz3d-secondary{min-height:46px;padding:0 20px;border-radius:12px;border:1px solid #D8CDB8;background:var(--c);color:var(--muted);font-size:14px;cursor:pointer;font-family:inherit;transition:all .22s ease}
 .bz3d-secondary:hover{border-color:var(--g);color:var(--ink)}
 .bz3d-backline{position:relative;z-index:5;font-size:14px;line-height:1.75;color:#4A4238;margin:6px 0 0}
+/* —— 联系 3D 视窗（ct3d）：复用 bz3d 翻面骨架 —— */
+.ct3d-links{position:relative;z-index:5;display:flex;flex-direction:column;gap:9px}
+.ct3d-link{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-radius:12px;background:#FBF8F1;border:1px solid rgba(154,123,79,.16);border-left:3px solid var(--g);text-decoration:none;color:var(--ink)}
+.ct3d-link b{font-family:var(--s);font-size:15px;white-space:nowrap}
+.ct3d-link span{font-size:13px;color:var(--muted)}
+.ct3d-qrs{display:flex;gap:12px;justify-content:center;position:relative;z-index:5}
+.ct3d-qrs .qrbox{flex:0 1 200px;padding:12px}
+.ct3d-qrs .qrbox img{height:170px}
+.ct3d-openbtn{font-family:inherit;cursor:pointer;background:var(--c)}
 
 /* —— 全站工具 3D 科普视窗（tp3d：复用 bz3d 翻面骨架与 WebKit visibility 修复） —— */
 .tp3d-visual{position:relative;z-index:5;height:186px;border-radius:14px;background:radial-gradient(circle at 50% 50%,rgba(154,123,79,.1),rgba(247,243,235,.55) 68%,rgba(247,243,235,.85));border:1px solid rgba(154,123,79,.18);display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:760px}
@@ -783,8 +792,8 @@ main{position:relative;z-index:1}
       <a href="#huangli">黄历</a>
       <a href="#market">市场·AI</a>
       <a href="#tools">测算</a>
-      <a href="#contact">联系</a>
-      <a href="#create">作品</a>
+      <a href="#contact" id="nav-contact">联系</a>
+      <a href="works.html">作品</a>
     </div>
   </div>
 </nav>
@@ -2447,6 +2456,7 @@ var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一
 
   <section id="contact" class="sect">
   <h2>找到我</h2>
+  <p style="margin:0 0 16px"><button type="button" class="hbtn ct3d-openbtn" id="ct3d-open-btn">打开 3D 联系卡片</button></p>
   <div class="social">
     <a href="https://www.facebook.com/649128731" target="_blank" rel="noopener noreferrer">Facebook</a>
     <a href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">私信</a>
@@ -2460,15 +2470,7 @@ var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一
   </div>
   </section>
 
-  <section id="create" class="sect">
-  <h2>作品</h2>
-  <p class="intro">我自己写的歌、自己做的短片 — 完整版、Shorts 和发条系列都收在作品页，这里先放最新几件。</p>
-  <p class="grp-t">最新作品</p>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtu.be/z3SGyqryKx0"><div><b>《分寸》</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/kR33OlhJSm4"><div><b>《分寸》Short</b></div><div class="play"></div></a>
-  <a class="song" target="_blank" rel="noopener noreferrer" href="https://youtube.com/shorts/S1tGWDNpu0Q"><div><b>《透明玻璃》（现实主义隐喻短片）</b></div><div class="play"></div></a>
-  <a class="allworks" href="works.html">全部作品 →</a>
-  </section>
+
 
     <footer>© David Yong · 我的第一个网站，建在 GitHub Pages 上</footer>
 </main>
@@ -3056,6 +3058,49 @@ document.getElementById('zw-go').addEventListener('click',function(){
 </div>
 </div>
 </div>
+
+<div class="bz3d-backdrop" id="ct3d-modal" role="dialog" aria-modal="true" aria-labelledby="ct3d-title" aria-hidden="true">
+<div class="bz3d-stage" id="ct3d-stage">
+<div class="bz3d-tilt" id="ct3d-tilt">
+<div class="bz3d-flip" id="ct3d-flip">
+<section class="bz3d-face bz3d-front" aria-label="联系方式">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>找到我 · 联系</span></div>
+<button type="button" class="bz3d-close" id="ct3d-close-f" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title" id="ct3d-title">联系我</h2><span class="bz3d-tag">随喜结缘 · 不打包票</span></div>
+<p class="bz3d-backline">留下生辰与想问的事 → 回覆细批 · 随喜结缘。排盘工具免费自己玩；要我亲手细看的，从这里找我就行。</p>
+<div class="ct3d-links">
+<a class="ct3d-link" href="https://m.me/649128731" target="_blank" rel="noopener noreferrer"><b>私信</b><span>Messenger · 最快找到我</span></a>
+<a class="ct3d-link" href="mailto:david007yong77@gmail.com"><b>邮箱</b><span>david007yong77@gmail.com</span></a>
+<a class="ct3d-link" href="https://www.paypal.me/TiungHingYong" target="_blank" rel="noopener noreferrer"><b>PayPal</b><span>随喜红包 · 海外朋友用</span></a>
+</div>
+<div class="bz3d-actions">
+<button type="button" class="bz3d-primary" id="ct3d-to-back">微信扫码</button>
+<button type="button" class="bz3d-secondary" id="ct3d-dismiss">先收起</button>
+</div>
+</section>
+<section class="bz3d-face bz3d-back" aria-label="微信二维码">
+<div class="bz3d-sheen" aria-hidden="true"></div>
+<div class="bz3d-topbar">
+<div class="bz3d-kicker"><i aria-hidden="true"></i><span>微信 · 扫码</span></div>
+<button type="button" class="bz3d-close" id="ct3d-close-b" aria-label="关闭视窗">×</button>
+</div>
+<div class="bz3d-titlerow"><h2 class="bz3d-title">微信扫码</h2><span class="bz3d-tag">加我 · 随喜</span></div>
+<div class="ct3d-qrs">
+<div class="qrbox"><img id="ct3d-qr-add" alt="微信二维码"><p>微信扫码加我 · David</p></div>
+<div class="qrbox"><img id="ct3d-qr-pay" alt="微信支付收款码"><p>微信随喜红包 · 心意就好</p></div>
+</div>
+<div class="bz3d-actions" style="margin-top:auto">
+<button type="button" class="bz3d-primary" id="ct3d-go-contact">看联系区</button>
+<button type="button" class="bz3d-secondary" id="ct3d-to-front">返回正面</button>
+</div>
+</section>
+</div>
+</div>
+</div>
+</div>
 <script>
 /* 2027-01-01 FIX6：手机首次打开本站，停在「今日黄历」。
    只限小屏（沿用本站 640px 断点）、只限首次载入：带 #锚点 进来不干预、
@@ -3074,6 +3119,32 @@ document.getElementById('zw-go').addEventListener('click',function(){
   }
   if (document.readyState === 'complete') go();
   else window.addEventListener('load', go, {once:true});
+})();
+</script>
+<script>
+/* —— 联系 3D 视窗（ct3d）：与八字同一套翻面骨架与 WebKit visibility 修复 —— */
+(function(){
+var RMc=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var modal=document.getElementById('ct3d-modal'),stage=document.getElementById('ct3d-stage'),tilt=document.getElementById('ct3d-tilt'),flip=document.getElementById('ct3d-flip');
+if(!modal||!stage||!tilt||!flip)return;
+var isOpen=false,qrDone=false;
+function fillQR(){if(qrDone)return;qrDone=true;var srcs=document.querySelectorAll('#contact .qrbox img');var a=document.getElementById('ct3d-qr-add'),p=document.getElementById('ct3d-qr-pay');if(srcs.length>0&&a)a.src=srcs[0].src;if(srcs.length>1&&p)p.src=srcs[1].src;}
+function resetTilt(){tilt.classList.add('bz3d-return');tilt.style.setProperty('--rx','0deg');tilt.style.setProperty('--ry','0deg');}
+function openModal(){fillQR();isOpen=true;flip.classList.remove('bz3d-flipped');resetTilt();modal.classList.add('bz3d-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var c=document.getElementById('ct3d-close-f');if(c)setTimeout(function(){c.focus({preventScroll:true});},180);}
+function closeModal(){if(!isOpen)return;isOpen=false;modal.classList.remove('bz3d-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';resetTilt();setTimeout(function(){flip.classList.remove('bz3d-flipped');},320);}
+function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+on('ct3d-close-f',closeModal);on('ct3d-close-b',closeModal);on('ct3d-dismiss',closeModal);
+on('ct3d-to-back',function(){flip.classList.add('bz3d-flipped');resetTilt();});
+on('ct3d-to-front',function(){flip.classList.remove('bz3d-flipped');resetTilt();});
+on('ct3d-go-contact',function(){closeModal();var s=document.getElementById('contact');if(s)setTimeout(function(){s.scrollIntoView({behavior:RMc?'auto':'smooth',block:'start'});},80);});
+on('ct3d-open-btn',openModal);
+var nav=document.getElementById('nav-contact');
+if(nav)nav.addEventListener('click',function(e){e.preventDefault();openModal();});
+modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen)closeModal();});
+function applyTilt(px,py){if(RMc||!isOpen)return;var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;var fx=Math.max(0,Math.min(1,(px-r.left)/r.width)),fy=Math.max(0,Math.min(1,(py-r.top)/r.height));tilt.classList.remove('bz3d-return');tilt.style.setProperty('--rx',((.5-fy)*15).toFixed(2)+'deg');tilt.style.setProperty('--ry',((fx-.5)*15).toFixed(2)+'deg');var sh=tilt.querySelectorAll('.bz3d-sheen');for(var i=0;i<sh.length;i++){sh[i].style.setProperty('--mx',(fx*100).toFixed(1)+'%');sh[i].style.setProperty('--my',(fy*100).toFixed(1)+'%');}}
+stage.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.buttons>0)applyTilt(e.clientX,e.clientY);});
+stage.addEventListener('pointerleave',resetTilt);
 })();
 </script>
 <script>
