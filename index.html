@@ -121,12 +121,14 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
 #bg-dust{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
 .tpanel{scroll-margin-top:84px}
-/* —— 市场卡片对称布局（桌面 3+2） —— */
-@media (min-width:700px){#market .mrow{grid-template-columns:repeat(6,1fr)}#market .mrow .mcard:nth-child(-n+3){grid-column:span 2}#market .mrow .mcard:nth-child(n+4){grid-column:span 3}}
+/* —— 市场卡片对称布局（桌面 3+3） —— */
+@media (min-width:700px){#market .mrow{grid-template-columns:repeat(6,1fr)}#market .mrow .mcard:nth-child(-n+3){grid-column:span 2}#market .mrow .mcard:nth-child(n+4){grid-column:span 2}}
 /* —— BTC 7 日走势独立一行（分段 flex，不再折行出孤立符号） —— */
 .btc7d{display:flex;gap:8px;align-items:baseline;margin:2px 0 0}
 .btc7d:empty{display:none}
 .btc7d-l{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em;flex:none}
+/* —— 比特币观察卡：三行标签 —— */
+.cake-l{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em}
 /* —— 手相自测「独立页」角标 —— */
 .tcard .ext-badge{font-size:10px;line-height:1.5;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:.05em}
 /* —— 2027 流年专区 —— */
@@ -874,6 +876,7 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   <h2>市场 · AI 观察</h2>
   <div class="mrow">
     <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><p id="btc-7d" class="btc7d"></p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><p class="hint" id="btc-upd"></p></div>
+    <div class="mcard" id="btc-watch"><p class="mcard-t">比特币观察</p><p id="bw-levels"><span class="cake-l">关键价位</span> US$50,000 是眼前关口，已经跌破——价格在它下方，它就成了上方压力；US$51,000 是再上面一道线。</p><p id="bw-dir"><span class="cake-l">方向</span> 偏空震荡，反弹谨慎看待，熊市还没走完；换个长线角度，2027 是现货分仓、慢慢累积的一年。</p><p id="bw-risk"><span class="cake-l">风险提醒</span> 贝莱德比特币 ETF 空头仓位创历史新高，美元指数 DXY 强势（触及 107）压着风险资产；跌破关口后别追，留点现金在手。</p><p class="hint" id="bw-upd">更新于 2027-01-01 · 仅供参考，不构成投资建议。</p></div>
     <div class="mcard"><p class="mcard-t">澳币汇率</p><p id="fx-line">汇率载入中…</p><p class="hint" id="fx-upd"></p></div>
     <div class="mcard"><p class="mcard-t">贵金属</p><p id="metal-line">载入中…</p><p class="hint" id="metal-upd"></p></div>
     <div class="mcard"><p class="mcard-t">原油</p><p id="oil-line">载入中…</p><p class="hint" id="oil-upd"></p></div>
@@ -890,6 +893,45 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   function fmt2(n){return n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function p2(n){return (n<10?'0':'')+n;}
   function upd(id){var el=document.getElementById(id);if(!el)return;var t=new Date();el.textContent='更新于 '+p2(t.getHours())+':'+p2(t.getMinutes());}
+/* —— 比特币观察卡：按实时价自动生成三行（说法为本站自撰模板，只看方向、不当买卖指令） —— */
+var bwPrice=null,bwC24=0,bwC7=null;
+/*BW-GEN-START*/
+function bwUs(n){return 'US$'+n.toLocaleString('en-AU');}
+function bwLevels(p){
+var up=Math.floor(p/5000)*5000+5000,dn=Math.floor(p/5000)*5000;
+if(p%5000===0)return bwUs(p)+' 正好是眼前关口，价格就站在这条线上，守不守得住是这几天的关键；上面看 '+bwUs(p+5000)+'，下方 '+bwUs(p-5000)+' 是支撑参考。';
+if(up-p<=p-dn)return bwUs(up)+' 是眼前关口，价格在它下方，它就成了上方压力；再上面是 '+bwUs(up+1000)+'，下方 '+bwUs(dn)+' 一带是支撑参考。';
+return bwUs(dn)+' 是脚下关口，价格站在它上方，先当支撑看；上方 '+bwUs(up)+' 是下一道压力，'+bwUs(up+1000)+' 是再上面一道线。';
+}
+function bwWeek(c24,c7){return (c7===null||c7===undefined||isNaN(c7))?c24*2.5:c7;}
+function bwDirection(c24,c7){
+var w=bwWeek(c24,c7);
+if(w<=-8)return '偏空，跌势还没停。熊市里别抢反弹；长线看，真要布局也是现货分仓、慢慢累积，不是一把梭的时候。';
+if(w<=-3||c24<=-2)return '偏空震荡，反弹谨慎看待，熊市还没走完；换个长线角度，是现货分仓、慢慢累积的一年。';
+if(w>=8)return '偏多，涨势正旺。越是这种时候越要按自己的节奏来，不追高、不加杠杆。';
+if(w>=3||c24>=2)return '偏多震荡，短线势头在买方这边；涨跌都是常态，按计划走，别被一天的红绿牵着走。';
+if(Math.abs(c24)<1&&Math.abs(w)<3)return '窄幅震荡，方向还没选出来。没有方向的时候少动多看，等它走出样子再说。';
+return '震荡为主，方向不算明朗。看长一点、慢一点，比猜明天涨跌实在。';
+}
+function bwRisk(c24,c7){
+var w=bwWeek(c24,c7);var s;
+if(c24<=-4)s='一天跌这么多，最忌追跌，也别急着抄底，先留现金、等它稳住。';
+else if(c24>=4)s='一天涨这么多，最忌追高，仓位重的人反而要想想节奏，别让情绪替你下单。';
+else if(Math.abs(c24)<1&&Math.abs(w)<3)s='量价都安静的时候，往往是变盘前的平静，别把杠杆加上去。';
+else if(w<=-3)s='跌破关口之后波动会放大，仓位和现金都留点余地，别满仓硬扛。';
+else s='短线波动是常态，仓位别押太满，留点现金在手，心里才稳。';
+return s+'比特币波动大，一天涨跌几个点都不稀奇，这里只看方向、不当买卖指令。';
+}
+function bwGen(p,c24,c7){return {levels:bwLevels(p),dir:bwDirection(c24,c7),risk:bwRisk(c24,c7)};}
+/*BW-GEN-END*/
+function bwRender(){
+if(bwPrice===null)return;var g=bwGen(bwPrice,bwC24,bwC7);
+var e1=document.getElementById('bw-levels'),e2=document.getElementById('bw-dir'),e3=document.getElementById('bw-risk'),e4=document.getElementById('bw-upd');
+if(e1)e1.innerHTML='<span class="cake-l">关键价位</span> '+g.levels;
+if(e2)e2.innerHTML='<span class="cake-l">方向</span> '+g.dir;
+if(e3)e3.innerHTML='<span class="cake-l">风险提醒</span> '+g.risk;
+if(e4){var t=new Date();e4.textContent='数据更新于 '+p2(t.getHours())+':'+p2(t.getMinutes())+' · 仅供参考，不构成投资建议。';}
+}
   function chgHtml(ch){if(typeof ch!=='number'||isNaN(ch))return '';var ar=ch>=0?'\u25B2':'\u25BC';return ' <span class="tag '+(ch>=0?'up':'dn')+'">'+ar+' '+Math.abs(ch).toFixed(2)+'%</span>';}
   function tvQuote(sym){return fetch('https://scanner.tradingview.com/symbol?symbol='+encodeURIComponent(sym)+'&fields=close,change,change_abs').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){if(!d||typeof d.close!=='number')throw new Error('bad shape');return d;});}
   var btcOk=false;
@@ -897,10 +939,10 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   var b=d.bitcoin;if(!b||typeof b.usd!=='number'||typeof b.aud!=='number')throw new Error('bad shape');
   btcOk=true;var ch=b.usd_24h_change||0;var arrow=ch>=0?'\u25B2':'\u25BC';
   document.getElementById('btc-line').innerHTML='₿ <b>比特币</b> <span class="mwn">A$'+fmt(b.aud)+'</span> <span class="mwn">US$'+fmt(b.usd)+'</span> <span class="tag '+(ch>=0?'up':'dn')+'">'+arrow+' '+Math.abs(ch).toFixed(2)+'%（24h）</span>';
-  upd('btc-upd');
+  upd('btc-upd');bwPrice=b.usd;bwC24=ch;bwRender();
   }).catch(function(){document.getElementById('btc-line').textContent='₿ 暂时抓不到最新价，稍后再试';});
   fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin&price_change_percentage=7d&sparkline=true').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();}).then(function(d){
-  if(!btcOk)return;var c7=d[0].price_change_percentage_7d_in_currency||0;var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
+  if(!btcOk)return;var c7=d[0].price_change_percentage_7d_in_currency||0;bwC7=c7;bwRender();var t=c7>=3?'偏强':(c7<=-3?'偏弱':'震荡');
   document.getElementById('btc-7d').innerHTML='<span class="btc7d-l">7日走势</span><b>'+t+'</b><span>（'+(c7>=0?'+':'')+c7.toFixed(1)+'%）</span>';
   var ps=(d[0].sparkline_in_7d||{}).price||[];if(ps.length>1){var mn=Math.min.apply(null,ps),rg=(Math.max.apply(null,ps)-mn)||1,pts='';for(var i=0;i<ps.length;i++)pts+=(i/(ps.length-1)*260).toFixed(1)+','+(41-((ps[i]-mn)/rg)*38).toFixed(1)+' ';var svg=document.getElementById('btc-spark');if(svg){svg.innerHTML='<polyline points="'+pts+'" fill="none" stroke="#9A7B4F" stroke-width="1.5"/>';svg.style.display='block';}}
   }).catch(function(){var e=document.getElementById('btc-7d');if(e&&!e.innerHTML)e.innerHTML='<span class="btc7d-l">7日走势</span><span>暂时取不到，稍后再看</span>';});
