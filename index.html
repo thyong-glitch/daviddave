@@ -121,13 +121,14 @@ footer{color:#8D7C68;font-size:13px;margin-top:44px;border-top:1px solid var(--l
 #bg-dust{position:fixed;inset:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
 .tpanel{scroll-margin-top:84px}
-/* —— 市场卡片对称布局（桌面 3+3） —— */
-@media (min-width:700px){#market .mrow{grid-template-columns:repeat(6,1fr)}#market .mrow .mcard:nth-child(-n+3){grid-column:span 2}#market .mrow .mcard:nth-child(n+4){grid-column:span 2}}
+/* —— 市场卡片布局（桌面 3+2：首行三张、二行两张拉满） —— */
+@media (min-width:700px){#market .mrow{grid-template-columns:repeat(6,1fr)}#market .mrow .mcard:nth-child(-n+3){grid-column:span 2}#market .mrow .mcard:nth-child(n+4){grid-column:span 3}}
 /* —— BTC 7 日走势独立一行（分段 flex，不再折行出孤立符号） —— */
 .btc7d{display:flex;gap:8px;align-items:baseline;margin:2px 0 0}
 .btc7d:empty{display:none}
 .btc7d-l{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em;flex:none}
-/* —— 比特币观察卡：三行标签 —— */
+/* —— 比特币观察（并入行情卡下段）：分隔区 + 三行标签 —— */
+.btc-observe{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .cake-l{color:var(--g);font-weight:700;font-size:13px;letter-spacing:.06em}
 /* —— 手相自测「独立页」角标 —— */
 .tcard .ext-badge{font-size:10px;line-height:1.5;color:var(--g);border:1px solid var(--line);border-radius:999px;padding:0 7px;letter-spacing:.05em}
@@ -875,8 +876,7 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   <section id="market" class="sect">
   <h2>市场 · AI 观察</h2>
   <div class="mrow">
-    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><p id="btc-7d" class="btc7d"></p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><p class="hint" id="btc-upd"></p></div>
-    <div class="mcard" id="btc-watch"><p class="mcard-t">比特币观察</p><p id="bw-levels"><span class="cake-l">关键价位</span> US$50,000 是眼前关口，已经跌破——价格在它下方，它就成了上方压力；US$51,000 是再上面一道线。</p><p id="bw-dir"><span class="cake-l">方向</span> 偏空震荡，反弹谨慎看待，熊市还没走完；换个长线角度，2027 是现货分仓、慢慢累积的一年。</p><p id="bw-risk"><span class="cake-l">风险提醒</span> 贝莱德比特币 ETF 空头仓位创历史新高，美元指数 DXY 强势（触及 107）压着风险资产；跌破关口后别追，留点现金在手。</p><p class="hint" id="bw-upd">更新于 2027-01-01 · 仅供参考，不构成投资建议。</p></div>
+    <div class="mcard"><p class="mcard-t">比特币行情</p><p id="btc-line">₿ 比特币行情载入中…</p><p id="btc-7d" class="btc7d"></p><svg id="btc-spark" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true"></svg><div class="btc-observe"><p class="mcard-t">比特币观察</p><p id="bw-levels"><span class="cake-l">关键价位</span> US$50,000 是眼前关口，已经跌破——价格在它下方，它就成了上方压力；US$51,000 是再上面一道线。</p><p id="bw-dir"><span class="cake-l">方向</span> 偏空震荡，反弹谨慎看待，熊市还没走完；换个长线角度，2027 是现货分仓、慢慢累积的一年。</p><p id="bw-risk"><span class="cake-l">风险提醒</span> 贝莱德比特币 ETF 空头仓位创历史新高，美元指数 DXY 强势（触及 107）压着风险资产；跌破关口后别追，留点现金在手。</p></div><p class="hint" id="bw-upd">更新于 2027-01-01 · 仅供参考，不构成投资建议。</p></div>
     <div class="mcard"><p class="mcard-t">澳币汇率</p><p id="fx-line">汇率载入中…</p><p class="hint" id="fx-upd"></p></div>
     <div class="mcard"><p class="mcard-t">贵金属</p><p id="metal-line">载入中…</p><p class="hint" id="metal-upd"></p></div>
     <div class="mcard"><p class="mcard-t">原油</p><p id="oil-line">载入中…</p><p class="hint" id="oil-upd"></p></div>
@@ -893,7 +893,7 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   function fmt2(n){return n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
   function p2(n){return (n<10?'0':'')+n;}
   function upd(id){var el=document.getElementById(id);if(!el)return;var t=new Date();el.textContent='更新于 '+p2(t.getHours())+':'+p2(t.getMinutes());}
-/* —— 比特币观察卡：按实时价自动生成三行（说法为本站自撰模板，只看方向、不当买卖指令） —— */
+/* —— 比特币观察（并入行情卡下段）：按实时价自动生成三行（说法为本站自撰模板，只看方向、不当买卖指令） —— */
 var bwPrice=null,bwC24=0,bwC7=null;
 /*BW-GEN-START*/
 function bwUs(n){return 'US$'+n.toLocaleString('en-AU');}
