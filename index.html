@@ -469,6 +469,18 @@ a.bz3d-primary.nm3d-works{display:flex;align-items:center;justify-content:center
   .horo-b-flat{color:#5F554A}
   .horo-b-slow{color:#7A6A53}
 
+  /* —— 星座运势结果跳窗：选了星座，结果弹出来看（普通卡片弹窗，沿用本站视窗的遮罩/滚动锁规矩，不用 3D 翻面） —— */
+  .horo-pop{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:18px 14px;background:rgba(35,31,27,.34);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .3s ease;overflow-y:auto}
+  .horo-pop.horo-open{opacity:1;pointer-events:auto}
+  .horo-pop-card{position:relative;width:min(94vw,420px);margin:auto;background:var(--c);border:1px solid #D8CDB8;border-radius:18px;box-shadow:0 28px 70px rgba(35,31,27,.16),0 8px 24px rgba(154,123,79,.12);padding:20px 18px 16px;transform:translateY(16px) scale(.97);opacity:0;transition:transform .38s cubic-bezier(.18,1.08,.32,1),opacity .3s ease}
+  .horo-pop.horo-open .horo-pop-card{transform:translateY(0) scale(1);opacity:1}
+  .horo-pop-card::before{content:"";position:absolute;inset:7px;border-radius:13px;border:1px solid rgba(154,123,79,.18);pointer-events:none}
+  .horo-pop-close{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(247,243,235,.65);color:var(--muted);font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:all .2s ease}
+  .horo-pop-close:hover{border-color:var(--r);color:var(--r)}
+  .horo-pop .sharecard{margin:0 auto}
+  .horo-pop-note{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 2px 0;text-align:center}
+  .horo-pop-cta{display:block;width:fit-content;margin:12px auto 2px;background:var(--r);color:#fff;border-radius:999px;padding:10px 26px;font-size:15px;text-decoration:none;letter-spacing:.04em}
+
   /* 6. 数字能量: 3x3 Luoshu subtle glowing geometric grid tilting in 3D */
   .g3-scene-num {
     perspective: 420px;
@@ -2285,9 +2297,32 @@ var KX_PACKED="一0102一|丁0211一|七0283一|万1514一|丈0301一|三0313一
       +'</div>'
       +'<div style="margin-top:10px;font-size:13px">同一个星座，今天点几次都一样；明天再来，又是新的一天。</div>'
       +'<div style="margin-top:10px;font-size:12px">星座运势 · thyong-glitch.github.io</div></div>';
-    h+='<p class="note">星座只按生日月日分十二份，是大方向的每日小参考；想按自己的八字配紫微细看，点「私信」找我。</p>';
-    out.innerHTML=h;
+    out.innerHTML=h+'<p class="note">星座只按生日月日分十二份，是大方向的每日小参考；想按自己的八字配紫微细看，点「私信」找我。</p>';
+    horoPopShow(h);
   }
+  /* 结果跳窗：选了星座就把结果卡弹出来看；关掉之后，面板里的结果还在。
+     弹窗骨架在页尾（面板隐藏时 position:fixed 会跟着不见，所以不放在面板里），
+     这里只在点击时按 id 找它，并用 document 层监听接关闭（按钮 / 点遮罩 / Esc）。 */
+  function horoPopShow(cardHtml){
+    var pop=document.getElementById('horo-pop'),body=document.getElementById('horo-pop-body');
+    if(!pop||!body)return;
+    body.innerHTML=cardHtml;
+    pop.classList.add('horo-open');pop.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var c=document.getElementById('horo-pop-close');
+    if(c&&c.focus)setTimeout(function(){try{c.focus({preventScroll:true});}catch(e){c.focus();}},60);
+  }
+  function horoPopClose(){
+    var pop=document.getElementById('horo-pop');if(!pop)return;
+    if(!pop.classList.contains('horo-open'))return;
+    pop.classList.remove('horo-open');pop.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+  }
+  document.addEventListener('click',function(e){
+    if(!e||!e.target||!e.target.id)return;
+    if(e.target.id==='horo-pop-close'||e.target.id==='horo-pop')horoPopClose();
+  });
+  document.addEventListener('keydown',function(e){if(e&&e.key==='Escape')horoPopClose();});
   </script>
   </div>
   <div class="tpanel" id="tool-guanyin">
@@ -3352,6 +3387,14 @@ document.getElementById('zw-go').addEventListener('click',function(){
 </section>
 </div>
 </div>
+</div>
+</div>
+<div class="horo-pop" id="horo-pop" role="dialog" aria-modal="true" aria-label="星座运势结果" aria-hidden="true">
+<div class="horo-pop-card">
+<button type="button" class="horo-pop-close" id="horo-pop-close" aria-label="关闭视窗">×</button>
+<div id="horo-pop-body"></div>
+<p class="horo-pop-note">星座只按生日月日分十二份，是大方向的每日小参考；想按自己的八字配紫微细看，点「私信」找我。</p>
+<a class="horo-pop-cta" href="https://m.me/649128731" target="_blank" rel="noopener noreferrer">私信我</a>
 </div>
 </div>
 <script>
